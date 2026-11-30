@@ -37,7 +37,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       >
         {!imgError ? (
           <img
-            src="/assets/mesalink-logo.png"
+            src="/assets/mesalink-emblem.png"
             alt="MesaLink"
             className="w-full h-full object-contain p-0.5"
             onError={() => setImgError(true)}
