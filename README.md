@@ -9,10 +9,12 @@ Sistema Full-Stack de gestión de menú, mesas, pedidos y cocina (KDS) para rest
 El sistema implementa una arquitectura desacoplada basada en microservicios, seguridad con cookies HttpOnly y persistencia relacional estricta:
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Lucide React, Framer Motion y efecto ambiental `AmbientTwinkle`.
-- **Backend (3 Microservicios en Node.js + Express):**
-  - **`ms-usuarios` (Puerto 4001):** Autenticación con bcrypt, sesiones revocables en MySQL, cookies HttpOnly y gestión de personal (`/api/auth/*`, `/api/usuarios/*`).
-  - **`ms-catalogo` (Puerto 4002):** Catálogo de productos y gestión de mesas con verificación de disponibilidad derivada (`/api/productos/*`, `/api/mesas/*`).
-  - **`ms-pedidos` (Puerto 4003):** Registro de pedidos y detalles bajo transacciones SQL atómicas, cálculo de subtotales y totales, máquina de estados estricta (`Pendiente` → `En preparación` → `Listo` → `Entregado`) y candados de integridad (`/api/pedidos/*`).
+- **Backend (4 Microservicios independientes bajo DDD + Arquitectura Hexagonal en Node.js + Express):**
+  - **`ms-usuarios` (Puerto 4001):** Autenticación con bcrypt (`BcryptPasswordHasher`), sesiones revocables en MySQL, cookies HttpOnly y gestión de personal (`/api/auth/*`, `/api/usuarios/*`).
+  - **`ms-catalogo` (Puerto 4002):** Catálogo de productos (`Product`) y gestión de mesas (`Table`) con verificación de disponibilidad derivada vía `HttpOrdersGateway` (`/api/productos/*`, `/api/mesas/*`).
+  - **`ms-pedidos` (Puerto 4003):** *Aggregate Root* `Order` + *Value Object* `Money`, transacciones SQL atómicas (Batch INSERT), máquina de estados KDS (`Pendiente` → `En preparación` → `Listo` → `Entregado`) y candados de integridad (`/api/pedidos/*`).
+  - **`ms-snapshots` (Puerto 4004):** Bounded Context de auditoría y versionamiento Git con exportación/restauración distribuida vía `HttpClusterStateGateway` (`/api/snapshots/*`, `/api/versionamiento/git`).
+  - Cada microservicio separa estrictamente sus capas internas: `domain/`, `application/`, `infrastructure/`, `interfaces/http/` y `server.mjs` (*Composition Root*).
 - **Base de Datos (MySQL / MariaDB en XAMPP):**
   - Instancia compartida dividida en 3 bases de datos lógicas con aislamiento de usuarios SQL:
     - `restaurante_usuarios` (usuario `gb_usuarios`)
@@ -42,12 +44,15 @@ Gourmet-Bistro/
 │   │   ├── 002_catalogo.sql
 │   │   └── 003_pedidos.sql
 │   ├── services/
-│   │   ├── shared/           # Reglas de dominio puras (domain.mjs) e infraestructura (infra.mjs)
-│   │   ├── ms-usuarios/      # Microservicio de Usuarios y Autenticación (Puerto 4001)
-│   │   ├── ms-catalogo/      # Microservicio de Catálogo y Mesas (Puerto 4002)
-│   │   └── ms-pedidos/       # Microservicio de Pedidos y Cocina (Puerto 4003)
+│   │   ├── shared/           # Utilidades técnicas transversales (infra.mjs)
+│   │   ├── ms-usuarios/      # Microservicio DDD + Hexagonal de Identidad y Roles (Puerto 4001)
+│   │   ├── ms-catalogo/      # Microservicio DDD + Hexagonal de Catálogo y Mesas (Puerto 4002)
+│   │   ├── ms-pedidos/       # Microservicio DDD + Hexagonal de Pedidos y Cocina KDS (Puerto 4003)
+│   │   └── ms-snapshots/     # Microservicio DDD + Hexagonal de Auditoría y Snapshots (Puerto 4004)
 │   └── tests/
-│       └── domain.test.mjs   # Pruebas unitarias PU-01 a PU-05
+│       ├── domain.test.mjs   # Pruebas unitarias DDD PU-01 a PU-06
+│       ├── e2e.test.js       # Pruebas E2E del clúster de microservicios
+│       └── sprint3-integration.test.js
 ├── src/                      # Código fuente del Frontend React
 │   ├── components/           # Componentes (Navbar, LoginView, AmbientTwinkle, StatusBadge, etc.)
 │   ├── context/              # RestaurantContext integrado con apiClient.ts

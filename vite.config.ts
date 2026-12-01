@@ -34,8 +34,8 @@ export default defineConfig(() => {
       proxy: {
         '/api/auth': { target: 'http://127.0.0.1:4001', changeOrigin: true },
         '/api/usuarios': { target: 'http://127.0.0.1:4001', changeOrigin: true },
-        '/api/snapshots': { target: 'http://127.0.0.1:4001', changeOrigin: true },
-        '/api/versionamiento': { target: 'http://127.0.0.1:4001', changeOrigin: true },
+        '/api/snapshots': { target: 'http://127.0.0.1:4004', changeOrigin: true },
+        '/api/versionamiento': { target: 'http://127.0.0.1:4004', changeOrigin: true },
         '/api/productos': { target: 'http://127.0.0.1:4002', changeOrigin: true },
         '/api/mesas': { target: 'http://127.0.0.1:4002', changeOrigin: true },
         '/api/pedidos': { target: 'http://127.0.0.1:4003', changeOrigin: true },

@@ -22,7 +22,7 @@ Carlos Fabian Martinez Mora
 | DESARROLLO SPRINT 3 |
 | :--- |
 
-En este documento se describe el trabajo realizado y los objetivos cumplidos para el Sprint 3 del proyecto **MesaLink POS** (anteriormente Gourmet Bistro / SysFood). El sistema está compuesto por una arquitectura frontend moderna en React 19 + TypeScript + Vite y tres microservicios backend en Node.js conectados a MySQL (XAMPP).
+En este documento se describe el trabajo realizado y los objetivos cumplidos para el Sprint 3 del proyecto **MesaLink POS** (anteriormente Gourmet Bistro / SysFood). El sistema está compuesto por una arquitectura frontend moderna en React 19 + TypeScript + Vite y **cuatro microservicios backend independientes en Node.js estructurados bajo DDD (Domain-Driven Design) y Arquitectura Hexagonal Limpia** (`domain/`, `application/`, `infrastructure/`, `interfaces/http/` y `server.mjs` como *Composition Root*), conectados a MySQL (XAMPP) sin arquitectura monolítica.
 
 A continuación, se documenta el cumplimiento de los cinco entregables requeridos:
 
@@ -90,9 +90,21 @@ Se conectó cada interfaz de usuario con su correspondiente microservicio backen
   - `GET /api/tables`, `POST /api/tables`, `PUT /api/tables/:id`, `DELETE /api/tables/:id`: Operaciones CRUD sobre mesas.
 
 - **`ms-pedidos` (Puerto :4003):**
-  - `GET /api/orders`: Consulta de comandas con filtrado por estado y mesa.
-  - `POST /api/orders`: Creación atómica de pedidos con sus líneas de detalle en una única transacción de base de datos.
-  - `PATCH /api/orders/:id/status`: Transición controlada del estado del pedido en la máquina de estados KDS.
+  - `GET /api/pedidos`: Consulta de comandas con filtrado por estado y mesa.
+  - `POST /api/pedidos`: Creación atómica de pedidos con sus líneas de detalle en una única transacción de base de datos, respaldada por el *Aggregate Root* `Order` y el *Value Object* `Money`.
+  - `PATCH /api/pedidos/:id/estado`: Transición controlada del estado del pedido en la máquina de estados KDS (`OrderStatus`).
+
+- **`ms-snapshots` (Puerto :4004):**
+  - Bounded Context independiente de auditoría y versionamiento Git (`GET /api/versionamiento/git`, `GET /api/snapshots`, `POST /api/snapshots`, `POST /api/snapshots/:id/rollback`).
+  - Orquesta exportación y restauración del clúster mediante `HttpClusterStateGateway` vía HTTP interno, sin acoplamiento con `ms-usuarios`.
+
+### 2.1.1. Arquitectura Hexagonal Limpia y DDD por Microservicio
+Cada microservicio separa estrictamente sus capas internas (sin arquitectura monolítica):
+- `domain/`: Entidades (`Order`, `OrderItem`, `Product`, `Table`, `User`, `Snapshot`), *Value Objects* (`Money`, `OrderStatus`) e invariantes puras sin dependencias de Express ni MySQL.
+- `application/`: Casos de uso puros que orquestan puertos inyectados.
+- `infrastructure/`: Adaptadores secundarios (`MySql*Repository`, `Http*Gateway`, `BcryptPasswordHasher`, `GitCliAdapter`).
+- `interfaces/http/`: Adaptadores primarios (Routers Express + validación Zod `.strict()`).
+- `server.mjs`: *Composition Root* que inyecta dependencias y levanta cada servicio en su puerto independiente.
 
 ### 2.2. Manejo de Estados y Respuestas
 - **Estados de Carga:** Se implementaron indicadores `isLoading` y esqueletos visuales durante la comunicación de red para evitar clics dobles.
@@ -163,13 +175,16 @@ Ejecutadas sobre los microservicios backend y endpoints API (`backend/tests/spri
 - **Entregable 5:** Happy Path completo de Comanda, Cocina KDS y Liberación de Mesas: **Aprobado**.
 - **Resultado:** 4 suites de prueba, **4 aprobadas (100%)**.
 
-### 5.3. Pruebas Unitarias de Microservicios (`npm run test:services`)
-Ejecutadas sobre `backend/tests/*.test.mjs`:
-- **Resultado:** 5 pruebas ejecutadas, **5 aprobadas (100%)**.
+### 5.3. Pruebas Unitarias DDD de Microservicios (`npm run test:services`)
+Ejecutadas sobre `backend/tests/domain.test.mjs` validando `Order`, `Money`, `OrderStatus`, `Product`, `Table` y `User`:
+- **Resultado:** 6 pruebas ejecutadas, **6 aprobadas (100%)**.
 
-### 5.4. Verificación de Tipos TypeScript (`npm run lint`)
-- **Comando:** `tsc --noEmit`
-- **Resultado:** **0 errores de compilación**.
+### 5.4. Pruebas E2E del Clúster de 4 Microservicios (`npm run test:e2e`)
+Ejecutadas sobre `backend/tests/e2e.test.js` (login, RBAC 403, catálogo, snapshot en `:4004`, modificación, rollback y logout):
+- **Resultado:** 7 pruebas ejecutadas, **7 aprobadas (100%)**.
+
+### 5.5. Verificación de Tipos TypeScript y Sintaxis (`npm run lint` y `npm run check:services`)
+- **Resultado:** **0 errores de compilación y sintaxis**.
 
 ---
 
