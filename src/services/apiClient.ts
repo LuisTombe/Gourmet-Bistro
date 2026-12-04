@@ -145,12 +145,54 @@ export async function request<T>(path: string, options: RequestConfig = {}): Pro
 
 const json = (value: unknown) => JSON.stringify(value);
 
+export type AccessRequestItem = {
+  id_solicitud: number;
+  id_usuario: number;
+  nombre_usuario: string;
+  rol: Rol;
+  motivo: string;
+  estado: 'pendiente' | 'aprobado' | 'rechazado' | 'usado';
+  expira_en: string | null;
+  aprobado_por: number | null;
+  creado_en: string;
+};
+
+export type PasswordResetItem = {
+  id_recuperacion: number;
+  id_usuario: number;
+  nombre_usuario: string;
+  estado: 'pendiente' | 'aprobado' | 'rechazado' | 'usado';
+  expira_en: string | null;
+  aprobado_por: number | null;
+  creado_en: string;
+};
+
 export const api = {
   auth: {
     login: (nombre_usuario: string, contrasena: string) =>
       request<{ usuario: Usuario }>('/api/auth/login', {
         method: 'POST',
         body: json({ nombre_usuario, contrasena }),
+      }),
+    requestAccessToken: (nombre_usuario: string, motivo?: string) =>
+      request<{ id_solicitud: number; estado: string; mensaje: string }>(
+        '/api/auth/access-requests',
+        { method: 'POST', body: json({ nombre_usuario, motivo }) }
+      ),
+    loginWithToken: (nombre_usuario: string, token_acceso: string) =>
+      request<{ usuario: Usuario }>('/api/auth/token-login', {
+        method: 'POST',
+        body: json({ nombre_usuario, token_acceso }),
+      }),
+    requestPasswordReset: (nombre_usuario: string) =>
+      request<{ id_recuperacion: number; estado: string; mensaje: string }>(
+        '/api/auth/password-reset/request',
+        { method: 'POST', body: json({ nombre_usuario }) }
+      ),
+    confirmPasswordReset: (nombre_usuario: string, codigo: string, nueva_contrasena: string) =>
+      request<{ ok: boolean; mensaje: string }>('/api/auth/password-reset/confirm', {
+        method: 'POST',
+        body: json({ nombre_usuario, codigo, nueva_contrasena }),
       }),
     me: () => request<{ usuario: Usuario }>('/api/auth/me', { cacheTtlMs: 5000 }),
     logout: () => request<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
@@ -172,6 +214,24 @@ export const api = {
     editar: (id: number, input: { nombre_usuario?: string; rol?: Rol }) =>
       request(`/api/usuarios/${id}`, { method: 'PATCH', body: json(input) }),
     desactivar: (id: number) => request(`/api/usuarios/${id}/desactivar`, { method: 'PATCH' }),
+    listarSolicitudesAcceso: () =>
+      request<{ solicitudes: AccessRequestItem[] }>('/api/usuarios/access-requests'),
+    aprobarSolicitudAcceso: (id: number) =>
+      request<{ ok: boolean; id_solicitud: number; token_acceso: string; expira_en_minutos: number }>(
+        `/api/usuarios/access-requests/${id}/approve`,
+        { method: 'POST' }
+      ),
+    rechazarSolicitudAcceso: (id: number) =>
+      request<{ ok: boolean }>(`/api/usuarios/access-requests/${id}/reject`, { method: 'POST' }),
+    listarSolicitudesRecuperacion: () =>
+      request<{ solicitudes: PasswordResetItem[] }>('/api/usuarios/password-resets'),
+    aprobarSolicitudRecuperacion: (id: number) =>
+      request<{
+        ok: boolean;
+        id_recuperacion: number;
+        codigo_recuperacion: string;
+        expira_en_minutos: number;
+      }>(`/api/usuarios/password-resets/${id}/approve`, { method: 'POST' }),
   },
   productos: {
     listar: (params?: { limit?: number; offset?: number; cursor?: number }) => {

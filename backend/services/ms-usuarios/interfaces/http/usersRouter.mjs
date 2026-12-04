@@ -16,6 +16,26 @@ const loginSchema = z.object({
   contrasena: z.string().min(1),
 });
 
+const accessRequestSchema = z.object({
+  nombre_usuario: z.string().trim().min(1).max(50),
+  motivo: z.string().trim().max(200).optional(),
+});
+
+const tokenLoginSchema = z.object({
+  nombre_usuario: z.string().trim().min(1).max(50),
+  token_acceso: z.string().trim().min(4).max(64),
+});
+
+const resetRequestSchema = z.object({
+  nombre_usuario: z.string().trim().min(1).max(50),
+});
+
+const resetConfirmSchema = z.object({
+  nombre_usuario: z.string().trim().min(1).max(50),
+  codigo: z.string().trim().min(4).max(32),
+  nueva_contrasena: z.string().min(8).max(128),
+});
+
 const createUserSchema = z
   .object({
     nombre_usuario: z.string().trim().min(1).max(50),
@@ -137,6 +157,106 @@ export function createUsersRouter({ useCases, userRepository }) {
       await useCases.logout(cookieValue(req));
       res.setHeader('Set-Cookie', clearSessionCookie());
       res.json({ ok: true });
+    })
+  );
+
+  // Acceso por Token con aprobación del Administrador
+  router.post(
+    '/api/auth/access-requests',
+    loginRateLimiter,
+    asyncRoute(async (req, res) => {
+      const input = accessRequestSchema.parse(req.body);
+      const result = await useCases.requestAccessToken(input);
+      res.status(201).json(result);
+    })
+  );
+
+  router.post(
+    '/api/auth/token-login',
+    loginRateLimiter,
+    asyncRoute(async (req, res) => {
+      const input = tokenLoginSchema.parse(req.body);
+      const sessionHours = Number(process.env.SESSION_HOURS) || 8;
+      const { usuario, token } = await useCases.loginWithAccessToken({ ...input, sessionHours });
+      res.setHeader('Set-Cookie', sessionCookie(token, sessionHours));
+      res.json({ usuario });
+    })
+  );
+
+  // Recuperación de Contraseña con aprobación del Administrador
+  router.post(
+    '/api/auth/password-reset/request',
+    loginRateLimiter,
+    asyncRoute(async (req, res) => {
+      const input = resetRequestSchema.parse(req.body);
+      const result = await useCases.requestPasswordReset(input);
+      res.status(201).json(result);
+    })
+  );
+
+  router.post(
+    '/api/auth/password-reset/confirm',
+    loginRateLimiter,
+    asyncRoute(async (req, res) => {
+      const input = resetConfirmSchema.parse(req.body);
+      const result = await useCases.confirmPasswordReset(input);
+      res.json(result);
+    })
+  );
+
+  // Administración de Solicitudes de Token y Recuperación (solo Administrador)
+  router.get(
+    '/api/usuarios/access-requests',
+    guard('administrador'),
+    asyncRoute(async (_req, res) => {
+      res.json(await useCases.listAccessRequests());
+    })
+  );
+
+  router.post(
+    '/api/usuarios/access-requests/:id/approve',
+    guard('administrador'),
+    asyncRoute(async (req, res) => {
+      res.json(
+        await useCases.approveAccessRequest({
+          requestId: parseId(req),
+          adminActor: req.actor,
+        })
+      );
+    })
+  );
+
+  router.post(
+    '/api/usuarios/access-requests/:id/reject',
+    guard('administrador'),
+    asyncRoute(async (req, res) => {
+      res.json(
+        await useCases.rejectAccessRequest({
+          requestId: parseId(req),
+          adminActor: req.actor,
+        })
+      );
+    })
+  );
+
+  router.get(
+    '/api/usuarios/password-resets',
+    guard('administrador'),
+    asyncRoute(async (_req, res) => {
+      res.json(await useCases.listPasswordResetRequests());
+    })
+  );
+
+  router.post(
+    '/api/usuarios/password-resets/:id/approve',
+    guard('administrador'),
+    asyncRoute(async (req, res) => {
+      res.json(
+        await useCases.approvePasswordReset({
+          requestId: parseId(req),
+          adminActor: req.actor,
+        })
+      );
     })
   );
 

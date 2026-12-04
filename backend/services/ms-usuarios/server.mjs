@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import express from 'express';
 import {
   poolFor,
@@ -22,7 +23,13 @@ import { createUsersRouter } from './interfaces/http/usersRouter.mjs';
 const db = poolFor('usuarios');
 const userRepository = new MySqlUserRepository(db);
 const passwordHasher = new BcryptPasswordHasher(12);
-const tokenService = { hash: hashToken, issue: issueToken };
+const tokenService = {
+  hash: hashToken,
+  issue: issueToken,
+  issueAccessCode: () =>
+    `MLK-${crypto.randomBytes(2).toString('hex').toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+  issueResetCode: () => crypto.randomBytes(3).toString('hex').toUpperCase(),
+};
 const cache = {
   get: cacheGet,
   set: cacheSet,
