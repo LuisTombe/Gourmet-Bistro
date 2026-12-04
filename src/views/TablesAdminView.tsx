@@ -3,6 +3,7 @@ import { useRestaurant } from '../context/RestaurantContext.tsx';
 import { Table } from '../types/index.ts';
 import { StatusBadge } from '../components/ui/StatusBadge.tsx';
 import { PageHeader } from '../components/ui/PageHeader.tsx';
+import { ResponsiveSelect } from '../components/ui/ResponsiveSelect.tsx';
 import {
   UtensilsCrossed,
   Plus,
@@ -188,18 +189,18 @@ export const TablesAdminView: React.FC = () => {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between shrink-0">
               <h3 className="text-lg font-bold">
                 {editingTable ? 'Modificar Mesa' : 'Registrar Nueva Mesa'}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-5 space-y-4">
+            <form onSubmit={handleSave} className="p-5 space-y-4 overflow-y-auto overscroll-contain">
               {formError && (
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
@@ -242,15 +243,16 @@ export const TablesAdminView: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Sector del Restaurante
                 </label>
-                <select
+                <ResponsiveSelect
+                  ariaLabel="Sector del Restaurante"
                   value={area}
-                  onChange={(e) => setArea(e.target.value as any)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
-                >
-                  <option value="Salón Principal">Salón Principal</option>
-                  <option value="Terraza Gourmet">Terraza Gourmet</option>
-                  <option value="Zona VIP">Zona VIP</option>
-                </select>
+                  onChange={(v) => setArea(v as any)}
+                  options={[
+                    { value: 'Salón Principal', label: 'Salón Principal' },
+                    { value: 'Terraza Gourmet', label: 'Terraza Gourmet' },
+                    { value: 'Zona VIP', label: 'Zona VIP' },
+                  ]}
+                />
               </div>
 
               <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">

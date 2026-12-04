@@ -5,6 +5,7 @@ import { PageHeader } from '../components/ui/PageHeader.tsx';
 import { EmptyState } from '../components/ui/EmptyState.tsx';
 import { useDebounce } from '../hooks/useDebounce.ts';
 import { OptimizedImage } from '../components/ui/OptimizedImage.tsx';
+import { ResponsiveSelect } from '../components/ui/ResponsiveSelect.tsx';
 import {
   BookOpen,
   Plus,
@@ -308,18 +309,18 @@ export const MenuAdminView: React.FC = () => {
 
       {/* Add / Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between shrink-0">
               <h3 className="text-lg font-bold">
                 {editingProduct ? 'Modificar Producto' : 'Registrar Nuevo Producto'}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-5 space-y-4">
+            <form onSubmit={handleSave} className="p-5 space-y-4 overflow-y-auto overscroll-contain">
               {formError && (
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
@@ -354,7 +355,7 @@ export const MenuAdminView: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Precio ($ COP) *
@@ -365,7 +366,7 @@ export const MenuAdminView: React.FC = () => {
                     onChange={(e) => setPrice(e.target.value === '' ? '' : Number(e.target.value))}
                     placeholder="45000"
                     min="100"
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                    className="w-full min-h-[44px] px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#C2410C]"
                     required
                   />
                 </div>
@@ -374,49 +375,52 @@ export const MenuAdminView: React.FC = () => {
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Categoría
                   </label>
-                  <select
+                  <ResponsiveSelect
+                    ariaLabel="Categoría del producto"
                     value={category}
-                    onChange={(e) => setCategory(e.target.value as ProductCategory)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
-                  >
-                    <option value="Entradas">Entradas</option>
-                    <option value="Carnes & Grill">Carnes & Grill</option>
-                    <option value="Pastas & Risottos">Pastas & Risottos</option>
-                    <option value="Postres">Postres</option>
-                    <option value="Bebidas & Bar">Bebidas & Bar</option>
-                  </select>
+                    onChange={(v) => setCategory(v as ProductCategory)}
+                    options={[
+                      { value: 'Entradas', label: 'Entradas' },
+                      { value: 'Carnes & Grill', label: 'Carnes & Grill' },
+                      { value: 'Pastas & Risottos', label: 'Pastas & Risottos' },
+                      { value: 'Postres', label: 'Postres' },
+                      { value: 'Bebidas & Bar', label: 'Bebidas & Bar' },
+                    ]}
+                  />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Estación de Cocina
                   </label>
-                  <select
+                  <ResponsiveSelect
+                    ariaLabel="Estación de Cocina"
                     value={station}
-                    onChange={(e) => setStation(e.target.value as any)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
-                  >
-                    <option value="Cocina">Cocina General</option>
-                    <option value="Parrilla">Parrilla / Grill</option>
-                    <option value="Pastelería">Pastelería</option>
-                    <option value="Bar">Bar</option>
-                  </select>
+                    onChange={(v) => setStation(v as any)}
+                    options={[
+                      { value: 'Cocina', label: 'Cocina General' },
+                      { value: 'Parrilla', label: 'Parrilla / Grill' },
+                      { value: 'Pastelería', label: 'Pastelería' },
+                      { value: 'Bar', label: 'Bar' },
+                    ]}
+                  />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Disponibilidad Inicial
                   </label>
-                  <select
+                  <ResponsiveSelect
+                    ariaLabel="Disponibilidad Inicial"
                     value={available ? 'yes' : 'no'}
-                    onChange={(e) => setAvailable(e.target.value === 'yes')}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
-                  >
-                    <option value="yes">Disponible para pedidos</option>
-                    <option value="no">Agotado / No disponible</option>
-                  </select>
+                    onChange={(v) => setAvailable(v === 'yes')}
+                    options={[
+                      { value: 'yes', label: 'Disponible para pedidos', badge: 'Activo', badgeVariant: 'success' },
+                      { value: 'no', label: 'Agotado / No disponible', badge: 'Inactivo', badgeVariant: 'danger' },
+                    ]}
+                  />
                 </div>
               </div>
 

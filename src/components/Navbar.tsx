@@ -241,151 +241,159 @@ export const Navbar: React.FC = React.memo(() => {
               </button>
 
               {profilePanelOpen && (
-                <div
-                  style={{
-                    boxShadow:
-                      'rgba(247, 59, 32, 0.1) 0px 12px 32px 0px, rgba(54, 8, 2, 0.06) 0px 2px 8px 0px',
-                  }}
-                  className="absolute right-0 top-full mt-2.5 w-[calc(100vw-2rem)] sm:w-80 max-w-sm max-h-[calc(100vh-5rem)] overflow-y-auto bg-[#ffffff] border border-[#e7dcdb] rounded-2xl z-[60] divide-y divide-[#e7dcdb]"
-                >
-                  <div className="p-4 bg-[#fdedea]/45">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full overflow-hidden border border-[#f73b20]/30 shrink-0">
-                        <OptimizedImage
-                          src={currentUser.avatar || '/assets/dishes/avatar.svg'}
-                          alt={currentUser.name}
-                          width={40}
-                          height={40}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="font-medium text-[#360802] text-sm truncate">
-                          {currentUser.name}
+                <>
+                  {/* Backdrop táctil en móvil para cerrar al tocar fuera */}
+                  <div
+                    className="sm:hidden fixed inset-0 top-[64px] bg-[#292524]/25 z-[55]"
+                    onClick={() => setProfilePanelOpen(false)}
+                    aria-hidden="true"
+                  />
+                  <div
+                    style={{
+                      boxShadow:
+                        'rgba(194, 65, 12, 0.12) 0px 12px 32px 0px, rgba(41, 37, 36, 0.08) 0px 2px 8px 0px',
+                    }}
+                    className="fixed inset-x-4 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-80 max-w-none sm:max-w-sm max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl z-[60] divide-y divide-[#E7E5E4]"
+                  >
+                    <div className="p-4 bg-[#FFF7ED]/70">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full overflow-hidden border border-[#C2410C]/30 shrink-0">
+                          <OptimizedImage
+                            src={currentUser.avatar || '/assets/dishes/avatar.svg'}
+                            alt={currentUser.name}
+                            width={40}
+                            height={40}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                        <div className="text-xs text-[#74514b] truncate">
-                          @{currentUser.username}
+                        <div className="flex-1 min-w-0">
+                          <div className="font-medium text-[#292524] text-sm truncate">
+                            {currentUser.name}
+                          </div>
+                          <div className="text-xs text-[#57534E] truncate">
+                            @{currentUser.username}
+                          </div>
+                          <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.04em] px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#C2410C] border border-[#E7E5E4]">
+                            <ShieldCheck className="w-3 h-3" />
+                            {currentUser.role}
+                          </span>
                         </div>
-                        <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.04em] px-2 py-0.5 rounded-full bg-[#ffffff] text-[#f73b20] border border-[#e7dcdb]">
-                          <ShieldCheck className="w-3 h-3" />
-                          {currentUser.role}
-                        </span>
                       </div>
                     </div>
-                  </div>
 
-                  {role === 'administrador' && (
-                    <div className="p-3">
-                      <div className="px-2 py-1 text-[11px] font-medium text-[#74514b] uppercase tracking-[0.04em] flex items-center gap-1.5">
-                        <Settings className="w-3.5 h-3.5 text-[#f73b20]" />
-                        <span>Administración</span>
+                    {role === 'administrador' && (
+                      <div className="p-3">
+                        <div className="px-2 py-1 text-[11px] font-medium text-[#57534E] uppercase tracking-[0.04em] flex items-center gap-1.5">
+                          <Settings className="w-3.5 h-3.5 text-[#C2410C]" />
+                          <span>Administración</span>
+                        </div>
+
+                        <div className="mt-1 space-y-1">
+                          <button
+                            onClick={() => {
+                              setActiveView('menu');
+                              setProfilePanelOpen(false);
+                            }}
+                            className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                              activeView === 'menu'
+                                ? 'bg-[#C2410C] text-white font-medium'
+                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <BookOpen
+                                className={`w-4 h-4 ${
+                                  activeView === 'menu' ? 'text-white' : 'text-[#C2410C]'
+                                }`}
+                              />
+                              <span>Menú del Restaurante</span>
+                            </div>
+                            {activeView === 'menu' && <Check className="w-4 h-4 text-white" />}
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              setActiveView('gestion-mesas');
+                              setProfilePanelOpen(false);
+                            }}
+                            className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                              activeView === 'gestion-mesas'
+                                ? 'bg-[#C2410C] text-white font-medium'
+                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <UtensilsCrossed
+                                className={`w-4 h-4 ${
+                                  activeView === 'gestion-mesas' ? 'text-white' : 'text-[#C2410C]'
+                                }`}
+                              />
+                              <span>Gestión de Mesas</span>
+                            </div>
+                            {activeView === 'gestion-mesas' && <Check className="w-4 h-4 text-white" />}
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              setActiveView('usuarios');
+                              setProfilePanelOpen(false);
+                            }}
+                            className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                              activeView === 'usuarios'
+                                ? 'bg-[#C2410C] text-white font-medium'
+                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <Users
+                                className={`w-4 h-4 ${
+                                  activeView === 'usuarios' ? 'text-white' : 'text-[#C2410C]'
+                                }`}
+                              />
+                              <span>Personal y Accesos</span>
+                            </div>
+                            {activeView === 'usuarios' && <Check className="w-4 h-4 text-white" />}
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              setActiveView('versionamiento');
+                              setProfilePanelOpen(false);
+                            }}
+                            className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                              activeView === 'versionamiento'
+                                ? 'bg-[#C2410C] text-white font-medium'
+                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <GitBranch
+                                className={`w-4 h-4 ${
+                                  activeView === 'versionamiento' ? 'text-white' : 'text-[#C2410C]'
+                                }`}
+                              />
+                              <span>Versionamiento & Git</span>
+                            </div>
+                            {activeView === 'versionamiento' && <Check className="w-4 h-4 text-white" />}
+                          </button>
+                        </div>
                       </div>
+                    )}
 
-                      <div className="mt-1 space-y-1">
-                        <button
-                          onClick={() => {
-                            setActiveView('menu');
-                            setProfilePanelOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
-                            activeView === 'menu'
-                              ? 'bg-[#f73b20] text-white font-medium'
-                              : 'text-[#360802] hover:bg-[#fdedea]'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <BookOpen
-                              className={`w-4 h-4 ${
-                                activeView === 'menu' ? 'text-white' : 'text-[#f73b20]'
-                              }`}
-                            />
-                            <span>Menú del Restaurante</span>
-                          </div>
-                          {activeView === 'menu' && <Check className="w-4 h-4 text-white" />}
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setActiveView('gestion-mesas');
-                            setProfilePanelOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
-                            activeView === 'gestion-mesas'
-                              ? 'bg-[#f73b20] text-white font-medium'
-                              : 'text-[#360802] hover:bg-[#fdedea]'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <UtensilsCrossed
-                              className={`w-4 h-4 ${
-                                activeView === 'gestion-mesas' ? 'text-white' : 'text-[#f73b20]'
-                              }`}
-                            />
-                            <span>Gestión de Mesas</span>
-                          </div>
-                          {activeView === 'gestion-mesas' && <Check className="w-4 h-4 text-white" />}
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setActiveView('usuarios');
-                            setProfilePanelOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
-                            activeView === 'usuarios'
-                              ? 'bg-[#f73b20] text-white font-medium'
-                              : 'text-[#360802] hover:bg-[#fdedea]'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <Users
-                              className={`w-4 h-4 ${
-                                activeView === 'usuarios' ? 'text-white' : 'text-[#f73b20]'
-                              }`}
-                            />
-                            <span>Personal y Accesos</span>
-                          </div>
-                          {activeView === 'usuarios' && <Check className="w-4 h-4 text-white" />}
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setActiveView('versionamiento');
-                            setProfilePanelOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
-                            activeView === 'versionamiento'
-                              ? 'bg-[#f73b20] text-white font-medium'
-                              : 'text-[#360802] hover:bg-[#fdedea]'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <GitBranch
-                              className={`w-4 h-4 ${
-                                activeView === 'versionamiento' ? 'text-white' : 'text-[#f73b20]'
-                              }`}
-                            />
-                            <span>Versionamiento & Git</span>
-                          </div>
-                          {activeView === 'versionamiento' && <Check className="w-4 h-4 text-white" />}
-                        </button>
-                      </div>
+                    <div className="p-2.5 bg-[#FAF8F5]">
+                      <button
+                        onClick={() => {
+                          logout();
+                          setProfilePanelOpen(false);
+                        }}
+                        className="w-full min-h-[40px] flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-[#991B1B] hover:bg-[#FEE2E2] transition-colors font-medium cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Cerrar Sesión</span>
+                      </button>
                     </div>
-                  )}
-
-                  <div className="p-2.5 bg-[#fdedea]/25">
-                    <button
-                      onClick={() => {
-                        logout();
-                        setProfilePanelOpen(false);
-                      }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-[#fb2d54] hover:bg-[#fdedea] transition-colors font-medium cursor-pointer"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>Cerrar Sesión</span>
-                    </button>
                   </div>
-                </div>
+                </>
               )}
             </div>
           </div>

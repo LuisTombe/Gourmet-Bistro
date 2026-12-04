@@ -58,6 +58,14 @@ interface RequestConfig extends RequestInit {
   bypassCache?: boolean;
 }
 
+// Base URL configurable para despliegues desacoplados (Google AI Studio / Cloud Run / Nginx)
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+function resolveApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE_URL}${path}`;
+}
+
 export async function request<T>(path: string, options: RequestConfig = {}): Promise<T> {
   const method = (options.method || 'GET').toUpperCase();
   const timeoutMs = options.timeoutMs ?? 6000;
@@ -96,7 +104,7 @@ export async function request<T>(path: string, options: RequestConfig = {}): Pro
   const fetchPromise = (async () => {
     let response: Response;
     try {
-      response = await fetch(path, {
+      response = await fetch(resolveApiUrl(path), {
         ...options,
         method,
         headers,

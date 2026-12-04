@@ -6,6 +6,7 @@ import { FoodDetailModal } from '../components/showcase/FoodDetailModal.tsx';
 import { PLATES_CATALOG } from '../data/platesCatalog.ts';
 import { useDebounce } from '../hooks/useDebounce.ts';
 import { OptimizedImage } from '../components/ui/OptimizedImage.tsx';
+import { ResponsiveSelect } from '../components/ui/ResponsiveSelect.tsx';
 import {
   Search,
   Plus,
@@ -379,10 +380,10 @@ export const NewOrderView: React.FC = () => {
             boxShadow:
               'rgba(247, 59, 32, 0.1) 0px 8px 24px 0px, rgba(247, 59, 32, 0.05) 0px 2px 8px 0px',
           }}
-          className="lg:col-span-5 xl:col-span-4 bg-[#ffffff] rounded-2xl border border-[#e7dcdb] overflow-hidden sticky top-24"
+          className="lg:col-span-5 xl:col-span-4 bg-[#ffffff] rounded-2xl border border-[#e7dcdb] overflow-visible lg:sticky lg:top-24"
         >
           {/* Editorial Ticket Header */}
-          <div className="bg-[#fdedea] text-[#360802] p-5 border-b border-[#e7dcdb]">
+          <div className="bg-[#FFF7ED] text-[#292524] p-5 border-b border-[#E7E5E4] rounded-t-2xl">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-[#f73b20] text-white flex items-center justify-center">
@@ -404,37 +405,44 @@ export const NewOrderView: React.FC = () => {
 
             {/* Table Selection Dropdown */}
             <div>
-              <label className="block text-[11px] font-medium text-[#74514b] uppercase tracking-[0.04em] mb-1.5">
+              <label
+                htmlFor="order-table-select"
+                className="block text-[11px] font-medium text-[#57534E] uppercase tracking-[0.04em] mb-1.5"
+              >
                 Asignar a Mesa
               </label>
-              <select
-                value={selectedTableId || ''}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
+              <ResponsiveSelect
+                id="order-table-select"
+                ariaLabel="Asignar a Mesa"
+                placeholder="-- Seleccione una mesa --"
+                value={selectedTableId ? String(selectedTableId) : ''}
+                hasError={isSelectedTableOccupied}
+                onChange={(rawVal) => {
+                  const val = Number(rawVal);
                   setSelectedTableId(val || null);
                   const found = tables.find((t) => t.id === val) || null;
                   setSelectedTableForOrder(found);
                   setErrorMsg(null);
                 }}
-                className={`w-full py-2.5 px-3.5 rounded-2xl text-sm font-medium border transition-colors ${
-                  isSelectedTableOccupied
-                    ? 'bg-[#fdedea] border-[#fb2d54] text-[#fb2d54]'
-                    : 'bg-[#ffffff] border-[#e7dcdb] text-[#360802] focus:outline-none focus:border-[#f73b20]'
-                }`}
-              >
-                <option value="">-- Seleccione una mesa --</option>
-                {tables.map((t) => {
-                  const status = getTableStatus(t.id);
-                  return (
-                    <option key={t.id} value={t.id}>
-                      Mesa {t.tableNumber < 10 ? `0${t.tableNumber}` : t.tableNumber} ({t.area} - {t.capacity}p) — {status}
-                    </option>
-                  );
-                })}
-              </select>
+                options={[
+                  { value: '', label: '-- Seleccione una mesa --' },
+                  ...tables.map((t) => {
+                    const status = getTableStatus(t.id);
+                    return {
+                      value: String(t.id),
+                      label: `Mesa ${t.tableNumber < 10 ? `0${t.tableNumber}` : t.tableNumber}`,
+                      sublabel: `${t.area} · ${t.capacity} comensales`,
+                      badge: status,
+                      badgeVariant: (status === 'Disponible' ? 'success' : 'danger') as
+                        | 'success'
+                        | 'danger',
+                    };
+                  }),
+                ]}
+              />
 
               {isSelectedTableOccupied && (
-                <p className="text-[11px] text-[#fb2d54] font-medium mt-1.5">
+                <p className="text-[11px] text-[#991B1B] font-medium mt-1.5">
                   Esta mesa ya tiene un pedido activo en curso. Seleccione una mesa disponible.
                 </p>
               )}
@@ -537,7 +545,7 @@ export const NewOrderView: React.FC = () => {
           </div>
 
           {/* Totals & Submit Footer */}
-          <div className="p-5 bg-[#ffffff] border-t border-[#e7dcdb] space-y-3.5">
+          <div className="p-5 bg-[#ffffff] border-t border-[#e7dcdb] space-y-3.5 rounded-b-2xl">
             <div className="flex items-center justify-between text-xs text-[#74514b]">
               <span>Subtotal ({draftCart.reduce((s, i) => s + i.quantity, 0)} productos):</span>
               <span className="font-medium text-[#360802] tabular-nums">

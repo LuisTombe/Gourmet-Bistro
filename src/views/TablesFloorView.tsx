@@ -5,6 +5,7 @@ import { TableCard } from '../components/TableCard.tsx';
 import { StatusBadge } from '../components/ui/StatusBadge.tsx';
 import { EmptyState } from '../components/ui/EmptyState.tsx';
 import { OptimizedImage } from '../components/ui/OptimizedImage.tsx';
+import { ResponsiveSelect } from '../components/ui/ResponsiveSelect.tsx';
 import { FoodPlateShowcase } from '../components/showcase/FoodPlateShowcase.tsx';
 import { FoodDetailModal } from '../components/showcase/FoodDetailModal.tsx';
 import { PLATES_CATALOG, PlateMeta } from '../data/platesCatalog.ts';
@@ -534,19 +535,20 @@ export const TablesFloorView: React.FC = () => {
           </div>
 
           {areas.length > 2 && (
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#74514b]">Área:</span>
-              <select
-                value={areaFilter}
-                onChange={(e) => setAreaFilter(e.target.value)}
-                className="text-xs bg-[#ffffff] border border-[#e7dcdb] rounded-xl px-3.5 py-2 font-medium text-[#360802] focus:outline-none focus:border-[#f73b20]"
-              >
-                {areas.map((a) => (
-                  <option key={a} value={a}>
-                    {a === 'all' ? 'Todas las áreas' : a}
-                  </option>
-                ))}
-              </select>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <span className="text-xs text-[#57534E] shrink-0">Área:</span>
+              <div className="flex-1 sm:w-48">
+                <ResponsiveSelect
+                  ariaLabel="Filtrar mesas por área"
+                  value={areaFilter}
+                  onChange={setAreaFilter}
+                  triggerClassName="text-xs py-2 min-h-[40px]"
+                  options={areas.map((a) => ({
+                    value: a,
+                    label: a === 'all' ? 'Todas las áreas' : a,
+                  }))}
+                />
+              </div>
             </div>
           )}
         </div>

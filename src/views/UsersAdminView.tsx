@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useRestaurant } from '../context/RestaurantContext.tsx';
 import { User, UserRole } from '../types/index.ts';
 import { PageHeader } from '../components/ui/PageHeader.tsx';
+import { ResponsiveSelect } from '../components/ui/ResponsiveSelect.tsx';
 import {
   Users,
   Plus,
@@ -227,18 +228,18 @@ export const UsersAdminView: React.FC = () => {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between shrink-0">
               <h3 className="text-lg font-bold">
                 {editingUser ? 'Modificar Empleado' : 'Registrar Nuevo Empleado'}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-5 space-y-4">
+            <form onSubmit={handleSave} className="p-5 space-y-4 overflow-y-auto overscroll-contain">
               {formError && (
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
@@ -298,29 +299,53 @@ export const UsersAdminView: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Rol en el Restaurante
                 </label>
-                <select
+                <ResponsiveSelect
+                  ariaLabel="Rol en el Restaurante"
                   value={role}
-                  onChange={(e) => setRole(e.target.value as UserRole)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
-                >
-                  <option value="mesero">Mesero (Toma pedidos & entrega)</option>
-                  <option value="cocinero">Cocinero (KDS cocina & preparación)</option>
-                  <option value="administrador">Administrador (Control total)</option>
-                </select>
+                  onChange={(v) => setRole(v as UserRole)}
+                  options={[
+                    {
+                      value: 'mesero',
+                      label: 'Mesero',
+                      sublabel: 'Toma pedidos y entrega en salón',
+                    },
+                    {
+                      value: 'cocinero',
+                      label: 'Cocinero',
+                      sublabel: 'Monitor KDS de cocina y preparación',
+                    },
+                    {
+                      value: 'administrador',
+                      label: 'Administrador',
+                      sublabel: 'Control total del sistema y snapshots',
+                    },
+                  ]}
+                />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Estado de Cuenta
                 </label>
-                <select
+                <ResponsiveSelect
+                  ariaLabel="Estado de Cuenta"
                   value={active ? 'active' : 'inactive'}
-                  onChange={(e) => setActive(e.target.value === 'active')}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
-                >
-                  <option value="active">Activo (Puede iniciar sesión)</option>
-                  <option value="inactive">Desactivado (Acceso revocado)</option>
-                </select>
+                  onChange={(v) => setActive(v === 'active')}
+                  options={[
+                    {
+                      value: 'active',
+                      label: 'Activo (Puede iniciar sesión)',
+                      badge: 'Habilitado',
+                      badgeVariant: 'success',
+                    },
+                    {
+                      value: 'inactive',
+                      label: 'Desactivado (Acceso revocado)',
+                      badge: 'Bloqueado',
+                      badgeVariant: 'danger',
+                    },
+                  ]}
+                />
               </div>
 
               <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
