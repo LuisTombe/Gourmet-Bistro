@@ -5,6 +5,7 @@ import {
   apiError,
   otelTraceMiddleware,
   compressionAndCacheMiddleware,
+  securityHeadersMiddleware,
   cacheGet,
   cacheSet,
   cacheInvalidatePrefix,
@@ -32,6 +33,7 @@ const useCases = createOrderUseCases({ orderRepository, catalogGateway, cache, e
 
 const app = express();
 app.disable('x-powered-by');
+app.use(securityHeadersMiddleware);
 app.use(otelTraceMiddleware('ms-pedidos'));
 app.use(compressionAndCacheMiddleware);
 app.use(express.json({ limit: '2mb' }));

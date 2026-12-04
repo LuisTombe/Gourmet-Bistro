@@ -7,6 +7,7 @@ import {
   apiError,
   otelTraceMiddleware,
   compressionAndCacheMiddleware,
+  securityHeadersMiddleware,
   cacheGet,
   cacheSet,
   cacheInvalidatePrefix,
@@ -35,6 +36,7 @@ const useCases = createUserUseCases({ userRepository, passwordHasher, tokenServi
 
 const app = express();
 app.disable('x-powered-by');
+app.use(securityHeadersMiddleware);
 app.use(otelTraceMiddleware('ms-usuarios'));
 app.use(compressionAndCacheMiddleware);
 app.use(express.json({ limit: '16kb' }));

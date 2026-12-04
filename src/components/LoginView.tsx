@@ -26,8 +26,8 @@ import {
 
 export const LoginView: React.FC = () => {
   const { login, products, draftCart, addToDraftCart, updateDraftQuantity } = useRestaurant();
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('AdminPass2026!');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedPlateIdx, setSelectedPlateIdx] = useState(0);
@@ -50,24 +50,9 @@ export const LoginView: React.FC = () => {
 
     setIsSubmitting(true);
     try {
-      const res = await login(username, password);
+      const res = await login(username.trim(), password);
       if (!res.success) {
         setError(res.message || 'Credenciales inválidas o cuenta desactivada.');
-      }
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleQuickLogin = async (u: string, p: string) => {
-    setError(null);
-    setUsername(u);
-    setPassword(p);
-    setIsSubmitting(true);
-    try {
-      const res = await login(u, p);
-      if (!res.success) {
-        setError(res.message || 'No se pudo iniciar sesión.');
       }
     } finally {
       setIsSubmitting(false);
@@ -126,19 +111,14 @@ export const LoginView: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setIsLoginModalOpen(true)}
-                className="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white text-xs font-medium transition-all cursor-pointer whitespace-nowrap"
+                onClick={() => {
+                  setError(null);
+                  setIsLoginModalOpen(true);
+                }}
+                className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#ffffff] hover:bg-[#FFF7ED] text-[#C2410C] text-xs font-semibold transition-all shadow-xs cursor-pointer whitespace-nowrap flex items-center gap-1.5"
               >
-                Iniciar Sesión
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'AdminPass2026!')}
-                disabled={isSubmitting}
-                className="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#ffffff] hover:bg-[#FFF7ED] text-[#C2410C] text-xs font-semibold transition-all shadow-xs cursor-pointer whitespace-nowrap"
-              >
-                Entrar al Sistema
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Iniciar Sesión</span>
               </button>
             </div>
           </header>
@@ -220,11 +200,14 @@ export const LoginView: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
+                  onClick={() => {
+                    setError(null);
+                    setIsLoginModalOpen(true);
+                  }}
                   className="flex-1 py-2.5 px-3 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <LogIn className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Cambiar Rol</span>
+                  <span className="truncate">Iniciar Sesión</span>
                 </button>
               </div>
             </div>
@@ -246,11 +229,14 @@ export const LoginView: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
+                  onClick={() => {
+                    setError(null);
+                    setIsLoginModalOpen(true);
+                  }}
                   className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white text-xs font-medium flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" />
-                  <span>Cambiar Rol</span>
+                  <span>Iniciar Sesión</span>
                 </button>
               </div>
             </div>
@@ -437,103 +423,93 @@ export const LoginView: React.FC = () => {
           </div>
         </section>
 
-        {/* Quick Role Access & Credentials Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#fdedea]/45 rounded-[28px] p-8 sm:p-12 border border-[#e7dcdb]">
+        {/* Role Access & Credentials Section */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFF7ED] rounded-[28px] p-8 sm:p-12 border border-[#E7E5E4]">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block text-xs uppercase tracking-[0.05em] text-[#f73b20] font-medium">
-              Acceso por Rol Operativo
+            <span className="inline-block text-xs uppercase tracking-[0.05em] text-[#C2410C] font-semibold">
+              Control de Acceso por Rol (RBAC)
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium text-[#360802] leading-tight">
-              Ingresa con un clic según tu función en el restaurante.
+            <h2 className="text-3xl sm:text-4xl font-medium text-[#292524] leading-tight">
+              Acceso protegido con credenciales personales.
             </h2>
-            <p className="text-sm text-[#74514b] leading-relaxed">
-              Los productos seleccionados desde los platos 3D se conservan automáticamente en tu comanda al iniciar sesión.
+            <p className="text-sm text-[#57534E] leading-relaxed">
+              Cada miembro del equipo debe autenticarse con su usuario y contraseña cifrada. Los platos seleccionados en la vitrina se conservan automáticamente en tu comanda al iniciar sesión.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('carlos_m', 'MeseroPass2026!')}
-                className="p-4 rounded-2xl bg-[#ffffff] hover:border-[#f73b20] border border-[#e7dcdb] text-left transition-all cursor-pointer"
-              >
-                <UserCheck className="w-5 h-5 text-[#f73b20] mb-2" />
-                <div className="text-sm font-medium text-[#360802]">Mesero POS</div>
-                <div className="text-xs text-[#74514b] mt-0.5">carlos_m</div>
-              </button>
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] text-left">
+                <UserCheck className="w-5 h-5 text-[#C2410C] mb-2" />
+                <div className="text-sm font-medium text-[#292524]">Mesero POS</div>
+                <div className="text-xs text-[#57534E] mt-0.5">Salón, mesas y comandas</div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('chef_mateo', 'CocinaPass2026!')}
-                className="p-4 rounded-2xl bg-[#ffffff] hover:border-[#f73b20] border border-[#e7dcdb] text-left transition-all cursor-pointer"
-              >
-                <ChefHat className="w-5 h-5 text-[#f73b20] mb-2" />
-                <div className="text-sm font-medium text-[#360802]">Cocina KDS</div>
-                <div className="text-xs text-[#74514b] mt-0.5">chef_mateo</div>
-              </button>
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] text-left">
+                <ChefHat className="w-5 h-5 text-[#C2410C] mb-2" />
+                <div className="text-sm font-medium text-[#292524]">Cocina KDS</div>
+                <div className="text-xs text-[#57534E] mt-0.5">Monitor de preparación</div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'AdminPass2026!')}
-                className="p-4 rounded-2xl bg-[#ffffff] hover:border-[#f73b20] border border-[#e7dcdb] text-left transition-all cursor-pointer"
-              >
-                <Shield className="w-5 h-5 text-[#f73b20] mb-2" />
-                <div className="text-sm font-medium text-[#360802]">Administrador</div>
-                <div className="text-xs text-[#74514b] mt-0.5">admin</div>
-              </button>
+              <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] text-left">
+                <Shield className="w-5 h-5 text-[#C2410C] mb-2" />
+                <div className="text-sm font-medium text-[#292524]">Administrador</div>
+                <div className="text-xs text-[#57534E] mt-0.5">Menú, personal y control</div>
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-6 max-w-md w-full mx-auto">
             <div className="jeton-card p-6 sm:p-8">
-              <h3 className="text-2xl font-medium text-[#360802] mb-1">
+              <h3 className="text-2xl font-medium text-[#292524] mb-1">
                 Iniciar Sesión
               </h3>
-              <p className="text-xs text-[#74514b] mb-6">
-                Autenticación segura contra ms-usuarios (:4001)
+              <p className="text-xs text-[#57534E] mb-6">
+                Ingresa tu usuario y contraseña asignados por el restaurante.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
                 {error && (
-                  <div className="p-3.5 rounded-2xl bg-[#fdedea] border border-[#fb2d54]/40 text-[#360802] text-xs flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-[#fb2d54] shrink-0 mt-0.5" />
+                  <div className="p-3.5 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[#360802] mb-1.5">
+                  <label className="block text-xs font-medium text-[#292524] mb-1.5">
                     Usuario
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#74514b]">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#78716C]">
                       <User className="w-4 h-4" />
                     </div>
                     <input
                       type="text"
                       required
+                      autoComplete="username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="admin, carlos_m, chef_mateo"
-                      className="w-full pl-10 pr-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20] transition-all"
+                      placeholder="Ingresa tu nombre de usuario"
+                      className="w-full pl-10 pr-4 py-3 bg-[#FAF8F5] border border-[#D6D3D1] rounded-2xl text-[#292524] text-sm focus:outline-none focus:border-[#C2410C] transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#360802] mb-1.5">
+                  <label className="block text-xs font-medium text-[#292524] mb-1.5">
                     Contraseña
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#74514b]">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#78716C]">
                       <Lock className="w-4 h-4" />
                     </div>
                     <input
                       type="password"
                       required
+                      autoComplete="current-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••••••"
-                      className="w-full pl-10 pr-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20] transition-all"
+                      placeholder="Ingresa tu contraseña"
+                      className="w-full pl-10 pr-4 py-3 bg-[#FAF8F5] border border-[#D6D3D1] rounded-2xl text-[#292524] text-sm focus:outline-none focus:border-[#C2410C] transition-all"
                     />
                   </div>
                 </div>
@@ -541,7 +517,7 @@ export const LoginView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-[48px] py-3.5 px-5 rounded-xl text-white bg-[#f73b20] hover:bg-[#f84d35] font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] py-3.5 px-5 rounded-xl text-white bg-[#C2410C] hover:bg-[#9A3412] font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -551,7 +527,7 @@ export const LoginView: React.FC = () => {
                   ) : (
                     <>
                       <LogIn className="w-4 h-4" />
-                      Entrar al Sistema
+                      Iniciar Sesión
                     </>
                   )}
                 </button>
@@ -562,64 +538,67 @@ export const LoginView: React.FC = () => {
       </div>
 
       {isLoginModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#360802]/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#ffffff] rounded-2xl max-w-md w-full p-6 sm:p-8 border border-[#e7dcdb] relative">
+        <div className="fixed inset-0 z-50 bg-[#292524]/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full p-6 sm:p-8 border border-[#E7E5E4] relative shadow-2xl">
             <button
+              type="button"
               onClick={() => setIsLoginModalOpen(false)}
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#fdedea] text-[#360802] flex items-center justify-center hover:bg-[#f73b20] hover:text-white transition-colors cursor-pointer"
+              aria-label="Cerrar ventana de inicio de sesión"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#FFF7ED] text-[#292524] flex items-center justify-center hover:bg-[#C2410C] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <h3 className="text-2xl font-medium text-[#360802] mb-1">Iniciar Sesión</h3>
-            <p className="text-xs text-[#74514b] mb-5">
-              Selecciona un perfil rápido o ingresa tus credenciales:
+            <h3 className="text-2xl font-medium text-[#292524] mb-1">Iniciar Sesión</h3>
+            <p className="text-xs text-[#57534E] mb-5">
+              Ingresa tus credenciales personales para acceder a MesaLink POS.
             </p>
-            <div className="grid grid-cols-3 gap-2 mb-5">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('carlos_m', 'MeseroPass2026!')}
-                className="p-2.5 rounded-xl bg-[#fdedea] hover:bg-[#f73b20] hover:text-white text-[#360802] text-xs font-medium text-center transition-colors cursor-pointer"
-              >
-                Mesero
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('chef_mateo', 'CocinaPass2026!')}
-                className="p-2.5 rounded-xl bg-[#fdedea] hover:bg-[#f73b20] hover:text-white text-[#360802] text-xs font-medium text-center transition-colors cursor-pointer"
-              >
-                Cocina
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'AdminPass2026!')}
-                className="p-2.5 rounded-xl bg-[#fdedea] hover:bg-[#f73b20] hover:text-white text-[#360802] text-xs font-medium text-center transition-colors cursor-pointer"
-              >
-                Admin
-              </button>
-            </div>
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Usuario"
-                className="w-full px-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20]"
-              />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Contraseña"
-                className="w-full px-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20]"
-              />
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5">
+              {error && (
+                <div className="p-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+              <div>
+                <label className="block text-xs font-medium text-[#292524] mb-1">Usuario</label>
+                <input
+                  type="text"
+                  required
+                  autoComplete="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Ingresa tu nombre de usuario"
+                  className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D6D3D1] rounded-2xl text-[#292524] text-sm focus:outline-none focus:border-[#C2410C]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-[#292524] mb-1">Contraseña</label>
+                <input
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Ingresa tu contraseña"
+                  className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D6D3D1] rounded-2xl text-[#292524] text-sm focus:outline-none focus:border-[#C2410C]"
+                />
+              </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#f73b20] hover:bg-[#f84d35] text-white text-sm font-medium cursor-pointer"
+                className="w-full min-h-[48px] py-3.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-medium cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 transition-colors"
               >
-                {isSubmitting ? 'Verificando...' : 'Entrar al Sistema'}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Verificando...
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="w-4 h-4" />
+                    Iniciar Sesión
+                  </>
+                )}
               </button>
             </form>
           </div>

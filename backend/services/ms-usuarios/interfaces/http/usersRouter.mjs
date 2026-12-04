@@ -7,6 +7,7 @@ import {
   asyncRoute,
   internalOnly,
   getServiceMetrics,
+  createLoginRateLimiter,
 } from '../../../shared/infra.mjs';
 import { ROLES } from '../../domain/User.mjs';
 
@@ -73,7 +74,9 @@ export function createUsersRouter({ useCases, userRepository }) {
     })
   );
 
-  router.get('/metrics', (_req, res) => {
+  const loginRateLimiter = createLoginRateLimiter();
+
+  router.get('/metrics', guard('administrador'), (_req, res) => {
     res.json(getServiceMetrics('ms-usuarios'));
   });
 
@@ -109,6 +112,7 @@ export function createUsersRouter({ useCases, userRepository }) {
   // Autenticación
   router.post(
     '/api/auth/login',
+    loginRateLimiter,
     asyncRoute(async (req, res) => {
       const input = loginSchema.parse(req.body);
       const sessionHours = Number(process.env.SESSION_HOURS) || 8;
