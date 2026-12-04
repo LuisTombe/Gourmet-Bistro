@@ -108,7 +108,7 @@ export async function request<T>(path: string, options: RequestConfig = {}): Pro
         ...options,
         method,
         headers,
-        credentials: 'same-origin',
+        credentials: API_BASE_URL ? 'include' : 'same-origin',
         signal: options.signal || AbortSignal.timeout(timeoutMs),
       });
     } catch (err: unknown) {
@@ -122,15 +122,27 @@ export async function request<T>(path: string, options: RequestConfig = {}): Pro
       );
     }
 
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new ApiError(response.status, data.error || 'No se pudo completar la operación');
+    let data: Record<string, unknown> | null = null;
+    try {
+      data = (await response.json()) as Record<string, unknown>;
+    } catch {
+      data = null;
     }
 
-    if (method === 'GET' && cacheTtlMs > 0) {
-      clientResponseCache.set(path, { data, expiresAt: Date.now() + cacheTtlMs });
+    if (!response.ok) {
+      const serverError = typeof data?.error === 'string' ? data.error : '';
+      const fallbackMsg =
+        data === null
+          ? 'No se pudo conectar con los microservicios. Verifica que el backend esté activo o configura VITE_API_BASE_URL.'
+          : 'No se pudo completar la operación';
+      throw new ApiError(response.status, serverError || fallbackMsg);
     }
-    return data as T;
+
+    const parsedData = (data ?? {}) as T;
+    if (method === 'GET' && cacheTtlMs > 0) {
+      clientResponseCache.set(path, { data: parsedData, expiresAt: Date.now() + cacheTtlMs });
+    }
+    return parsedData;
   })();
 
   if (method === 'GET') {

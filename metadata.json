@@ -1,6 +1,5 @@
 {
-  "name": "Gourmet Bistro & POS System",
-  "description": "Sistema profesional de pedidos, punto de venta (POS) y pantalla de cocina (KDS) para restaurantes gourmet con gestión de mesas, catálogo, pedidos y roles.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "MesaLink POS — Sistema de Gestión de Restaurante",
+  "description": "Sistema web profesional para restaurantes: gestión de menú, comandas en tiempo real, monitor de cocina KDS, control de mesas y acceso seguro por roles y tokens bajo arquitectura de 4 microservicios DDD + Hexagonal.",
+  "requestFramePermissions": []
 }
