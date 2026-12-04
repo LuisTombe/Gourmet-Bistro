@@ -51,7 +51,7 @@ export function createCatalogRouter({ useCases, catalogRepository }) {
     })
   );
 
-  router.get('/metrics', (_req, res) => {
+  router.get('/metrics', requireRole('administrador'), (_req, res) => {
     res.json(getServiceMetrics('ms-catalogo'));
   });
 

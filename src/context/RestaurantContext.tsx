@@ -179,6 +179,10 @@ interface RestaurantContextType {
   updateDraftItemNote: (productId: number, notes: string) => void;
   clearDraftCart: () => void;
   login: (username: string, password?: string) => Promise<{ success: boolean; message?: string }>;
+  loginWithToken: (
+    username: string,
+    accessToken: string
+  ) => Promise<{ success: boolean; message?: string }>;
   logout: () => Promise<void>;
   createOrder: (
     tableId: number,
@@ -515,24 +519,48 @@ export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   }, [currentUser, refreshData]);
 
   // --- Operaciones de Autenticación Real ---
+  const hydrateAuthenticatedUser = (user: {
+    id_usuario: number;
+    nombre_usuario: string;
+    rol: UserRole;
+    activo: boolean;
+  }) => {
+    const userObj: User = {
+      id: user.id_usuario,
+      username: user.nombre_usuario,
+      name: user.nombre_usuario,
+      role: user.rol,
+      active: user.activo,
+      avatar: '/assets/dishes/avatar.svg',
+    };
+    setCurrentUser(userObj);
+    setActiveView(userObj.role === 'cocinero' ? 'cocina' : 'mesas');
+    showToast(`Bienvenido al sistema, ${user.nombre_usuario}`, 'success');
+  };
+
   const login = async (username: string, password = ''): Promise<{ success: boolean; message?: string }> => {
     try {
       const res = await api.auth.login(username.trim(), password);
-      const user = res.usuario;
-      const userObj: User = {
-        id: user.id_usuario,
-        username: user.nombre_usuario,
-        name: user.nombre_usuario,
-        role: user.rol,
-        active: user.activo,
-        avatar: '/assets/dishes/avatar.svg',
-      };
-      setCurrentUser(userObj);
-      setActiveView(userObj.role === 'cocinero' ? 'cocina' : 'mesas');
-      showToast(`Bienvenido al sistema, ${user.nombre_usuario}`, 'success');
+      hydrateAuthenticatedUser(res.usuario);
       return { success: true };
     } catch (err: any) {
       const msg = err instanceof ApiError ? err.message : 'Error al conectar con el servidor de autenticación';
+      showToast(msg, 'error');
+      return { success: false, message: msg };
+    }
+  };
+
+  const loginWithToken = async (
+    username: string,
+    accessToken: string
+  ): Promise<{ success: boolean; message?: string }> => {
+    try {
+      const res = await api.auth.loginWithToken(username.trim(), accessToken.trim());
+      hydrateAuthenticatedUser(res.usuario);
+      return { success: true };
+    } catch (err: any) {
+      const msg =
+        err instanceof ApiError ? err.message : 'Error al validar el token de acceso en el servidor';
       showToast(msg, 'error');
       return { success: false, message: msg };
     }
@@ -891,6 +919,7 @@ export const RestaurantProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         updateDraftItemNote,
         clearDraftCart,
         login,
+        loginWithToken,
         logout,
         createOrder,
         updateOrderStatus,

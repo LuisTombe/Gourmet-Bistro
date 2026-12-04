@@ -22,7 +22,7 @@ async function apiJson(path, { method = 'GET', body, cookie } = {}) {
 }
 
 async function runTests() {
-  console.log('🧪 Iniciando pruebas E2E contra los 3 microservicios...');
+  console.log('🧪 Iniciando pruebas E2E contra los 4 microservicios...');
 
   // 1. Login como Administrador
   const adminLogin = await apiJson('/auth/login', {

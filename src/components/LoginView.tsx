@@ -1,56 +1,225 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { useRestaurant } from '../context/RestaurantContext.tsx';
+import { api, ApiError } from '../services/apiClient.ts';
 import { FoodPlateShowcase } from './showcase/FoodPlateShowcase.tsx';
 import { FoodDetailModal } from './showcase/FoodDetailModal.tsx';
 import { PLATES_CATALOG, PlateMeta } from '../data/platesCatalog.ts';
 import { OptimizedImage } from './ui/OptimizedImage.tsx';
 import { BrandLogo } from './ui/BrandLogo.tsx';
 import {
-  Shield,
+  ShieldCheck,
   UserCheck,
   ChefHat,
   LogIn,
   Lock,
   User,
   AlertCircle,
+  CheckCircle2,
   Loader2,
-  Sparkles,
   ArrowDown,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   UtensilsCrossed,
   ShoppingBag,
-  Plus,
-  Minus,
   MousePointerClick,
   X,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LifeBuoy,
+  Send,
 } from 'lucide-react';
 
+type LoginTab = 'credentials' | 'token' | 'recover';
+type TokenSubMode = 'request' | 'redeem';
+type RecoverSubMode = 'request' | 'confirm';
+
+interface GuideSlideItem {
+  id: string;
+  code: string;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  tab: LoginTab;
+  ctaLabel: string;
+  steps?: { title: string; detail: string }[];
+  roles?: { name: string; desc: string; kind: 'mesero' | 'cocina' | 'admin' }[];
+}
+
+const GUIDE_SLIDES: GuideSlideItem[] = [
+  {
+    id: 'credentials',
+    code: '01',
+    shortLabel: 'Credenciales',
+    title: 'Ingreso con usuario y contraseña',
+    subtitle:
+      'Autenticación directa y segura mediante contraseña cifrada con bcrypt y sesión HttpOnly.',
+    tab: 'credentials',
+    ctaLabel: 'Abrir inicio de sesión',
+    steps: [
+      {
+        title: '1. Abre el panel de acceso',
+        detail: 'Pulsa "Iniciar Sesión" en la portada para abrir el formulario seguro.',
+      },
+      {
+        title: '2. Verifica tu contraseña',
+        detail: 'Ingresa tu usuario asignado y usa el icono del ojo para confirmar tu clave antes de entrar.',
+      },
+      {
+        title: '3. Entrada directa a tu estación',
+        detail: 'Los platos que hayas preseleccionado en la vitrina se conservan en tu comanda.',
+      },
+    ],
+  },
+  {
+    id: 'token',
+    code: '02',
+    shortLabel: 'Token Admin',
+    title: 'Inicio de sesión por Token aprobado',
+    subtitle:
+      'Pensado para personal administrativo o accesos temporales autorizados en tiempo real por el Administrador.',
+    tab: 'token',
+    ctaLabel: 'Solicitar o usar Token',
+    steps: [
+      {
+        title: '1. Envía tu solicitud',
+        detail: 'En la pestaña "Token Acceso", escribe tu usuario y el motivo de ingreso.',
+      },
+      {
+        title: '2. Aprobación del Administrador',
+        detail: 'El Administrador aprueba la solicitud en su panel y te entrega el token MLK-XXXX-XXXX (válido 15 min).',
+      },
+      {
+        title: '3. Canje de un solo uso',
+        detail: 'Ingresa el código recibido en "Ya tengo Token" para iniciar sesión de inmediato.',
+      },
+    ],
+  },
+  {
+    id: 'recover',
+    code: '03',
+    shortLabel: 'Recuperar',
+    title: 'Recuperación segura de contraseña',
+    subtitle:
+      'Restablece tu acceso sin depender de correos externos gracias a la validación supervisada por Administración.',
+    tab: 'recover',
+    ctaLabel: 'Recuperar mi contraseña',
+    steps: [
+      {
+        title: '1. Solicita un código temporal',
+        detail: 'Ingresa tu nombre de usuario en la pestaña "Recuperar" para registrar la petición.',
+      },
+      {
+        title: '2. Recibe el código del Admin',
+        detail: 'El Administrador genera un código temporal de 6 caracteres válido por 15 minutos.',
+      },
+      {
+        title: '3. Define tu nueva clave',
+        detail: 'Ingresa el código, escribe tu nueva contraseña (mínimo 8 caracteres) y vuelve a entrar.',
+      },
+    ],
+  },
+  {
+    id: 'stations',
+    code: '04',
+    shortLabel: 'Estaciones',
+    title: 'Módulos diseñados para cada rol',
+    subtitle:
+      'Cada integrante del restaurante accede únicamente a las herramientas autorizadas para su turno.',
+    tab: 'credentials',
+    ctaLabel: 'Entrar a mi estación',
+    roles: [
+      {
+        name: 'Mesero POS',
+        desc: 'Control en vivo de mesas libres/ocupadas, toma de comandas y entrega de pedidos.',
+        kind: 'mesero',
+      },
+      {
+        name: 'Cocina KDS',
+        desc: 'Monitor de preparación por estación y notificación inmediata de platos listos.',
+        kind: 'cocina',
+      },
+      {
+        name: 'Administrador',
+        desc: 'Gestión de menú, mesas, personal, aprobación de tokens y snapshots del sistema.',
+        kind: 'admin',
+      },
+    ],
+  },
+];
+
 export const LoginView: React.FC = () => {
-  const { login, products, draftCart, addToDraftCart, updateDraftQuantity } = useRestaurant();
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('AdminPass2026!');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { login, loginWithToken, draftCart } = useRestaurant();
+
   const [selectedPlateIdx, setSelectedPlateIdx] = useState(0);
   const [is3DModalOpen, setIs3DModalOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<LoginTab>('credentials');
 
-  const editorialSpreadRef = useRef<HTMLDivElement>(null);
+  // Credenciales
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Token de acceso
+  const [tokenSubMode, setTokenSubMode] = useState<TokenSubMode>('request');
+  const [tokenUsername, setTokenUsername] = useState('');
+  const [tokenReason, setTokenReason] = useState('');
+  const [accessTokenInput, setAccessTokenInput] = useState('');
+
+  // Recuperar contraseña
+  const [recoverSubMode, setRecoverSubMode] = useState<RecoverSubMode>('request');
+  const [recoverUsername, setRecoverUsername] = useState('');
+  const [recoverCode, setRecoverCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+
+  // Estados de feedback
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  // Carrusel de guía interactiva
+  const [activeGuideSlide, setActiveGuideSlide] = useState(0);
+
+  const guideSectionRef = useRef<HTMLDivElement>(null);
+
+  const currentGuide = GUIDE_SLIDES[activeGuideSlide] || GUIDE_SLIDES[0];
+  const prevGuideSlide = () =>
+    setActiveGuideSlide((prev) => (prev - 1 + GUIDE_SLIDES.length) % GUIDE_SLIDES.length);
+  const nextGuideSlide = () =>
+    setActiveGuideSlide((prev) => (prev + 1) % GUIDE_SLIDES.length);
+
+  const openLoginModal = (tab: LoginTab = 'credentials') => {
+    setError(null);
+    setSuccessMsg(null);
+    setActiveTab(tab);
+    setIsLoginModalOpen(true);
+  };
+
+  const handleTabChange = (tab: LoginTab) => {
+    setError(null);
+    setSuccessMsg(null);
+    setActiveTab(tab);
+  };
+
+  const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSuccessMsg(null);
     if (!username.trim()) {
-      setError('Por favor ingrese su nombre de usuario.');
+      setError('Por favor ingresa tu nombre de usuario.');
       return;
     }
     if (!password) {
-      setError('Por favor ingrese su contraseña.');
+      setError('Por favor ingresa tu contraseña.');
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const res = await login(username, password);
+      const res = await login(username.trim(), password);
       if (!res.success) {
         setError(res.message || 'Credenciales inválidas o cuenta desactivada.');
       }
@@ -59,16 +228,103 @@ export const LoginView: React.FC = () => {
     }
   };
 
-  const handleQuickLogin = async (u: string, p: string) => {
+  const handleRequestAccessToken = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError(null);
-    setUsername(u);
-    setPassword(p);
+    setSuccessMsg(null);
+    if (!tokenUsername.trim()) {
+      setError('Ingresa tu nombre de usuario para solicitar el token.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      const res = await login(u, p);
+      const res = await api.auth.requestAccessToken(tokenUsername.trim(), tokenReason.trim());
+      setSuccessMsg(res.mensaje);
+      setTokenReason('');
+      setTokenSubMode('redeem');
+    } catch (err: any) {
+      setError(
+        err instanceof ApiError ? err.message : 'No se pudo enviar la solicitud de acceso.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleTokenLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSuccessMsg(null);
+    if (!tokenUsername.trim() || !accessTokenInput.trim()) {
+      setError('Ingresa tu usuario y el token de acceso aprobado por el administrador.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await loginWithToken(tokenUsername.trim(), accessTokenInput.trim());
       if (!res.success) {
-        setError(res.message || 'No se pudo iniciar sesión.');
+        setError(res.message || 'Token de acceso inválido o expirado.');
       }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleRequestPasswordReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSuccessMsg(null);
+    if (!recoverUsername.trim()) {
+      setError('Ingresa el nombre de usuario de la cuenta a recuperar.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await api.auth.requestPasswordReset(recoverUsername.trim());
+      setSuccessMsg(res.mensaje);
+      setRecoverSubMode('confirm');
+    } catch (err: any) {
+      setError(
+        err instanceof ApiError ? err.message : 'No se pudo registrar la solicitud de recuperación.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleConfirmPasswordReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSuccessMsg(null);
+    if (!recoverUsername.trim() || !recoverCode.trim()) {
+      setError('Ingresa tu usuario y el código temporal entregado por el administrador.');
+      return;
+    }
+    if (newPassword.length < 8) {
+      setError('La nueva contraseña debe tener al menos 8 caracteres.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await api.auth.confirmPasswordReset(
+        recoverUsername.trim(),
+        recoverCode.trim(),
+        newPassword
+      );
+      setUsername(recoverUsername.trim());
+      setPassword('');
+      setRecoverCode('');
+      setNewPassword('');
+      setActiveTab('credentials');
+      setSuccessMsg(res.mensaje);
+    } catch (err: any) {
+      setError(
+        err instanceof ApiError ? err.message : 'No se pudo restablecer la contraseña.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -84,15 +340,11 @@ export const LoginView: React.FC = () => {
     [draftCart]
   );
   const activePlate = PLATES_CATALOG[selectedPlateIdx] || PLATES_CATALOG[0];
-  const activePlateProducts = useMemo(
-    () => products.filter((p) => p.category === activePlate.category),
-    [products, activePlate.category]
-  );
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#360802] flex flex-col justify-between selection:bg-[#f73b20] selection:text-white">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#292524] flex flex-col justify-between selection:bg-[#C2410C] selection:text-white">
       {/* =====================================================================
-          1. PORTADA HERO JETON CON ESPACIADO SUPERIOR EQUILIBRADO Y 5 PLATOS 3D
+          1. PORTADA HERO PRINCIPAL (LIMPIA, SIN BOTONES DUPLICADOS NI BARRA REDUNDANTE)
          ===================================================================== */}
       <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7">
         <section
@@ -113,7 +365,7 @@ export const LoginView: React.FC = () => {
             />
           </div>
 
-          {/* Top Navigation Bar inside Hero with Balanced Breathing Room */}
+          {/* Top Navigation Bar inside Hero (sin botón duplicado de Iniciar Sesión) */}
           <header className="relative z-20 flex items-center justify-between gap-3 pt-0.5 sm:pt-1">
             <div className="flex items-center gap-3">
               <BrandLogo variant="light" />
@@ -121,25 +373,6 @@ export const LoginView: React.FC = () => {
                 <MousePointerClick className="w-3.5 h-3.5" />
                 Haz clic en cualquier plato para ver sus productos
               </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsLoginModalOpen(true)}
-                className="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white text-xs font-medium transition-all cursor-pointer whitespace-nowrap"
-              >
-                Iniciar Sesión
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'AdminPass2026!')}
-                disabled={isSubmitting}
-                className="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#ffffff] hover:bg-[#FFF7ED] text-[#C2410C] text-xs font-semibold transition-all shadow-xs cursor-pointer whitespace-nowrap"
-              >
-                Entrar al Sistema
-              </button>
             </div>
           </header>
 
@@ -199,15 +432,13 @@ export const LoginView: React.FC = () => {
           {/* Lower-Middle Editorial Headline + Right Subcopy */}
           <div className="relative z-20 mt-4 sm:mt-6 lg:mt-auto pt-2 lg:pt-64 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
             <div className="lg:col-span-7">
-              <h1
-                className="font-medium text-white drop-shadow-[0_4px_24px_rgba(41,37,36,0.15)] text-3xl sm:text-5xl lg:text-[5.5rem] leading-[1.04] tracking-tight"
-              >
+              <h1 className="font-medium text-white drop-shadow-[0_4px_24px_rgba(41,37,36,0.15)] text-3xl sm:text-5xl lg:text-[5.5rem] leading-[1.04] tracking-tight">
                 Todo en uno
                 <br />
                 para tu cocina
               </h1>
               <p className="text-white/95 text-sm sm:text-base lg:text-lg font-normal leading-[1.35] max-w-sm mt-3 lg:hidden">
-                Un solo sistema para tus pedidos, mesas y platos de autor.
+                Un solo sistema para tus pedidos, mesas y gestión administrativa.
               </p>
               <div className="flex items-center gap-2.5 mt-4 lg:hidden">
                 <button
@@ -220,11 +451,11 @@ export const LoginView: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
+                  onClick={() => openLoginModal('credentials')}
                   className="flex-1 py-2.5 px-3 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <LogIn className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Cambiar Rol</span>
+                  <span className="truncate">Iniciar Sesión</span>
                 </button>
               </div>
             </div>
@@ -246,67 +477,31 @@ export const LoginView: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setIsLoginModalOpen(true)}
+                  onClick={() => openLoginModal('credentials')}
                   className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white text-xs font-medium flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" />
-                  <span>Cambiar Rol</span>
+                  <span>Iniciar Sesión</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Bottom Bar inside Hero */}
-          <div className="relative z-20 mt-4 lg:mt-8 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div className="flex items-center justify-between sm:justify-start gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  editorialSpreadRef.current?.scrollIntoView({ behavior: 'smooth' })
-                }
-                className="px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <ArrowDown className="w-3.5 h-3.5" />
-                <span>Scroll</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIs3DModalOpen(true)}
-                className="sm:hidden px-3.5 py-1.5 rounded-full bg-[#1C1917]/40 hover:bg-[#1C1917]/60 backdrop-blur-md border border-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Pedido ({draftItemsCount})</span>
-              </button>
-            </div>
-
-            <nav
-              aria-label="Selección de platos"
-              className="flex items-center gap-1 p-1 rounded-full bg-[#C2410C] text-white shadow-[0_8px_24px_rgba(194,65,12,0.35)] border border-white/20 max-w-full overflow-x-auto no-scrollbar"
+          {/* Bottom Bar inside Hero (solo Scroll y Pedido, sin píldoras de categorías duplicadas) */}
+          <div className="relative z-20 mt-4 lg:mt-8 pt-2 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => guideSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
+              className="px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
             >
-              {PLATES_CATALOG.map((plate, idx) => (
-                <button
-                  key={plate.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedPlateIdx(idx);
-                    setIs3DModalOpen(true);
-                  }}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
-                    selectedPlateIdx === idx
-                      ? 'bg-white text-[#C2410C]'
-                      : 'text-white/95 hover:bg-white/15'
-                  }`}
-                >
-                  {plate.shortName}
-                </button>
-              ))}
-            </nav>
+              <ArrowDown className="w-3.5 h-3.5" />
+              <span>Instrucciones de Acceso</span>
+            </button>
 
             <button
               type="button"
               onClick={() => setIs3DModalOpen(true)}
-              className="hidden sm:flex px-4 py-2 rounded-full bg-[#1C1917]/40 hover:bg-[#1C1917]/60 backdrop-blur-md border border-white/20 text-white text-xs font-medium items-center gap-2 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#1C1917]/40 hover:bg-[#1C1917]/60 backdrop-blur-md border border-white/20 text-white text-xs font-medium flex items-center gap-2 transition-all cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>Pedido ({draftItemsCount})</span>
@@ -316,312 +511,587 @@ export const LoginView: React.FC = () => {
       </div>
 
       {/* =====================================================================
-          2. SECCIÓN EDITORIAL SOBRE LIENZO BLANCO (#ffffff)
+          2. PANEL INTERACTIVO DESLIZABLE — ESTILO MESALINK (DEGRADADO + LIENZO CÁLIDO)
          ===================================================================== */}
       <div
-        ref={editorialSpreadRef}
-        className="max-w-7xl w-full mx-auto px-6 py-20 sm:py-24 space-y-20"
+        ref={guideSectionRef}
+        className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14"
       >
-        <section className="space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#e7dcdb] pb-8">
+        <section className="space-y-6">
+          {/* Encabezado compacto + selector rápido de fichas */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.05em] text-[#f73b20] font-medium mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                Catálogo de Platos Seleccionados
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.06em] text-[#C2410C] font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Portal Operativo · MesaLink POS
               </span>
-              <h2 className="text-3xl sm:text-5xl font-medium text-[#360802] tracking-tight leading-tight">
-                {activePlate.name}
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#292524] tracking-tight mt-1">
+                Guía interactiva de acceso y roles
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {PLATES_CATALOG.map((plate, idx) => (
-                <button
-                  key={plate.id}
-                  type="button"
-                  onClick={() => setSelectedPlateIdx(idx)}
-                  className={`px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    selectedPlateIdx === idx
-                      ? 'bg-[#f73b20] text-white'
-                      : 'bg-[#fdedea]/70 text-[#360802] hover:bg-[#fdedea]'
-                  }`}
-                >
-                  {plate.shortName}
-                </button>
-              ))}
+            <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl sm:rounded-full bg-[#FFFFFF] border border-[#E7E5E4] shadow-xs self-start md:self-auto">
+              {GUIDE_SLIDES.map((slide, idx) => {
+                const active = idx === activeGuideSlide;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveGuideSlide(idx)}
+                    className={`px-3.5 py-1.5 rounded-xl sm:rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-[#C2410C] text-white shadow-xs'
+                        : 'text-[#57534E] hover:text-[#C2410C] hover:bg-[#FFF7ED]'
+                    }`}
+                  >
+                    {slide.code} · {slide.shortLabel}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {activePlateProducts.map((product) => {
-              const inCart = draftCart.find((i) => i.product.id === product.id);
-              const qty = inCart ? inCart.quantity : 0;
+          {/* Ficha Deslizable Dual */}
+          <div className="rounded-[28px] overflow-hidden border border-[#E7E5E4] bg-[#FFFFFF] shadow-[0_20px_50px_-20px_rgba(194,65,12,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[380px]">
+            {/* Lado izquierdo: Degradado oficial MesaLink con controles de flecha */}
+            <div
+              style={{
+                background:
+                  'linear-gradient(135deg, #991B1B 0%, #C2410C 48%, #EA580C 100%)',
+              }}
+              className="lg:col-span-5 p-7 sm:p-10 text-white flex flex-col justify-between gap-8 relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[11px] font-semibold tracking-wide">
+                  Ficha {currentGuide.code} de 0{GUIDE_SLIDES.length}
+                </span>
+                <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
+                  {currentGuide.id === 'credentials' && <LogIn className="w-4 h-4 text-white" />}
+                  {currentGuide.id === 'token' && <KeyRound className="w-4 h-4 text-white" />}
+                  {currentGuide.id === 'recover' && <LifeBuoy className="w-4 h-4 text-white" />}
+                  {currentGuide.id === 'stations' && <ShieldCheck className="w-4 h-4 text-white" />}
+                </div>
+              </div>
 
-              return (
-                <div
-                  key={product.id}
-                  className={`jeton-card p-6 flex flex-col justify-between ${
-                    qty > 0
-                      ? 'border-[#f73b20] ring-1 ring-[#f73b20]/20'
-                      : 'border-[#e7dcdb] hover:border-[#f84d35]'
-                  }`}
-                >
-                  <div>
-                    <div className="relative h-48 rounded-xl overflow-hidden mb-5 bg-[#fdedea]/50">
-                      <OptimizedImage
-                        src={product.image}
-                        alt={product.name}
-                        width={600}
-                        height={380}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+              <div key={`left-${currentGuide.id}`} className="space-y-3">
+                <h3 className="text-2xl sm:text-3xl font-medium leading-tight tracking-tight text-white">
+                  {currentGuide.title}
+                </h3>
+                <p className="text-sm text-white/90 leading-relaxed">
+                  {currentGuide.subtitle}
+                </p>
+              </div>
 
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-lg font-medium text-[#360802] leading-snug">
-                        {product.name}
-                      </h3>
-                      <span className="text-lg font-medium text-[#f73b20] shrink-0 tabular-nums">
-                        ${product.price.toLocaleString('es-CO')}
-                      </span>
-                    </div>
+              {/* Flechas de navegación + indicadores */}
+              <div className="flex items-center justify-between gap-4 pt-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={prevGuideSlide}
+                    aria-label="Ficha anterior"
+                    className="w-10 h-10 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#C2410C] border border-white/30 flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextGuideSlide}
+                    aria-label="Siguiente ficha"
+                    className="w-10 h-10 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#C2410C] border border-white/30 flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
 
-                    <p className="text-xs text-[#74514b] mt-2 leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-[#e7dcdb]/80 flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  {GUIDE_SLIDES.map((slide, idx) => (
                     <button
+                      key={slide.id}
                       type="button"
-                      onClick={() => setIs3DModalOpen(true)}
-                      className="text-xs font-medium text-[#74514b] hover:text-[#f73b20] transition-colors cursor-pointer"
-                    >
-                      Ver Detalle
-                    </button>
-
-                    {qty === 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => addToDraftCart(product, 1)}
-                        className="px-4 py-2 rounded-xl bg-[#f73b20] hover:bg-[#f84d35] text-white text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>Agregar</span>
-                      </button>
-                    ) : (
-                      <div className="flex items-center gap-2 bg-[#fdedea] border border-[#f73b20]/30 rounded-xl px-2 py-1">
-                        <button
-                          type="button"
-                          onClick={() => updateDraftQuantity(product.id, -1)}
-                          className="w-7 h-7 rounded-lg bg-[#ffffff] text-[#f73b20] flex items-center justify-center hover:bg-[#f73b20] hover:text-white transition-colors cursor-pointer"
-                        >
-                          <Minus className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="min-w-[20px] text-center text-xs font-medium text-[#360802]">
-                          {qty}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => updateDraftQuantity(product.id, 1)}
-                          className="w-7 h-7 rounded-lg bg-[#f73b20] text-white flex items-center justify-center hover:bg-[#f84d35] transition-colors cursor-pointer"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                      onClick={() => setActiveGuideSlide(idx)}
+                      aria-label={`Ir a ficha ${slide.code}`}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        idx === activeGuideSlide
+                          ? 'w-7 bg-white'
+                          : 'w-2 bg-white/40 hover:bg-white/70'
+                      }`}
+                    />
+                  ))}
                 </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Quick Role Access & Credentials Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#fdedea]/45 rounded-[28px] p-8 sm:p-12 border border-[#e7dcdb]">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block text-xs uppercase tracking-[0.05em] text-[#f73b20] font-medium">
-              Acceso por Rol Operativo
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-medium text-[#360802] leading-tight">
-              Ingresa con un clic según tu función en el restaurante.
-            </h2>
-            <p className="text-sm text-[#74514b] leading-relaxed">
-              Los productos seleccionados desde los platos 3D se conservan automáticamente en tu comanda al iniciar sesión.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('carlos_m', 'MeseroPass2026!')}
-                className="p-4 rounded-2xl bg-[#ffffff] hover:border-[#f73b20] border border-[#e7dcdb] text-left transition-all cursor-pointer"
-              >
-                <UserCheck className="w-5 h-5 text-[#f73b20] mb-2" />
-                <div className="text-sm font-medium text-[#360802]">Mesero POS</div>
-                <div className="text-xs text-[#74514b] mt-0.5">carlos_m</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('chef_mateo', 'CocinaPass2026!')}
-                className="p-4 rounded-2xl bg-[#ffffff] hover:border-[#f73b20] border border-[#e7dcdb] text-left transition-all cursor-pointer"
-              >
-                <ChefHat className="w-5 h-5 text-[#f73b20] mb-2" />
-                <div className="text-sm font-medium text-[#360802]">Cocina KDS</div>
-                <div className="text-xs text-[#74514b] mt-0.5">chef_mateo</div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'AdminPass2026!')}
-                className="p-4 rounded-2xl bg-[#ffffff] hover:border-[#f73b20] border border-[#e7dcdb] text-left transition-all cursor-pointer"
-              >
-                <Shield className="w-5 h-5 text-[#f73b20] mb-2" />
-                <div className="text-sm font-medium text-[#360802]">Administrador</div>
-                <div className="text-xs text-[#74514b] mt-0.5">admin</div>
-              </button>
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-6 max-w-md w-full mx-auto">
-            <div className="jeton-card p-6 sm:p-8">
-              <h3 className="text-2xl font-medium text-[#360802] mb-1">
-                Iniciar Sesión
-              </h3>
-              <p className="text-xs text-[#74514b] mb-6">
-                Autenticación segura contra ms-usuarios (:4001)
-              </p>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {error && (
-                  <div className="p-3.5 rounded-2xl bg-[#fdedea] border border-[#fb2d54]/40 text-[#360802] text-xs flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-[#fb2d54] shrink-0 mt-0.5" />
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-xs font-medium text-[#360802] mb-1.5">
-                    Usuario
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#74514b]">
-                      <User className="w-4 h-4" />
+            {/* Lado derecho: Contenido interactivo de la ficha activa */}
+            <div
+              key={`right-${currentGuide.id}`}
+              className="lg:col-span-7 p-7 sm:p-10 bg-[#FFFFFF] flex flex-col justify-between gap-8"
+            >
+              {currentGuide.steps && (
+                <div className="space-y-3.5">
+                  {currentGuide.steps.map((step) => (
+                    <div
+                      key={step.title}
+                      className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] hover:border-[#FDBA74] transition-colors"
+                    >
+                      <div className="text-sm font-semibold text-[#292524]">{step.title}</div>
+                      <p className="text-xs sm:text-[13px] text-[#57534E] mt-1 leading-relaxed">
+                        {step.detail}
+                      </p>
                     </div>
-                    <input
-                      type="text"
-                      required
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      placeholder="admin, carlos_m, chef_mateo"
-                      className="w-full pl-10 pr-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20] transition-all"
-                    />
-                  </div>
+                  ))}
                 </div>
+              )}
 
-                <div>
-                  <label className="block text-xs font-medium text-[#360802] mb-1.5">
-                    Contraseña
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#74514b]">
-                      <Lock className="w-4 h-4" />
+              {currentGuide.roles && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  {currentGuide.roles.map((r) => (
+                    <div
+                      key={r.name}
+                      className="p-4 rounded-2xl bg-[#FFF7ED] border border-[#FDBA74]/50 flex flex-col gap-3"
+                    >
+                      <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] text-[#C2410C] border border-[#FDBA74]/40 flex items-center justify-center shadow-2xs">
+                        {r.kind === 'mesero' && <UserCheck className="w-4 h-4" />}
+                        {r.kind === 'cocina' && <ChefHat className="w-4 h-4" />}
+                        {r.kind === 'admin' && <ShieldCheck className="w-4 h-4" />}
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-[#292524]">{r.name}</div>
+                        <p className="text-xs text-[#57534E] mt-1 leading-relaxed">{r.desc}</p>
+                      </div>
                     </div>
-                    <input
-                      type="password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••••••"
-                      className="w-full pl-10 pr-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20] transition-all"
-                    />
-                  </div>
+                  ))}
                 </div>
+              )}
+
+              <div className="pt-4 border-t border-[#E7E5E4] flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => openLoginModal(currentGuide.tab)}
+                  className="px-5 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold inline-flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                >
+                  <span>{currentGuide.ctaLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
 
                 <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full min-h-[48px] py-3.5 px-5 rounded-xl text-white bg-[#f73b20] hover:bg-[#f84d35] font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  type="button"
+                  onClick={nextGuideSlide}
+                  className="px-4 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#FFF7ED] text-[#57534E] hover:text-[#C2410C] border border-[#E7E5E4] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Verificando...
-                    </>
-                  ) : (
-                    <>
-                      <LogIn className="w-4 h-4" />
-                      Entrar al Sistema
-                    </>
-                  )}
+                  <span>Siguiente ficha</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
                 </button>
-              </form>
+              </div>
             </div>
           </div>
         </section>
       </div>
 
+      {/* =====================================================================
+          3. MODAL DE INICIO DE SESIÓN (CREDENCIALES + OJITO, TOKEN, RECUPERACIÓN)
+         ===================================================================== */}
       {isLoginModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#360802]/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#ffffff] rounded-2xl max-w-md w-full p-6 sm:p-8 border border-[#e7dcdb] relative">
-            <button
-              onClick={() => setIsLoginModalOpen(false)}
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#fdedea] text-[#360802] flex items-center justify-center hover:bg-[#f73b20] hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <h3 className="text-2xl font-medium text-[#360802] mb-1">Iniciar Sesión</h3>
-            <p className="text-xs text-[#74514b] mb-5">
-              Selecciona un perfil rápido o ingresa tus credenciales:
-            </p>
-            <div className="grid grid-cols-3 gap-2 mb-5">
+        <div className="fixed inset-0 z-50 bg-[#292524]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl max-w-md w-full max-h-[92dvh] flex flex-col border border-[#E7E5E4] relative shadow-2xl overflow-hidden">
+            <div className="p-6 sm:px-7 sm:pt-6 sm:pb-4 border-b border-[#E7E5E4] shrink-0">
               <button
                 type="button"
-                onClick={() => handleQuickLogin('carlos_m', 'MeseroPass2026!')}
-                className="p-2.5 rounded-xl bg-[#fdedea] hover:bg-[#f73b20] hover:text-white text-[#360802] text-xs font-medium text-center transition-colors cursor-pointer"
+                onClick={() => setIsLoginModalOpen(false)}
+                aria-label="Cerrar ventana de inicio de sesión"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#FFF7ED] text-[#292524] flex items-center justify-center hover:bg-[#C2410C] hover:text-white transition-colors cursor-pointer"
               >
-                Mesero
+                <X className="w-4 h-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('chef_mateo', 'CocinaPass2026!')}
-                className="p-2.5 rounded-xl bg-[#fdedea] hover:bg-[#f73b20] hover:text-white text-[#360802] text-xs font-medium text-center transition-colors cursor-pointer"
-              >
-                Cocina
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin', 'AdminPass2026!')}
-                className="p-2.5 rounded-xl bg-[#fdedea] hover:bg-[#f73b20] hover:text-white text-[#360802] text-xs font-medium text-center transition-colors cursor-pointer"
-              >
-                Admin
-              </button>
+
+              <h3 className="text-xl font-semibold text-[#292524] pr-10">Acceso a MesaLink POS</h3>
+              <p className="text-xs text-[#57534E] mt-0.5">
+                Autenticación de personal operativo y administración.
+              </p>
+
+              {/* Pestañas */}
+              <div className="grid grid-cols-3 gap-1.5 mt-4 p-1 bg-[#FAF8F5] rounded-xl border border-[#E7E5E4]">
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('credentials')}
+                  className={`py-2 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                    activeTab === 'credentials'
+                      ? 'bg-[#C2410C] text-white shadow-xs'
+                      : 'text-[#57534E] hover:text-[#292524]'
+                  }`}
+                >
+                  Credenciales
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('token')}
+                  className={`py-2 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                    activeTab === 'token'
+                      ? 'bg-[#C2410C] text-white shadow-xs'
+                      : 'text-[#57534E] hover:text-[#292524]'
+                  }`}
+                >
+                  Token Acceso
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('recover')}
+                  className={`py-2 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                    activeTab === 'recover'
+                      ? 'bg-[#C2410C] text-white shadow-xs'
+                      : 'text-[#57534E] hover:text-[#292524]'
+                  }`}
+                >
+                  Recuperar
+                </button>
+              </div>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Usuario"
-                className="w-full px-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20]"
-              />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Contraseña"
-                className="w-full px-4 py-3 bg-[#fdedea]/40 border border-[#e7dcdb] rounded-2xl text-[#360802] text-sm focus:outline-none focus:border-[#f73b20]"
-              />
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#f73b20] hover:bg-[#f84d35] text-white text-sm font-medium cursor-pointer"
-              >
-                {isSubmitting ? 'Verificando...' : 'Entrar al Sistema'}
-              </button>
-            </form>
+
+            <div className="p-6 sm:p-7 overflow-y-auto overscroll-contain space-y-4">
+              {error && (
+                <div className="p-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {successMsg && (
+                <div className="p-3 rounded-xl bg-[#DCFCE7] border border-[#BBF7D0] text-[#166534] text-xs flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+                  <span>{successMsg}</span>
+                </div>
+              )}
+
+              {/* PESTAÑA 1: CREDENCIALES CON OJITO */}
+              {activeTab === 'credentials' && (
+                <form onSubmit={handleCredentialsSubmit} autoComplete="off" className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-medium text-[#292524] mb-1">Usuario</label>
+                    <div className="relative">
+                      <User className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        required
+                        autoComplete="username"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder="Ingresa tu nombre de usuario"
+                        className="w-full pl-10 pr-4 py-3 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-[#292524] text-sm focus:outline-none focus:border-[#C2410C]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-xs font-medium text-[#292524]">Contraseña</label>
+                      <button
+                        type="button"
+                        onClick={() => handleTabChange('recover')}
+                        className="text-[11px] font-medium text-[#C2410C] hover:underline cursor-pointer"
+                      >
+                        ¿Olvidaste tu contraseña?
+                      </button>
+                    </div>
+                    <div className="relative">
+                      <Lock className="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        autoComplete="current-password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Ingresa tu contraseña"
+                        className="w-full pl-10 pr-11 py-3 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-[#292524] text-sm focus:outline-none focus:border-[#C2410C]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
+                        title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#78716C] hover:text-[#292524] hover:bg-[#E7E5E4]/50 transition-colors cursor-pointer"
+                      >
+                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full min-h-[48px] py-3.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-semibold cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 transition-colors"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Verificando...
+                      </>
+                    ) : (
+                      <>
+                        <LogIn className="w-4 h-4" />
+                        Iniciar Sesión
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
+
+              {/* PESTAÑA 2: INICIO DE SESIÓN POR TOKEN CON APROBACIÓN ADMIN */}
+              {activeTab === 'token' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setTokenSubMode('request');
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                        tokenSubMode === 'request'
+                          ? 'bg-[#FFF7ED] border-[#C2410C] text-[#C2410C]'
+                          : 'bg-[#FFFFFF] border-[#E7E5E4] text-[#57534E]'
+                      }`}
+                    >
+                      1. Solicitar Token
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setTokenSubMode('redeem');
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                        tokenSubMode === 'redeem'
+                          ? 'bg-[#FFF7ED] border-[#C2410C] text-[#C2410C]'
+                          : 'bg-[#FFFFFF] border-[#E7E5E4] text-[#57534E]'
+                      }`}
+                    >
+                      2. Ya tengo Token
+                    </button>
+                  </div>
+
+                  {tokenSubMode === 'request' ? (
+                    <form onSubmit={handleRequestAccessToken} className="space-y-3.5">
+                      <p className="text-xs text-[#57534E] leading-relaxed">
+                        Envía una solicitud de acceso. El <strong>Administrador</strong> deberá aprobarla desde su panel para generarte un token temporal de ingreso.
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">
+                          Usuario registrado
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={tokenUsername}
+                          onChange={(e) => setTokenUsername(e.target.value)}
+                          placeholder="Ej. carlos_m o admin"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">
+                          Motivo de acceso (opcional)
+                        </label>
+                        <input
+                          type="text"
+                          maxLength={200}
+                          value={tokenReason}
+                          onChange={(e) => setTokenReason(e.target.value)}
+                          placeholder="Ej. Turno tarde / Revisión administrativa"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full min-h-[46px] py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      >
+                        {isSubmitting ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Send className="w-4 h-4" />
+                        )}
+                        Enviar Solicitud al Administrador
+                      </button>
+                    </form>
+                  ) : (
+                    <form onSubmit={handleTokenLoginSubmit} className="space-y-3.5">
+                      <p className="text-xs text-[#57534E] leading-relaxed">
+                        Ingresa tu usuario y el token aprobado por el Administrador (válido por 15 minutos, un solo uso).
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">Usuario</label>
+                        <input
+                          type="text"
+                          required
+                          value={tokenUsername}
+                          onChange={(e) => setTokenUsername(e.target.value)}
+                          placeholder="Ingresa tu usuario"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">
+                          Token de Acceso
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={accessTokenInput}
+                          onChange={(e) => setAccessTokenInput(e.target.value.toUpperCase())}
+                          placeholder="MLK-XXXX-XXXX"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm font-mono tracking-wider uppercase focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full min-h-[46px] py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      >
+                        {isSubmitting ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <KeyRound className="w-4 h-4" />
+                        )}
+                        Entrar con Token
+                      </button>
+                    </form>
+                  )}
+                </div>
+              )}
+
+              {/* PESTAÑA 3: RECUPERAR CONTRASEÑA */}
+              {activeTab === 'recover' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setRecoverSubMode('request');
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                        recoverSubMode === 'request'
+                          ? 'bg-[#FFF7ED] border-[#C2410C] text-[#C2410C]'
+                          : 'bg-[#FFFFFF] border-[#E7E5E4] text-[#57534E]'
+                      }`}
+                    >
+                      1. Solicitar Código
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setRecoverSubMode('confirm');
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                        recoverSubMode === 'confirm'
+                          ? 'bg-[#FFF7ED] border-[#C2410C] text-[#C2410C]'
+                          : 'bg-[#FFFFFF] border-[#E7E5E4] text-[#57534E]'
+                      }`}
+                    >
+                      2. Cambiar Clave
+                    </button>
+                  </div>
+
+                  {recoverSubMode === 'request' ? (
+                    <form onSubmit={handleRequestPasswordReset} className="space-y-3.5">
+                      <p className="text-xs text-[#57534E] leading-relaxed">
+                        Solicita un código temporal al Administrador para restablecer tu contraseña de forma segura.
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">Usuario</label>
+                        <input
+                          type="text"
+                          required
+                          value={recoverUsername}
+                          onChange={(e) => setRecoverUsername(e.target.value)}
+                          placeholder="Ingresa tu nombre de usuario"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full min-h-[46px] py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      >
+                        {isSubmitting ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <LifeBuoy className="w-4 h-4" />
+                        )}
+                        Solicitar Recuperación
+                      </button>
+                    </form>
+                  ) : (
+                    <form onSubmit={handleConfirmPasswordReset} className="space-y-3.5">
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">Usuario</label>
+                        <input
+                          type="text"
+                          required
+                          value={recoverUsername}
+                          onChange={(e) => setRecoverUsername(e.target.value)}
+                          placeholder="Tu nombre de usuario"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">
+                          Código entregado por el Administrador
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={recoverCode}
+                          onChange={(e) => setRecoverCode(e.target.value.toUpperCase())}
+                          placeholder="Ej. A1B2C3"
+                          className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-[#C2410C]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#292524] mb-1">
+                          Nueva Contraseña (mín. 8 caracteres)
+                        </label>
+                        <div className="relative">
+                          <input
+                            type={showNewPassword ? 'text' : 'password'}
+                            required
+                            minLength={8}
+                            value={newPassword}
+                            onChange={(e) => setNewPassword(e.target.value)}
+                            placeholder="Nueva contraseña segura"
+                            className="w-full pl-3.5 pr-11 py-2.5 bg-[#FAF8F5] border border-[#D6D3D1] rounded-xl text-sm focus:outline-none focus:border-[#C2410C]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowNewPassword((prev) => !prev)}
+                            aria-label={showNewPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#78716C] hover:text-[#292524] cursor-pointer"
+                          >
+                            {showNewPassword ? (
+                              <EyeOff className="w-4 h-4" />
+                            ) : (
+                              <Eye className="w-4 h-4" />
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full min-h-[46px] py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      >
+                        {isSubmitting ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <CheckCircle2 className="w-4 h-4" />
+                        )}
+                        Guardar Nueva Contraseña
+                      </button>
+                    </form>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

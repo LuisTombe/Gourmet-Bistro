@@ -5,6 +5,7 @@ import {
   apiError,
   otelTraceMiddleware,
   compressionAndCacheMiddleware,
+  securityHeadersMiddleware,
 } from '../shared/infra.mjs';
 import { MySqlSnapshotRepository } from './infrastructure/MySqlSnapshotRepository.mjs';
 import { GitCliAdapter } from './infrastructure/GitCliAdapter.mjs';
@@ -26,6 +27,7 @@ const useCases = createSnapshotUseCases({
 
 const app = express();
 app.disable('x-powered-by');
+app.use(securityHeadersMiddleware);
 app.use(otelTraceMiddleware('ms-snapshots'));
 app.use(compressionAndCacheMiddleware);
 app.use(express.json({ limit: '128kb' }));

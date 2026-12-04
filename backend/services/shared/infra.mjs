@@ -223,19 +223,90 @@ export function cookieValue(req, name = 'gb_session') {
   return chunk ? decodeURIComponent(chunk.slice(name.length + 1)) : null;
 }
 export function sessionCookie(token, expiresHours = 8) {
+  const sameSite = process.env.COOKIE_SAMESITE || 'Lax';
+  const isSecure = process.env.NODE_ENV === 'production' || sameSite.toLowerCase() === 'none';
   const attrs = [
     'Path=/',
     'HttpOnly',
-    'SameSite=Lax',
+    `SameSite=${sameSite}`,
     `Max-Age=${Math.round(expiresHours * 3600)}`,
   ];
-  if (process.env.NODE_ENV === 'production') attrs.push('Secure');
+  if (isSecure) attrs.push('Secure');
   return `gb_session=${encodeURIComponent(token)}; ${attrs.join('; ')}`;
 }
 export function clearSessionCookie() {
-  return `gb_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${
-    process.env.NODE_ENV === 'production' ? '; Secure' : ''
+  const sameSite = process.env.COOKIE_SAMESITE || 'Lax';
+  const isSecure = process.env.NODE_ENV === 'production' || sameSite.toLowerCase() === 'none';
+  return `gb_session=; Path=/; HttpOnly; SameSite=${sameSite}; Max-Age=0${
+    isSecure ? '; Secure' : ''
   }`;
+}
+
+// 6. Cabeceras de seguridad OWASP y CORS estricto configurable por entorno
+export function securityHeadersMiddleware(req, res, next) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+
+  const allowedOrigins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,PUT,DELETE,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Vary', 'Origin, Accept-Encoding');
+    if (req.method === 'OPTIONS') {
+      return res.status(204).end();
+    }
+  }
+  next();
+}
+
+// 7. Protección contra fuerza bruta en /api/auth/login (ventana deslizante por IP)
+export function createLoginRateLimiter({ windowMs = 15 * 60 * 1000, maxFailures = 20 } = {}) {
+  const attempts = new Map();
+
+  return (req, res, next) => {
+    const ip =
+      (req.headers['x-forwarded-for'] || '').toString().split(',')[0].trim() ||
+      req.socket?.remoteAddress ||
+      'unknown';
+    const now = Date.now();
+    const record = attempts.get(ip);
+
+    if (record && now > record.resetAt) {
+      attempts.delete(ip);
+    }
+
+    const current = attempts.get(ip);
+    if (current && current.count >= maxFailures) {
+      const retrySec = Math.ceil((current.resetAt - now) / 1000);
+      res.setHeader('Retry-After', String(Math.max(1, retrySec)));
+      return res.status(429).json({
+        error: 'Demasiados intentos fallidos de inicio de sesión. Intenta nuevamente en unos minutos.',
+      });
+    }
+
+    res.on('finish', () => {
+      if (res.statusCode === 200) {
+        attempts.delete(ip);
+      } else if (res.statusCode === 401 || res.statusCode === 403) {
+        const entry = attempts.get(ip);
+        if (!entry || Date.now() > entry.resetAt) {
+          attempts.set(ip, { count: 1, resetAt: Date.now() + windowMs });
+        } else {
+          entry.count += 1;
+        }
+      }
+    });
+
+    next();
+  };
 }
 export function apiError(err, req, res, next) {
   if (res.headersSent) return next(err);

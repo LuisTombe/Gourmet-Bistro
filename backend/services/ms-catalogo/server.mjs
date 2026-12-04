@@ -5,6 +5,7 @@ import {
   apiError,
   otelTraceMiddleware,
   compressionAndCacheMiddleware,
+  securityHeadersMiddleware,
   cacheGet,
   cacheSet,
   cacheInvalidatePrefix,
@@ -28,6 +29,7 @@ const useCases = createCatalogUseCases({ catalogRepository, ordersGateway, cache
 
 const app = express();
 app.disable('x-powered-by');
+app.use(securityHeadersMiddleware);
 app.use(otelTraceMiddleware('ms-catalogo'));
 app.use(compressionAndCacheMiddleware);
 app.use(express.json({ limit: '2mb' }));
