@@ -40,7 +40,7 @@ Antes de subir el proyecto a **Google AI Studio** o a un servidor VPS/Cloud:
 ### Pasos recomendados:
 1. **Conectar o importar el repositorio** `https://github.com/LuisTombe/Gourmet-Bistro` (rama `main`) en Google AI Studio.
 2. **Configurar la variable de entorno del frontend** en Google AI Studio / Cloud Run:
-   - `VITE_API_BASE_URL=https://tu-gateway-backend.dominio.com`
+   - `VITE_API_BASE_URL=https://<URL_BACKEND_API>`
    - *Nota:* El cliente HTTP `src/services/apiClient.ts` lee automáticamente `import.meta.env.VITE_API_BASE_URL`. En desarrollo local (sin esta variable), todas las peticiones `/api/*` continúan funcionando por el proxy de Vite (`:3000` → `:4001`–`:4004`).
 3. **Comando de compilación y salida:**
    - **Build command:** `npm run build`
@@ -65,7 +65,7 @@ En el servidor backend (VPS Linux, Railway, Render o Google Cloud Run):
    DB_HOST=127.0.0.1
    DB_PORT=3306
    DB_USER=root
-   DB_PASSWORD=tu_clave_segura
+   DB_PASSWORD=<CLAVE_BD_SEGURA>
    CORS_ORIGIN=https://mesalink-pos-xxxxx.run.app
    ```
 3. **Iniciar los 4 microservicios** (con `pm2` o `npm run services`):
@@ -85,6 +85,6 @@ En el servidor backend (VPS Linux, Railway, Render o Google Cloud Run):
 ## 5. Verificación Post-Despliegue (Smoke Test)
 
 1. Abrir la URL pública en escritorio y en teléfono móvil.
-2. Iniciar sesión con `admin` / `Admin123*` (verificar cookie `HttpOnly` y respuesta HTTP `200`).
+2. Iniciar sesión con las credenciales de administrador configuradas en el entorno (por defecto `admin` / `AdminPass2026!`), verificando cookie `HttpOnly` y respuesta HTTP `200`.
 3. Abrir **Nuevo Pedido**, desplegar el selector **Asignar a Mesa** y confirmar que todas las mesas se ven completas sin recortes.
 4. Enviar una comanda → verificar en **KDS Cocina** → marcar `En preparación` y `Listo` → entregar y verificar liberación de mesa.

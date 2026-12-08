@@ -1,6 +1,6 @@
 # 05 — Matriz de Trazabilidad Completa (RF-01 a RF-20 y RNF-01 a RNF-12)
 
-Esta matriz vincula cada requerimiento funcional y no funcional del **SRS consolidado (`SRS_Sistema_Pedidos_Restaurante-v3.docx`)** con los microservicios de backend, tablas MySQL, vistas React y casos de prueba ejecutados en la rama `QA`.
+Esta matriz vincula cada requerimiento funcional y no funcional del **SRS consolidado (`docs/Sprint_1_SRS_Sistema_Pedidos_Restaurante.docx`)** con los microservicios de backend, tablas MySQL, vistas React y casos de prueba ejecutados en la rama `QA`.
 
 ## 1. Requerimientos Funcionales (RF-01 a RF-20)
 

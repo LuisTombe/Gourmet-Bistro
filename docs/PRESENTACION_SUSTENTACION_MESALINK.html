@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,7 +20,11 @@
       --success-bg: #DCFCE7;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -61,7 +66,9 @@
       padding: 2px;
     }
 
-    .topbar-brand span.accent { color: #FB923C; }
+    .topbar-brand span.accent {
+      color: #FB923C;
+    }
 
     .topbar-controls {
       display: flex;
@@ -81,9 +88,19 @@
       transition: all 0.15s;
     }
 
-    .btn:hover { background: #44403C; }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn:hover {
+      background: #44403C;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
 
     .stage {
       flex: 1;
@@ -103,7 +120,7 @@
       max-height: 700px;
       background: var(--bg);
       border-radius: 24px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
       padding: 36px 46px;
       flex-direction: column;
       justify-content: space-between;
@@ -112,7 +129,9 @@
       border: 1px solid var(--border);
     }
 
-    .slide.active { display: flex; }
+    .slide.active {
+      display: flex;
+    }
 
     .slide-header {
       display: flex;
@@ -179,13 +198,37 @@
       max-width: 860px;
     }
 
-    .accent-text { color: var(--primary); }
-    .burgundy-text { color: var(--burgundy); }
+    .accent-text {
+      color: var(--primary);
+    }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .grid-stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .burgundy-text {
+      color: var(--burgundy);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .grid-stack {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
 
     .card {
       background: var(--surface);
@@ -205,15 +248,27 @@
       color: #FFFFFF;
       border: none;
     }
-    .card-hero h3, .card-hero p, .card-hero li { color: #FFFFFF; }
+
+    .card-hero h3,
+    .card-hero p,
+    .card-hero li {
+      color: #FFFFFF;
+    }
 
     .card-dark {
       background: #292524;
       color: #FAF8F5;
       border-color: #44403C;
     }
-    .card-dark h3 { color: #FB923C; }
-    .card-dark p, .card-dark li { color: #D6D3D1; }
+
+    .card-dark h3 {
+      color: #FB923C;
+    }
+
+    .card-dark p,
+    .card-dark li {
+      color: #D6D3D1;
+    }
 
     ul.clean {
       list-style: none;
@@ -231,7 +286,10 @@
       color: var(--primary);
       font-weight: 800;
     }
-    .card-hero ul.clean li::before { color: #FED7AA; }
+
+    .card-hero ul.clean li::before {
+      color: #FED7AA;
+    }
 
     .stat-num {
       font-size: 30px;
@@ -292,8 +350,16 @@
       flex-shrink: 0;
     }
 
-    .tech-pill .t-name { font-size: 12px; font-weight: 700; color: var(--ink); }
-    .tech-pill .t-role { font-size: 11px; color: var(--muted); }
+    .tech-pill .t-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tech-pill .t-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
 
     table {
       width: 100%;
@@ -322,7 +388,9 @@
       line-height: 1.35;
     }
 
-    tr:last-child td { border-bottom: none; }
+    tr:last-child td {
+      border-bottom: none;
+    }
 
     .badge-ok {
       display: inline-block;
@@ -379,20 +447,54 @@
       flex-shrink: 0;
     }
 
-    .notes-panel.visible { display: block; }
-    .notes-panel strong { color: #FB923C; }
+    .notes-panel.visible {
+      display: block;
+    }
+
+    .notes-panel strong {
+      color: #FB923C;
+    }
 
     @media (max-width: 900px) {
-      .slide { padding: 20px; }
-      h1 { font-size: 28px; }
-      h2 { font-size: 20px; }
-      .grid-2, .grid-3, .grid-4, .grid-stack { grid-template-columns: 1fr; }
+      .slide {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .grid-stack {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media print {
-      body { background: #fff; height: auto; overflow: visible; }
-      .topbar, .progress-bar, .notes-panel { display: none !important; }
-      .stage { display: block; padding: 0; overflow: visible; }
+      body {
+        background: #fff;
+        height: auto;
+        overflow: visible;
+      }
+
+      .topbar,
+      .progress-bar,
+      .notes-panel {
+        display: none !important;
+      }
+
+      .stage {
+        display: block;
+        padding: 0;
+        overflow: visible;
+      }
+
       .slide {
         display: flex !important;
         max-width: none;
@@ -405,6 +507,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <header class="topbar">
@@ -417,7 +520,6 @@
       <span id="slideCounter" style="color:#D6D3D1;margin-right:8px;">1 / 16</span>
       <button class="btn" onclick="prevSlide()">← Anterior</button>
       <button class="btn btn-primary" onclick="nextSlide()">Siguiente →</button>
-      <button class="btn" onclick="toggleNotes()">Guión (N)</button>
       <button class="btn" onclick="toggleFullscreen()">Pantalla Completa (F)</button>
       <button class="btn" onclick="window.print()">Exportar PDF</button>
     </div>
@@ -426,7 +528,7 @@
   <main class="stage">
 
     <!-- 1. PORTADA -->
-    <section class="slide active" data-notes="Min 00:00–02:00 | Gancho de apertura: 'Imaginen un viernes a las 8 p.m. en un restaurante lleno: comandas de papel ilegibles, meseros corriendo a cocina y mesas bloqueadas. Hoy les presento MesaLink POS: el sistema web en tiempo real que conecta salón, cocina y administración en una sola plataforma lista para operar.'">
+    <section class="slide active">
       <div class="slide-header">
         <span class="pill">MesaLink POS · Producto Mínimo Viable (MVP)</span>
         <span class="time-pill">⏱️ 00:00 – 02:00 (2 min)</span>
@@ -437,11 +539,13 @@
             <img src="assets/mesalink-emblem.png" alt="MesaLink" style="width:48px;height:48px;border-radius:12px;" />
             <div>
               <h1 style="margin-bottom:0;">Mesa<span class="accent-text">Link</span> POS</h1>
-              <span style="font-size:12px;color:var(--muted);font-weight:600;">Gestión Gastronómica, Comandas y Cocina KDS en Tiempo Real</span>
+              <span style="font-size:12px;color:var(--muted);font-weight:600;">Gestión Gastronómica, Comandas y Cocina
+                KDS en Tiempo Real</span>
             </div>
           </div>
           <p class="lead" style="margin-bottom:16px;">
-            Transformamos restaurantes pequeños y medianos eliminando el papel, reduciendo errores de cocina hasta en un <strong>90%</strong> y acelerando la rotación de mesas desde cualquier celular o computador.
+            Transformamos restaurantes pequeños y medianos eliminando el papel, reduciendo errores de cocina hasta en un
+            <strong>90%</strong> y acelerando la rotación de mesas desde cualquier celular o computador.
           </p>
           <div class="grid-2" style="gap:10px;">
             <div class="card card-highlight">
@@ -466,7 +570,7 @@
     </section>
 
     <!-- 2. EL PROBLEMA -->
-    <section class="slide" data-notes="Min 02:00–05:00 | Vender el dolor del negocio: un restaurante de 12 mesas que pierde 15 minutos por rotación o repite 3 platos mal hechos al día pierde entre $1.5M y $3M COP mensuales. El software tradicional cobra licencias altas y exige hardware propietario.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">1. El Problema Real</span>
         <span class="time-pill">⏱️ 02:00 – 05:00 (3 min)</span>
@@ -474,7 +578,8 @@
       <div>
         <h2>¿Cuánto dinero pierde un restaurante operando a ciegas?</h2>
         <p class="lead" style="margin-bottom:16px;">
-          En horas pico, la operación con comandas en papel o sistemas rígidos rompe la comunicación entre el salón y la cocina.
+          En horas pico, la operación con comandas en papel o sistemas rígidos rompe la comunicación entre el salón y la
+          cocina.
         </p>
         <div class="grid-3">
           <div class="card">
@@ -496,7 +601,7 @@
           <div class="card">
             <h3 class="burgundy-text">💸 Software Inaccesible</h3>
             <ul class="clean">
-              <li>Licencias POS propietarias costosas (+ \$400.000 COP/mes) o atadas a hardware.</li>
+              <li>Licencias POS propietarias costosas (+ $400.000 COP/mes) o atadas a hardware.</li>
               <li>Sistemas monolíticos viejos que colapsan completos si falla un módulo.</li>
               <li>Interfaces de escritorio imposibles de usar en celular.</li>
             </ul>
@@ -510,7 +615,7 @@
     </section>
 
     <!-- 3. PROPUESTA DE VALOR Y PITCH -->
-    <section class="slide" data-notes="Min 05:00–07:30 | Pitch central: explicar a quién le sirve cada módulo (Dueño, Administrador, Mesero, Cocinero) y por qué es fácil de adoptar desde el día 1.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">2. Propuesta de Valor &amp; Audiencia</span>
         <span class="time-pill">⏱️ 05:00 – 07:30 (2.5 min)</span>
@@ -562,7 +667,7 @@
     </section>
 
     <!-- 4. DIFERENCIADORES Y COMPETENCIA -->
-    <section class="slide" data-notes="Min 07:30–09:00 | Comparar contra alternativas reales del mercado: el cuaderno/WhatsApp y los POS tradicionales costosos.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">3. Ventaja Competitiva</span>
         <span class="time-pill">⏱️ 07:30 – 09:00 (1.5 min)</span>
@@ -619,7 +724,7 @@
     </section>
 
     <!-- 5. AGENDA DE 30 MINUTOS -->
-    <section class="slide" data-notes="Min 09:00–10:00 | Transición hacia la demo en vivo: explicar rápidamente qué vamos a recorrer en los próximos 20 minutos.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">4. Hoja de Ruta de la Sesión</span>
         <span class="time-pill">⏱️ 09:00 – 10:00 (1 min)</span>
@@ -629,20 +734,24 @@
         <div class="grid-3" style="margin-top:14px;">
           <div class="card card-highlight">
             <h3>Bloque 1 · Min 00–10</h3>
-            <p style="font-size:13px;color:var(--muted);">Problema real, propuesta de valor por rol, pitch comercial y diferenciadores.</p>
+            <p style="font-size:13px;color:var(--muted);">Problema real, propuesta de valor por rol, pitch comercial y
+              diferenciadores.</p>
           </div>
           <div class="card card-hero">
             <h3>Bloque 2 · Min 10–18:30</h3>
-            <p style="font-size:13px;"><strong>Demo en Vivo (6 Escenas):</strong> Portada, Token Admin, Salón, Pedido Mesero, Cocina KDS, Móvil y Rollback.</p>
+            <p style="font-size:13px;"><strong>Demo en Vivo (6 Escenas):</strong> Portada, Token Admin, Salón, Pedido
+              Mesero, Cocina KDS, Móvil y Rollback.</p>
           </div>
           <div class="card">
             <h3>Bloque 3 · Min 18:30–25:30</h3>
-            <p style="font-size:13px;color:var(--muted);">Stack tecnológico traducido a negocio, 4 microservicios DDD, pruebas al 100% y despliegue.</p>
+            <p style="font-size:13px;color:var(--muted);">Stack tecnológico traducido a negocio, 4 microservicios DDD,
+              pruebas al 100% y despliegue.</p>
           </div>
         </div>
         <div class="card" style="margin-top:14px;">
           <h3>Bloque 4 · Min 25:30–30:00 — Monetización, Objeciones y Cierre</h3>
-          <p style="font-size:13px;color:var(--muted);">Planes SaaS, retorno de inversión para el restaurante, respuestas a objeciones y llamado a la acción (piloto de 14 días).</p>
+          <p style="font-size:13px;color:var(--muted);">Planes SaaS, retorno de inversión para el restaurante,
+            respuestas a objeciones y llamado a la acción (piloto de 14 días).</p>
         </div>
       </div>
       <div class="slide-footer">
@@ -652,9 +761,9 @@
     </section>
 
     <!-- 6. DEMO ESCENA 1 & 2 -->
-    <section class="slide" data-notes="Min 10:00–13:00 | Escena 1 (1 min): Mostrar portada y guía deslizable. Frase: 'Así recibe MesaLink al equipo: visual, rápido y sin accesos sin clave.' Escena 2 (2 min): Solicitar Token como carlos_m, aprobar como admin y mostrar el visor de contraseña (ojito).">
+    <section class="slide">
       <div class="slide-header">
-        <span class="pill">5. Demo en Vivo · Escenas 1 &amp; 2</span>
+        <span class="pill">5. Portada y Seguridad de Acceso</span>
         <span class="time-pill">⏱️ 10:00 – 13:00 (3 min)</span>
       </div>
       <div>
@@ -662,15 +771,15 @@
         <div class="grid-2" style="margin-top:10px;">
           <div class="shot-frame">
             <img src="assets/screenshots/02-guia-deslizable.png" alt="Guía interactiva deslizable" />
-            <div class="shot-caption">Escena 1: Panel deslizable de 4 fichas con instrucciones de acceso</div>
+            <div class="shot-caption">Panel deslizable de 4 fichas con instrucciones de acceso</div>
           </div>
           <div class="shot-frame">
             <img src="assets/screenshots/03-modal-login.png" alt="Modal de inicio de sesión" />
-            <div class="shot-caption">Escena 2: Login con visor de contraseña, Token Admin y Recuperación</div>
+            <div class="shot-caption">Login con visor de contraseña, Token Admin y Recuperación</div>
           </div>
         </div>
         <div class="card card-highlight" style="margin-top:10px;">
-          <p style="font-size:12.5px;"><strong>Frase clave de venta:</strong> <em>"Ningún empleado entra sin permiso: puede usar su contraseña cifrada o solicitar un Token temporal de 15 minutos que el Administrador aprueba desde su panel en un clic."</em></p>
+          <p style="font-size:12.5px;"><strong>Control de acceso:</strong> Ningún empleado entra sin permiso; puede ingresar con contraseña cifrada o solicitar un Token temporal de 15 minutos aprobado por el Administrador en un clic.</p>
         </div>
       </div>
       <div class="slide-footer">
@@ -680,9 +789,9 @@
     </section>
 
     <!-- 7. DEMO ESCENA 3 & 4 -->
-    <section class="slide" data-notes="Min 13:00–16:00 | Escena 3 (1.5 min): Abrir Nuevo Pedido, elegir mesa en el dropdown ResponsiveSelect, agregar 2 platos con nota y enviar. Mostrar que la mesa pasa a Ocupada. Escena 4 (1.5 min): Abrir KDS Cocina, avanzar a En preparación -> Listo, y entregar como Mesero para liberar la mesa.">
+    <section class="slide">
       <div class="slide-header">
-        <span class="pill">6. Demo en Vivo · Escenas 3 &amp; 4</span>
+        <span class="pill">6. Flujo Operativo Salón y Cocina</span>
         <span class="time-pill">⏱️ 13:00 – 16:00 (3 min)</span>
       </div>
       <div>
@@ -702,7 +811,7 @@
           </div>
         </div>
         <div class="card card-highlight" style="margin-top:10px;">
-          <p style="font-size:12.5px;"><strong>Frase clave de venta:</strong> <em>"En 15 segundos la comanda pasa del celular del mesero a la pantalla de cocina; al entregarla, la mesa queda disponible automáticamente para el siguiente cliente."</em></p>
+          <p style="font-size:12.5px;"><strong>Operación en tiempo real:</strong> La comanda pasa en segundos del dispositivo del mesero a la pantalla KDS de cocina; al confirmar la entrega, la mesa queda disponible automáticamente.</p>
         </div>
       </div>
       <div class="slide-footer">
@@ -712,9 +821,9 @@
     </section>
 
     <!-- 8. DEMO ESCENA 5 & 6 -->
-    <section class="slide" data-notes="Min 16:00–18:30 | Escena 5 (1.5 min): Panel de Administrador -> Personal (aprobación de tokens), Menú y Versionamiento/Rollback en 1 clic. Escena 6 (1 min): Abrir vista móvil (390px) y mostrar el desplegable ResponsiveSelect completo sin recortes.">
+    <section class="slide">
       <div class="slide-header">
-        <span class="pill">7. Demo en Vivo · Escenas 5 &amp; 6</span>
+        <span class="pill">7. Administración y Experiencia Móvil</span>
         <span class="time-pill">⏱️ 16:00 – 18:30 (2.5 min)</span>
       </div>
       <div>
@@ -722,11 +831,12 @@
         <div class="grid-2" style="margin-top:10px;">
           <div class="shot-frame">
             <img src="assets/screenshots/07-admin-personal-tokens.png" alt="Panel administrativo y tokens" />
-            <div class="shot-caption">Escena 5: Personal, RBAC y aprobación de Tokens / Recuperación</div>
+            <div class="shot-caption">Personal, RBAC y aprobación de Tokens / Recuperación</div>
           </div>
           <div class="shot-frame" style="align-items:center;">
-            <img src="assets/screenshots/08-vista-movil.png" alt="Vista móvil responsive" style="max-width:210px;max-height:310px;object-fit:contain;" />
-            <div class="shot-caption">Escena 6: Desplegable Portal en móvil (390px) sin recortes</div>
+            <img src="assets/screenshots/08-vista-movil.png" alt="Vista móvil responsive"
+              style="max-width:210px;max-height:310px;object-fit:contain;" />
+            <div class="shot-caption">Desplegable Portal en móvil (390px) sin recortes</div>
           </div>
         </div>
       </div>
@@ -737,7 +847,7 @@
     </section>
 
     <!-- 9. STACK TECNOLÓGICO TRADUCIDO A NEGOCIO -->
-    <section class="slide" data-notes="Min 18:30–21:00 | No aburrir con jerga: explicar cada tecnología por el beneficio directo que recibe el restaurante (velocidad, cero costos de licencia, seguridad y portabilidad).">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">8. Tecnología → Beneficio de Negocio</span>
         <span class="time-pill">⏱️ 18:30 – 21:00 (2.5 min)</span>
@@ -747,47 +857,80 @@
         <div class="grid-stack" style="margin-top:12px;">
           <div class="tech-pill">
             <img src="assets/logos/react.svg" alt="React" />
-            <div><div class="t-name">React 19</div><div class="t-role">Interfaz instantánea sin recargas</div></div>
+            <div>
+              <div class="t-name">React 19</div>
+              <div class="t-role">Interfaz instantánea sin recargas</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/typescript.svg" alt="TypeScript" />
-            <div><div class="t-name">TypeScript</div><div class="t-role">Cero errores en cobros y cálculos</div></div>
+            <div>
+              <div class="t-name">TypeScript</div>
+              <div class="t-role">Cero errores en cobros y cálculos</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/vitejs.svg" alt="Vite" />
-            <div><div class="t-name">Vite 8</div><div class="t-role">Carga ultrarrápida (&lt;1s)</div></div>
+            <div>
+              <div class="t-name">Vite 8</div>
+              <div class="t-role">Carga ultrarrápida (&lt;1s)</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/tailwindcss.svg" alt="Tailwind CSS" />
-            <div><div class="t-name">Tailwind v4</div><div class="t-role">Adaptado a móvil, tablet y PC</div></div>
+            <div>
+              <div class="t-name">Tailwind v4</div>
+              <div class="t-role">Adaptado a móvil, tablet y PC</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/nodejs.svg" alt="Node.js" />
-            <div><div class="t-name">Node.js 22</div><div class="t-role">Alta concurrencia en hora pico</div></div>
+            <div>
+              <div class="t-name">Node.js 22</div>
+              <div class="t-role">Alta concurrencia en hora pico</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/express.svg" alt="Express" />
-            <div><div class="t-name">Express + Zod</div><div class="t-role">APIs ligeras y validación estricta</div></div>
+            <div>
+              <div class="t-name">Express + Zod</div>
+              <div class="t-role">APIs ligeras y validación estricta</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/mariadb.svg" alt="MariaDB" />
-            <div><div class="t-name">MariaDB / MySQL</div><div class="t-role">Transacciones ACID, costo \$0 licencia</div></div>
+            <div>
+              <div class="t-name">MariaDB / MySQL</div>
+              <div class="t-role">Transacciones ACID, costo $0 licencia</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/docker.svg" alt="Docker" />
-            <div><div class="t-name">Docker Compose</div><div class="t-role">Instalación en 1 comando</div></div>
+            <div>
+              <div class="t-name">Docker Compose</div>
+              <div class="t-role">Instalación en 1 comando</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/nginx.svg" alt="Nginx" />
-            <div><div class="t-name">Nginx</div><div class="t-role">Reverse proxy veloz y seguro</div></div>
+            <div>
+              <div class="t-name">Nginx</div>
+              <div class="t-role">Reverse proxy veloz y seguro</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/googlecloud.svg" alt="Google Cloud Run" />
-            <div><div class="t-name">AI Studio / Cloud Run</div><div class="t-role">Auto-escalado en la nube</div></div>
+            <div>
+              <div class="t-name">AI Studio / Cloud Run</div>
+              <div class="t-role">Auto-escalado en la nube</div>
+            </div>
           </div>
           <div class="tech-pill">
             <img src="assets/logos/github.svg" alt="GitHub" />
-            <div><div class="t-name">GitHub (main/QA/Dev)</div><div class="t-role">Trazabilidad y CI/CD profesional</div></div>
+            <div>
+              <div class="t-name">GitHub (main/QA/Dev)</div>
+              <div class="t-role">Trazabilidad y CI/CD profesional</div>
+            </div>
           </div>
         </div>
       </div>
@@ -798,7 +941,7 @@
     </section>
 
     <!-- 10. ARQUITECTURA DE 4 MICROSERVICIOS -->
-    <section class="slide" data-notes="Min 21:00–23:00 | Explicar en lenguaje claro por qué los 4 microservicios DDD + Hexagonal protegen el negocio: si falla snapshots, los meseros siguen vendiendo y cocina sigue cocinando.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">9. Arquitectura Escalable (Cero Monolito)</span>
         <span class="time-pill">⏱️ 21:00 – 23:00 (2 min)</span>
@@ -806,7 +949,8 @@
       <div>
         <h2>4 Microservicios Independientes (DDD + Arquitectura Hexagonal)</h2>
         <p class="lead" style="margin-bottom:12px;">
-          Cada área del restaurante opera en su propio servicio y base de datos: si un módulo se actualiza, <strong>el restaurante nunca se detiene</strong>.
+          Cada área del restaurante opera en su propio servicio y base de datos: si un módulo se actualiza, <strong>el
+            restaurante nunca se detiene</strong>.
         </p>
         <table>
           <thead>
@@ -822,7 +966,8 @@
               <td><strong>ms-usuarios</strong></td>
               <td><span class="code-tag">:4001</span></td>
               <td><span class="code-tag">restaurante_usuarios</span></td>
-              <td>Protege accesos (<span class="code-tag">bcrypt</span>, cookies <span class="code-tag">HttpOnly</span>), aprueba Tokens y evita intrusiones.</td>
+              <td>Protege accesos (<span class="code-tag">bcrypt</span>, cookies <span
+                  class="code-tag">HttpOnly</span>), aprueba Tokens y evita intrusiones.</td>
             </tr>
             <tr>
               <td><strong>ms-catalogo</strong></td>
@@ -834,7 +979,8 @@
               <td><strong>ms-pedidos</strong></td>
               <td><span class="code-tag">:4003</span></td>
               <td><span class="code-tag">restaurante_pedidos</span></td>
-              <td>Garantiza comandas atómicas en centavos (<span class="code-tag">Money</span>) y máquina de estados KDS.</td>
+              <td>Garantiza comandas atómicas en centavos (<span class="code-tag">Money</span>) y máquina de estados
+                KDS.</td>
             </tr>
             <tr>
               <td><strong>ms-snapshots</strong></td>
@@ -852,7 +998,7 @@
     </section>
 
     <!-- 11. CALIDAD, PRUEBAS Y SEGURIDAD -->
-    <section class="slide" data-notes="Min 23:00–24:30 | Mostrar evidencia dura de calidad: no prometemos que funciona, lo probamos con 4 suites automatizadas al 100% y blindaje OWASP.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">10. Calidad Verificada &amp; Seguridad</span>
         <span class="time-pill">⏱️ 23:00 – 24:30 (1.5 min)</span>
@@ -883,7 +1029,8 @@
             <ul class="clean">
               <li>Cero contraseñas ni bypass en el código del navegador.</li>
               <li>Rate limiting anti fuerza bruta (<span class="code-tag">HTTP 429</span>) en login y tokens.</li>
-              <li>Cabeceras OWASP (<span class="code-tag">nosniff</span>, <span class="code-tag">DENY</span>) y <span class="code-tag">/metrics</span> restringido a Admin.</li>
+              <li>Cabeceras OWASP (<span class="code-tag">nosniff</span>, <span class="code-tag">DENY</span>) y <span
+                  class="code-tag">/metrics</span> restringido a Admin.</li>
             </ul>
           </div>
           <div class="card">
@@ -891,7 +1038,8 @@
             <ul class="clean">
               <li><span class="code-tag">ResponsiveSelect</span> con React Portal sin recortes en celular.</li>
               <li>Modales con scroll <span class="code-tag">90dvh</span> y botones táctiles de mínimo 44px.</li>
-              <li><span class="code-tag">0</span> errores TypeScript (<span class="code-tag">lint</span>) y build productivo en &lt; 1s.</li>
+              <li><span class="code-tag">0</span> errores TypeScript (<span class="code-tag">lint</span>) y build
+                productivo en &lt; 1s.</li>
             </ul>
           </div>
         </div>
@@ -903,7 +1051,7 @@
     </section>
 
     <!-- 12. DESPLIEGUE Y PROMPTS -->
-    <section class="slide" data-notes="Min 24:30–25:30 | Mostrar que el producto es 100% reproducible tanto en la nube (Google AI Studio / Cloud Run) como en servidor local (docker compose up --build), y resumir el uso estratégico de prompts.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">11. Despliegue &amp; Metodología Ágil</span>
         <span class="time-pill">⏱️ 24:30 – 25:30 (1 min)</span>
@@ -914,9 +1062,12 @@
           <div class="card card-highlight">
             <h3>☁️ Despliegue en Google AI Studio + Docker</h3>
             <ul class="clean">
-              <li>Repositorio limpio (sin <span class="code-tag">node_modules/</span>, <span class="code-tag">.env</span> ni <span class="code-tag">dist/</span>).</li>
-              <li><span class="code-tag">docker compose up --build</span> levanta BD, seed automático, 4 microservicios y frontend en 1 comando.</li>
-              <li><span class="code-tag">Dockerfile</span> Cloud Run (:8080) listo para publicar en Google AI Studio.</li>
+              <li>Repositorio limpio (sin <span class="code-tag">node_modules/</span>, <span
+                  class="code-tag">.env</span> ni <span class="code-tag">dist/</span>).</li>
+              <li><span class="code-tag">docker compose up --build</span> levanta BD, seed automático, 4 microservicios
+                y frontend en 1 comando.</li>
+              <li><span class="code-tag">Dockerfile</span> Cloud Run (:8080) listo para publicar en Google AI Studio.
+              </li>
             </ul>
           </div>
           <div class="card">
@@ -937,7 +1088,7 @@
     </section>
 
     <!-- 13. MODELO DE MONETIZACIÓN -->
-    <section class="slide" data-notes="Min 25:30–27:00 | Presentar precios claros en COP (supuestos comerciales validables) y demostrar el ROI: el plan Pro cuesta menos que 2 platos devueltos al mes.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">12. Modelo de Monetización SaaS</span>
         <span class="time-pill">⏱️ 25:30 – 27:00 (1.5 min)</span>
@@ -947,7 +1098,8 @@
         <div class="grid-3" style="margin-top:14px;">
           <div class="card">
             <span class="pill" style="margin-bottom:8px;">Emprendedor</span>
-            <div class="stat-num" style="font-size:26px;">\$89.000 <span style="font-size:13px;color:var(--muted);">COP/mes</span></div>
+            <div class="stat-num" style="font-size:26px;">$89.000 <span
+                style="font-size:13px;color:var(--muted);">COP/mes</span></div>
             <ul class="clean" style="margin-top:10px;">
               <li>1 sede · hasta 10 mesas.</li>
               <li>Hasta 5 usuarios (Meseros + Cocina).</li>
@@ -955,8 +1107,10 @@
             </ul>
           </div>
           <div class="card card-hero">
-            <span class="pill" style="background:#fff;color:#C2410C;border:none;margin-bottom:8px;">Restaurante Pro ⭐</span>
-            <div class="stat-num" style="font-size:26px;color:#fff;">\$169.000 <span style="font-size:13px;color:#FED7AA;">COP/mes</span></div>
+            <span class="pill" style="background:#fff;color:#C2410C;border:none;margin-bottom:8px;">Restaurante Pro
+              ⭐</span>
+            <div class="stat-num" style="font-size:26px;color:#fff;">$169.000 <span
+                style="font-size:13px;color:#FED7AA;">COP/mes</span></div>
             <ul class="clean" style="margin-top:10px;">
               <li>Mesas y usuarios ilimitados.</li>
               <li>Tokens de acceso + Snapshots &amp; Rollback.</li>
@@ -965,7 +1119,8 @@
           </div>
           <div class="card">
             <span class="pill" style="margin-bottom:8px;">Multi-Sede / Franquicia</span>
-            <div class="stat-num" style="font-size:26px;">\$299.000 <span style="font-size:13px;color:var(--muted);">COP/mes</span></div>
+            <div class="stat-num" style="font-size:26px;">$299.000 <span
+                style="font-size:13px;color:var(--muted);">COP/mes</span></div>
             <ul class="clean" style="margin-top:10px;">
               <li>Múltiples sucursales centralizadas.</li>
               <li>Despliegue dedicado Cloud Run / VPS.</li>
@@ -974,7 +1129,9 @@
           </div>
         </div>
         <div class="card card-highlight" style="margin-top:12px;">
-          <p style="font-size:12.5px;"><strong>Retorno de Inversión (ROI):</strong> Evitar solo <strong>3 platos mal preparados al mes</strong> o liberar <strong>2 mesas extra por fin de semana</strong> cubre el 100% de la suscripción mensual.</p>
+          <p style="font-size:12.5px;"><strong>Retorno de Inversión (ROI):</strong> Evitar solo <strong>3 platos mal
+              preparados al mes</strong> o liberar <strong>2 mesas extra por fin de semana</strong> cubre el 100% de la
+            suscripción mensual.</p>
         </div>
       </div>
       <div class="slide-footer">
@@ -984,7 +1141,7 @@
     </section>
 
     <!-- 14. INVERSIÓN Y ROADMAP -->
-    <section class="slide" data-notes="Min 27:00–28:00 | Si hablas con inversionistas: explicar qué ya está construido con costo mínimo (MVP funcionando) y en qué se invierte la siguiente fase para multiplicar ingresos.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">13. Escalabilidad &amp; Hoja de Ruta</span>
         <span class="time-pill">⏱️ 27:00 – 28:00 (1 min)</span>
@@ -997,7 +1154,8 @@
             <ul class="clean">
               <li><strong>Facturación Electrónica (DIAN):</strong> Emisión directa desde la comanda entregada.</li>
               <li><strong>Pagos QR en Mesa:</strong> Integración con Nequi, Bancolombia y Wompi.</li>
-              <li><strong>Analítica e Inventario:</strong> Platos estrella, tiempos de cocina y descuento de insumos por receta.</li>
+              <li><strong>Analítica e Inventario:</strong> Platos estrella, tiempos de cocina y descuento de insumos por
+                receta.</li>
             </ul>
           </div>
           <div class="card card-dark">
@@ -1017,7 +1175,7 @@
     </section>
 
     <!-- 15. MANEJO DE OBJECIONES -->
-    <section class="slide" data-notes="Min 28:00–29:00 | Adelantarse a las preguntas difíciles con seguridad: costo, internet/mantenimiento, seguridad y competencia.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">14. Respuesta a Objeciones Clave</span>
         <span class="time-pill">⏱️ 28:00 – 29:00 (1 min)</span>
@@ -1027,19 +1185,24 @@
         <div class="grid-2" style="margin-top:12px;">
           <div class="card">
             <h3>💵 "¿Y si ya tengo un sistema o es caro cambiar?"</h3>
-            <p style="font-size:12.5px;color:var(--muted);">No compras servidores ni licencias de por vida. Importamos tu menú en 15 minutos y usas los celulares o PC que ya tienes.</p>
+            <p style="font-size:12.5px;color:var(--muted);">No compras servidores ni licencias de por vida. Importamos
+              tu menú en 15 minutos y usas los celulares o PC que ya tienes.</p>
           </div>
           <div class="card">
             <h3>🔒 "¿Qué tan seguros están mis datos y ventas?"</h3>
-            <p style="font-size:12.5px;color:var(--muted);">Claves cifradas con <span class="code-tag">bcrypt</span>, sesiones <span class="code-tag">HttpOnly</span>, aprobación por Token Admin y bases de datos aisladas por servicio.</p>
+            <p style="font-size:12.5px;color:var(--muted);">Claves cifradas con <span class="code-tag">bcrypt</span>,
+              sesiones <span class="code-tag">HttpOnly</span>, aprobación por Token Admin y bases de datos aisladas por
+              servicio.</p>
           </div>
           <div class="card">
             <h3>📈 "¿Soporta crecer a varias sedes?"</h3>
-            <p style="font-size:12.5px;color:var(--muted);">Sí: al usar 4 microservicios en Docker / Cloud Run, escalamos únicamente el servicio con mayor demanda sin reescribir nada.</p>
+            <p style="font-size:12.5px;color:var(--muted);">Sí: al usar 4 microservicios en Docker / Cloud Run,
+              escalamos únicamente el servicio con mayor demanda sin reescribir nada.</p>
           </div>
           <div class="card">
             <h3>🛠️ "¿Qué pasa con el mantenimiento o fallas?"</h3>
-            <p style="font-size:12.5px;color:var(--muted);">El módulo de <strong>Snapshots</strong> permite revertir errores en 1 clic, y el despliegue en contenedores garantiza recuperación en segundos.</p>
+            <p style="font-size:12.5px;color:var(--muted);">El módulo de <strong>Snapshots</strong> permite revertir
+              errores en 1 clic, y el despliegue en contenedores garantiza recuperación en segundos.</p>
           </div>
         </div>
       </div>
@@ -1050,28 +1213,33 @@
     </section>
 
     <!-- 16. CIERRE Y CTA -->
-    <section class="slide" data-notes="Min 29:00–30:00 | Cierre firme con llamado a la acción claro: ofrecer piloto de 14 días sin compromiso o sesión de onboarding, y abrir espacio a preguntas.">
+    <section class="slide">
       <div class="slide-header">
         <span class="pill">15. Cierre &amp; Llamado a la Acción</span>
         <span class="time-pill">⏱️ 29:00 – 30:00 (1 min)</span>
       </div>
       <div class="card card-hero" style="padding:32px 36px;border-radius:22px;margin:auto 0;">
-        <h2 style="color:#fff;font-size:32px;margin-bottom:10px;">Digitaliza tu restaurante hoy con MesaLink POS</h2>
+        <h2 style="color:#fff;font-size:32px;margin-bottom:10px;">Digitaliza la operación del restaurante con MesaLink POS</h2>
         <p style="font-size:16px;color:#FFF7ED;max-width:780px;line-height:1.5;margin-bottom:20px;">
-          Un MVP real, probado al 100%, seguro y listo para operar en tu salón y cocina desde el primer día.
+          Un MVP real, probado al 100%, seguro y listo para operar en salón y cocina desde el primer día.
         </p>
         <div class="grid-3">
-          <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
+          <div
+            style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
             <div style="font-weight:700;font-size:14px;margin-bottom:4px;">🎁 Piloto de 14 Días</div>
-            <div style="font-size:12px;color:#FED7AA;">Cargamos tu carta real y capacitamos a tus meseros y cocina sin costo inicial.</div>
+            <div style="font-size:12px;color:#FED7AA;">Cargamos tu carta real y capacitamos a tus meseros y cocina sin
+              costo inicial.</div>
           </div>
-          <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
+          <div
+            style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
             <div style="font-weight:700;font-size:14px;margin-bottom:4px;">🐳 Código Verificable</div>
-            <div style="font-size:12px;color:#FED7AA;">Repositorio limpio en GitHub con <span style="font-family:Consolas,monospace;">docker compose up --build</span> y despliegue Cloud Run.</div>
+            <div style="font-size:12px;color:#FED7AA;">Repositorio limpio en GitHub con <span
+                style="font-family:Consolas,monospace;">docker compose up --build</span> y despliegue Cloud Run.</div>
           </div>
-          <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
+          <div
+            style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
             <div style="font-weight:700;font-size:14px;margin-bottom:4px;">💬 ¿Preguntas?</div>
-            <div style="font-size:12px;color:#FED7AA;">¡Muchas gracias por su tiempo! Quedo atento a sus preguntas o comentarios.</div>
+            <div style="font-size:12px;color:#FED7AA;">Espacio abierto para preguntas, evaluación técnica y demostración del sistema.</div>
           </div>
         </div>
       </div>
@@ -1082,10 +1250,6 @@
     </section>
 
   </main>
-
-  <div class="notes-panel" id="notesPanel">
-    <strong>🎤 Guión del Expositor:</strong> <span id="notesText"></span>
-  </div>
 
   <div class="progress-bar">
     <div class="progress-fill" id="progressFill" style="width: 6.25%;"></div>
@@ -1099,7 +1263,6 @@
       slides.forEach((s, i) => s.classList.toggle('active', i === current));
       document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
       document.getElementById('progressFill').style.width = `${((current + 1) / slides.length) * 100}%`;
-      document.getElementById('notesText').textContent = slides[current].dataset.notes || '';
     }
 
     function nextSlide() {
@@ -1114,10 +1277,6 @@
         current--;
         render();
       }
-    }
-
-    function toggleNotes() {
-      document.getElementById('notesPanel').classList.toggle('visible');
     }
 
     function toggleFullscreen() {
@@ -1135,8 +1294,6 @@
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         prevSlide();
-      } else if (e.key.toLowerCase() === 'n') {
-        toggleNotes();
       } else if (e.key.toLowerCase() === 'f') {
         toggleFullscreen();
       }
@@ -1145,4 +1302,5 @@
     render();
   </script>
 </body>
+
 </html>

@@ -31,11 +31,11 @@ docker compose up --build
 ```
 
 Al terminar de iniciar:
-- Abre **`http://localhost:3000`** en tu navegador.
+- Abrir **`http://localhost:3000`** en el navegador.
 - El servicio `db-init` crea automáticamente los esquemas `restaurante_usuarios`, `restaurante_catalogo` y `restaurante_pedidos`, los usuarios SQL de mínimo privilegio y los datos iniciales (usuarios, 9 mesas y 14 platos).
 - Nginx enruta `/api/*` automáticamente hacia `ms-usuarios`, `ms-catalogo`, `ms-pedidos` y `ms-snapshots`.
 
-*(Opcional: copia `.env.example` a `.env` antes de ejecutar `docker compose up --build` si deseas personalizar puertos o contraseñas).*
+*(Opcional: copiar `.env.example` a `.env` antes de ejecutar `docker compose up --build` para personalizar puertos o contraseñas).*
 
 ---
 
@@ -95,9 +95,13 @@ npm run test:all        # Ejecuta toda la batería de pruebas
 
 ---
 
-## Documentación y Sustentación
+## Documentación del Proyecto
 
-- **Presentación Interactiva (30 min):** [docs/PRESENTACION_SUSTENTACION_MESALINK.html](./docs/PRESENTACION_SUSTENTACION_MESALINK.html)
-- **Documentación Sprint 4 y Guión:** [docs/DOCUMENTACION_SPRINT_4_Y_SUSTENTACION.md](./docs/DOCUMENTACION_SPRINT_4_Y_SUSTENTACION.md) y `docs/DOCUMENTACION_SPRINT_4_Y_SUSTENTACION.docx`
+- **Sprint 1 — SRS (Especificación de Requisitos):** [docs/Sprint_1_SRS_Sistema_Pedidos_Restaurante.docx](./docs/Sprint_1_SRS_Sistema_Pedidos_Restaurante.docx)
+- **Sprint 2 — Backend y Base de Datos:** [docs/Sprint_2_Gourmet_Bistro.docx](./docs/Sprint_2_Gourmet_Bistro.docx)
+- **Sprint 3 — Interfaces y Conexión API:** [docs/Sprint_3_MesaLink_Interfaces_y_API.docx](./docs/Sprint_3_MesaLink_Interfaces_y_API.docx)
+- **Sprint 4 — Pruebas Finales, Despliegue y Sustentación:** *Documentación formal pendiente.*
+- **Presentación del Producto:** [docs/PRESENTACION_SUSTENTACION_MESALINK.html](./docs/PRESENTACION_SUSTENTACION_MESALINK.html)
+- **Resumen Comercial y Técnico:** [docs/DOCUMENTO_VENTAS_Y_SUSTENTACION_MESALINK.md](./docs/DOCUMENTO_VENTAS_Y_SUSTENTACION_MESALINK.md)
 - **Arquitectura y Patrones DDD:** [docs/03_PATRONES_DISENO.md](./docs/03_PATRONES_DISENO.md)
 - **Guía de Despliegue:** [docs/GUIA_DESPLIEGUE_SERVIDOR_AI_STUDIO.md](./docs/GUIA_DESPLIEGUE_SERVIDOR_AI_STUDIO.md)

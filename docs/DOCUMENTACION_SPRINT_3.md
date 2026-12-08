@@ -9,7 +9,7 @@
 Luis Yamit Tombe Cabrera  
 
 **Instructor:**  
-Carlos Fabian Martinez Mora  
+Javier Humberto Pinto  
 
 **Neiva / Huila**  
 30/11/2026  
@@ -38,7 +38,7 @@ Se diseñaron e implementaron las vistas del frontend necesarias para cubrir tod
    - Muestra el tiempo transcurrido en minutos para cada mesa ocupada y alerta visual si el servicio supera los 25 minutos.
    - En la cabecera cuenta con el carrusel de platos de autor con desplazamiento táctil horizontal (`snap-x`), optimizado para móviles sin colisión de textos.
 
-2. **Vista de Toma de Pedidos y Comandas (`OrderEntryView.tsx`):**
+2. **Vista de Toma de Pedidos y Comandas (`NewOrderView.tsx`):**
    - Catálogo interactivo de platos organizados por categorías (Carnes & Grill, Pastas & Risottos, Entradas, Postres, Bebidas & Bar).
    - Carrito de compras con selector de cantidad, notas especiales por plato (ej. "sin cebolla", "término medio") y resumen con subtotal, IVA (19%) y total en tiempo real.
    - Selector de mesa disponible y validación previa antes de registrar la comanda.
@@ -63,7 +63,7 @@ Se diseñaron e implementaron las vistas del frontend necesarias para cubrir tod
 
 7. **Pantalla de Inicio y Acceso (`LoginView.tsx`):**
    - Portada de bienvenida con escaparate visual interactivo de platos de autor.
-   - Modal de inicio de sesión con validación de credenciales y acceso rápido por rol para facilitar pruebas locales.
+   - Modal de inicio de sesión con validación de credenciales cifradas, visor de contraseña, solicitud de Token temporal aprobado por el Administrador y recuperación de contraseña.
 
 8. **Componentes Reutilizables:**
    - `BrandLogo.tsx`: Isotipo de la campana y comanda con eslabón MesaLink y logotipo tipográfico.
@@ -192,7 +192,7 @@ Ejecutadas sobre `backend/tests/e2e.test.js` (login, RBAC 403, catálogo, snapsh
 
 | Entregable | Estado | Evidencia y Ubicación en Código |
 | :--- | :---: | :--- |
-| **1. Construir interfaces** | **Cumplido** | Vistas en `src/views/` (`TablesFloorView`, `OrderEntryView`, `KitchenKdsView`, etc.) y componentes en `src/components/`. |
+| **1. Construir interfaces** | **Cumplido** | Vistas en `src/views/` (`TablesFloorView`, `NewOrderView`, `KitchenKdsView`, etc.) y componentes en `src/components/`. |
 | **2. Integrar frontend con API** | **Cumplido** | Integración en `src/context/RestaurantContext.tsx` con microservicios `:4001`, `:4002` y `:4003`. |
 | **3. Implementar validaciones** | **Cumplido** | Reglas en `src/domain/rules.ts` y esquemas Zod en `backend/services/`. |
 | **4. Incorporar funcionalidades principales** | **Cumplido** | Flujo completo de comanda, KDS de cocina, entrega, liberación de mesas y CRUDs administrativos. |
@@ -200,4 +200,4 @@ Ejecutadas sobre `backend/tests/e2e.test.js` (login, RBAC 403, catálogo, snapsh
 
 ---
 
-*Documento elaborado para entrega del Sprint 3 — MesaLink POS (SENA ADSO).*
+*Documento elaborado para entrega del Sprint 3 — MesaLink POS (SENA ADSO). Documento formal completo disponible en [Sprint_3_MesaLink_Interfaces_y_API.docx](./Sprint_3_MesaLink_Interfaces_y_API.docx).*
