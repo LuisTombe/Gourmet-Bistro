@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MesaLink POS — Presentación de Sustentación (30 min)</title>
+  <title>MesaLink POS — Presentación Comercial y Técnica (30 min)</title>
   <style>
     :root {
       --bg: #FAF8F5;
       --surface: #FFFFFF;
       --primary: #C2410C;
+      --primary-dark: #9A3412;
       --primary-soft: #FFF7ED;
       --burgundy: #991B1B;
       --ink: #292524;
@@ -30,7 +31,6 @@
       flex-direction: column;
     }
 
-    /* Top Control Bar */
     .topbar {
       height: 52px;
       background: #1C1917;
@@ -50,6 +50,15 @@
       gap: 10px;
       font-weight: 700;
       letter-spacing: -0.02em;
+    }
+
+    .topbar-brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
     }
 
     .topbar-brand span.accent { color: #FB923C; }
@@ -74,15 +83,14 @@
 
     .btn:hover { background: #44403C; }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #9A3412; }
+    .btn-primary:hover { background: var(--primary-dark); }
 
-    /* Stage */
     .stage {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       overflow: hidden;
       position: relative;
     }
@@ -90,13 +98,13 @@
     .slide {
       display: none;
       width: 100%;
-      max-width: 1180px;
+      max-width: 1220px;
       height: 100%;
-      max-height: 680px;
+      max-height: 700px;
       background: var(--bg);
       border-radius: 24px;
       box-shadow: 0 24px 64px rgba(0,0,0,0.45);
-      padding: 44px 52px;
+      padding: 36px 46px;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
@@ -110,7 +118,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       gap: 16px;
     }
 
@@ -118,9 +126,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -133,56 +141,57 @@
       background: #F5F5F4;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
     }
 
     h1 {
-      font-size: 46px;
-      line-height: 1.1;
+      font-size: 42px;
+      line-height: 1.08;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    h2 {
-      font-size: 32px;
-      line-height: 1.15;
-      font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--ink);
       margin-bottom: 10px;
     }
 
+    h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
     h3 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
     }
 
     p.lead {
-      font-size: 18px;
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.45;
       color: var(--muted);
-      max-width: 820px;
+      max-width: 860px;
     }
 
     .accent-text { color: var(--primary); }
     .burgundy-text { color: var(--burgundy); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 15px 18px;
       box-shadow: 0 2px 10px rgba(41, 37, 36, 0.04);
     }
 
@@ -191,12 +200,18 @@
       border: 1px solid #FDBA74;
     }
 
+    .card-hero {
+      background: linear-gradient(132deg, #991B1B 0%, #C2410C 45%, #EA580C 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+    .card-hero h3, .card-hero p, .card-hero li { color: #FFFFFF; }
+
     .card-dark {
       background: #292524;
       color: #FAF8F5;
       border-color: #44403C;
     }
-
     .card-dark h3 { color: #FB923C; }
     .card-dark p, .card-dark li { color: #D6D3D1; }
 
@@ -204,11 +219,11 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 14px;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     ul.clean li::before {
@@ -216,9 +231,10 @@
       color: var(--primary);
       font-weight: 800;
     }
+    .card-hero ul.clean li::before { color: #FED7AA; }
 
     .stat-num {
-      font-size: 36px;
+      font-size: 30px;
       font-weight: 800;
       color: var(--primary);
       line-height: 1;
@@ -226,15 +242,63 @@
     }
 
     .stat-label {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       font-weight: 600;
     }
 
+    .shot-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 8px 24px rgba(41, 37, 36, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      border: 1px solid #F5F5F4;
+    }
+
+    .shot-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tech-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .tech-pill img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .tech-pill .t-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .tech-pill .t-role { font-size: 11px; color: var(--muted); }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.5px;
       background: var(--surface);
       border-radius: 12px;
       overflow: hidden;
@@ -245,38 +309,38 @@
       background: #292524;
       color: #FAF8F5;
       text-align: left;
-      padding: 10px 12px;
+      padding: 8px 10px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     td {
-      padding: 9px 12px;
+      padding: 7px 10px;
       border-bottom: 1px solid var(--border);
       color: var(--ink);
       vertical-align: top;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     tr:last-child td { border-bottom: none; }
 
     .badge-ok {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--success-bg);
       color: var(--success);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
     .code-tag {
       font-family: Consolas, monospace;
-      font-size: 12px;
+      font-size: 11px;
       background: #F5F5F4;
       border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
       color: var(--burgundy);
     }
 
@@ -284,11 +348,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .progress-bar {
@@ -304,7 +368,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Presenter Notes Drawer */
     .notes-panel {
       display: none;
       background: #292524;
@@ -319,43 +382,11 @@
     .notes-panel.visible { display: block; }
     .notes-panel strong { color: #FB923C; }
 
-    /* Cover Slide */
-    .cover-layout {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
-      gap: 20px;
-    }
-
-    .flow-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .flow-step {
-      flex: 1;
-      min-width: 160px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .flow-arrow {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
     @media (max-width: 900px) {
-      .slide { padding: 24px; }
-      h1 { font-size: 30px; }
-      h2 { font-size: 22px; }
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .slide { padding: 20px; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 20px; }
+      .grid-2, .grid-3, .grid-4, .grid-stack { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -378,14 +409,15 @@
 
   <header class="topbar">
     <div class="topbar-brand">
-      <span>🍽️ Mesa<span class="accent">Link</span> POS</span>
-      <span style="color:#A8A29E;font-weight:400;">| Sustentación Final SENA ADSO (30 min)</span>
+      <img src="assets/mesalink-emblem.png" alt="MesaLink" />
+      <span>Mesa<span class="accent">Link</span> POS</span>
+      <span style="color:#A8A29E;font-weight:400;">| Pitch Comercial &amp; Sustentación Técnica (30 min)</span>
     </div>
     <div class="topbar-controls">
-      <span id="slideCounter" style="color:#D6D3D1;margin-right:8px;">1 / 15</span>
+      <span id="slideCounter" style="color:#D6D3D1;margin-right:8px;">1 / 16</span>
       <button class="btn" onclick="prevSlide()">← Anterior</button>
       <button class="btn btn-primary" onclick="nextSlide()">Siguiente →</button>
-      <button class="btn" onclick="toggleNotes()">Notas (N)</button>
+      <button class="btn" onclick="toggleNotes()">Guión (N)</button>
       <button class="btn" onclick="toggleFullscreen()">Pantalla Completa (F)</button>
       <button class="btn" onclick="window.print()">Exportar PDF</button>
     </div>
@@ -393,254 +425,396 @@
 
   <main class="stage">
 
-    <!-- SLIDE 1: PORTADA -->
-    <section class="slide active" data-notes="Minuto 0-1: Saludo energético. Presentar MesaLink POS como un producto real diseñado para transformar restaurantes pequeños y medianos, eliminando papel, errores en cocina y demoras en mesas.">
+    <!-- 1. PORTADA -->
+    <section class="slide active" data-notes="Min 00:00–02:00 | Gancho de apertura: 'Imaginen un viernes a las 8 p.m. en un restaurante lleno: comandas de papel ilegibles, meseros corriendo a cocina y mesas bloqueadas. Hoy les presento MesaLink POS: el sistema web en tiempo real que conecta salón, cocina y administración en una sola plataforma lista para operar.'">
       <div class="slide-header">
-        <span class="pill">SENA ADSO · Producto Mínimo Viable (MVP)</span>
-        <span class="time-pill">⏱️ Min 00 – 01 (1 min)</span>
+        <span class="pill">MesaLink POS · Producto Mínimo Viable (MVP)</span>
+        <span class="time-pill">⏱️ 00:00 – 02:00 (2 min)</span>
       </div>
-      <div class="cover-layout">
+      <div class="grid-2" style="align-items:center;gap:24px;">
         <div>
-          <h1>Mesa<span class="accent-text">Link</span> POS</h1>
-          <p class="lead">
-            Plataforma web de <strong>gestión de menú, comandas en tiempo real, cocina KDS y control de mesas</strong>
-            construida bajo arquitectura de <strong>Microservicios, DDD y Arquitectura Hexagonal Limpia</strong>.
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <img src="assets/mesalink-emblem.png" alt="MesaLink" style="width:48px;height:48px;border-radius:12px;" />
+            <div>
+              <h1 style="margin-bottom:0;">Mesa<span class="accent-text">Link</span> POS</h1>
+              <span style="font-size:12px;color:var(--muted);font-weight:600;">Gestión Gastronómica, Comandas y Cocina KDS en Tiempo Real</span>
+            </div>
+          </div>
+          <p class="lead" style="margin-bottom:16px;">
+            Transformamos restaurantes pequeños y medianos eliminando el papel, reduciendo errores de cocina hasta en un <strong>90%</strong> y acelerando la rotación de mesas desde cualquier celular o computador.
           </p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="card card-highlight">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Microservicios DDD Independientes</div>
+            </div>
+            <div class="card">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Pruebas Unitarias, E2E y Sprint 3</div>
+            </div>
+          </div>
         </div>
-        <div class="grid-4">
-          <div class="card card-highlight">
-            <div class="stat-num">4</div>
-            <div class="stat-label">Microservicios DDD Independientes</div>
-          </div>
-          <div class="card">
-            <div class="stat-num">3</div>
-            <div class="stat-label">Roles Operativos (RBAC + bcrypt)</div>
-          </div>
-          <div class="card">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">Pruebas Unitarias, E2E y Sprint 3</div>
-          </div>
-          <div class="card">
-            <div class="stat-num">MVP</div>
-            <div class="stat-label">Escritorio + Móvil listo para Cloud</div>
-          </div>
+        <div class="shot-frame">
+          <img src="assets/screenshots/01-portada-mesalink.png" alt="Portada MesaLink POS" style="max-height:360px;" />
+          <div class="shot-caption">Captura real de MesaLink POS en ejecución</div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Proyecto Gourmet Bistro · Identidad Oficial MesaLink POS</span>
-        <span>Diapositiva 1 de 15</span>
+        <span>MesaLink POS · Pitch Comercial &amp; Sustentación SENA ADSO</span>
+        <span>Diapositiva 1 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 2: EL PROBLEMA -->
-    <section class="slide" data-notes="Minuto 1-3: Vender el dolor del cliente. Un restaurante pierde hasta un 18% de eficiencia en horas pico por comandas en papel ilegibles, platos que se olvidan y mesas que nadie sabe si están libres.">
+    <!-- 2. EL PROBLEMA -->
+    <section class="slide" data-notes="Min 02:00–05:00 | Vender el dolor del negocio: un restaurante de 12 mesas que pierde 15 minutos por rotación o repite 3 platos mal hechos al día pierde entre $1.5M y $3M COP mensuales. El software tradicional cobra licencias altas y exige hardware propietario.">
       <div class="slide-header">
-        <span class="pill">1. Oportunidad de Mercado</span>
-        <span class="time-pill">⏱️ Min 01 – 03 (2 min)</span>
+        <span class="pill">1. El Problema Real</span>
+        <span class="time-pill">⏱️ 02:00 – 05:00 (3 min)</span>
       </div>
       <div>
-        <h2>El problema diario en restaurantes pequeños y medianos</h2>
-        <p class="lead" style="margin-bottom:20px;">
-          En horas pico, la operación tradicional en papel genera pérdidas económicas directas y mala experiencia al comensal.
+        <h2>¿Cuánto dinero pierde un restaurante operando a ciegas?</h2>
+        <p class="lead" style="margin-bottom:16px;">
+          En horas pico, la operación con comandas en papel o sistemas rígidos rompe la comunicación entre el salón y la cocina.
         </p>
         <div class="grid-3">
           <div class="card">
-            <h3 class="burgundy-text">📝 Comandas en papel</h3>
+            <h3 class="burgundy-text">📝 Errores y Reprocesos</h3>
             <ul class="clean">
-              <li>Letra ilegible y errores de preparación en cocina.</li>
-              <li>Tickets extraviados y retrasos de más de 15 minutos.</li>
-              <li>Errores manuales al calcular subtotales y totales.</li>
+              <li>Comandas escritas a mano ilegibles o extraviadas.</li>
+              <li>Platos devueltos por olvidar notas (*"sin cebolla"*, *"término medio"*).</li>
+              <li>Errores manuales al sumar cuentas y subtotales.</li>
             </ul>
           </div>
           <div class="card">
-            <h3 class="burgundy-text">🔥 Desconexión Salón – Cocina</h3>
+            <h3 class="burgundy-text">⏳ Mesas Estancadas</h3>
             <ul class="clean">
-              <li>El mesero debe caminar a cocina para saber si el plato está listo.</li>
-              <li>Platos fríos esperando ser servidos.</li>
-              <li>Sin trazabilidad de tiempos ni estados por pedido.</li>
+              <li>El mesero debe caminar a cocina para saber si el pedido salió.</li>
+              <li>Platos fríos esperando entrega y menor rotación de mesas.</li>
+              <li>Sin visibilidad en vivo de mesas libres vs. ocupadas.</li>
             </ul>
           </div>
           <div class="card">
-            <h3 class="burgundy-text">💸 Software costoso o rígido</h3>
+            <h3 class="burgundy-text">💸 Software Inaccesible</h3>
             <ul class="clean">
-              <li>Licencias POS propietarias muy caras para negocios pequeños.</li>
-              <li>Sistemas monolíticos que colapsan enteros ante un fallo.</li>
-              <li>Interfaces obsoletas no pensadas para celular o tablet.</li>
+              <li>Licencias POS propietarias costosas (+ \$400.000 COP/mes) o atadas a hardware.</li>
+              <li>Sistemas monolíticos viejos que colapsan completos si falla un módulo.</li>
+              <li>Interfaces de escritorio imposibles de usar en celular.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · Diagnóstico del Negocio</span>
-        <span>Diapositiva 2 de 15</span>
+        <span>MesaLink POS · Diagnóstico del Dolor del Cliente</span>
+        <span>Diapositiva 2 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 3: PROPUESTA DE VALOR -->
-    <section class="slide" data-notes="Minuto 3-5: Presentar nuestra solución como un producto comercializable: cero papel, sincronización inmediata salón-cocina, control de roles y arquitectura preparada para crecer sin reescribir el sistema.">
+    <!-- 3. PROPUESTA DE VALOR Y PITCH -->
+    <section class="slide" data-notes="Min 05:00–07:30 | Pitch central: explicar a quién le sirve cada módulo (Dueño, Administrador, Mesero, Cocinero) y por qué es fácil de adoptar desde el día 1.">
       <div class="slide-header">
-        <span class="pill">2. Propuesta de Valor</span>
-        <span class="time-pill">⏱️ Min 03 – 05 (2 min)</span>
+        <span class="pill">2. Propuesta de Valor &amp; Audiencia</span>
+        <span class="time-pill">⏱️ 05:00 – 07:30 (2.5 min)</span>
       </div>
       <div>
-        <h2>¿Por qué un restaurante compra <span class="accent-text">MesaLink POS</span>?</h2>
-        <p class="lead" style="margin-bottom:20px;">
-          Unificamos salón, cocina y administración en una sola experiencia web ágil, segura y 100% en español.
-        </p>
-        <div class="grid-2">
-          <div class="card card-highlight">
-            <h3>⚡ Operación sin fricción en tiempo real</h3>
-            <ul class="clean">
-              <li>El mesero toma el pedido desde su celular y la mesa pasa automáticamente a <strong>Ocupada</strong>.</li>
-              <li>Cocina recibe el ticket al instante en el <strong>Monitor KDS</strong> con estados claros.</li>
-              <li>Al entregar el pedido, la mesa se libera automáticamente a <strong>Disponible</strong>.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>🛡️ Control total y seguridad empresarial</h3>
-            <ul class="clean">
-              <li><strong>RBAC estricto:</strong> Administrador, Mesero y Cocinero ven solo sus funciones autorizadas.</li>
-              <li><strong>Integridad financiera:</strong> Cálculos en centavos exactos (<span class="code-tag">Money</span> Value Object) y snapshot de precios por comanda.</li>
-              <li><strong>Snapshots y Rollback:</strong> Respaldo y restauración instantánea del catálogo y estado del sistema.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>MesaLink POS · Valor Comercial</span>
-        <span>Diapositiva 3 de 15</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: EVOLUCIÓN SPRINT 1 A 4 -->
-    <section class="slide" data-notes="Minuto 5-7: Explicar la disciplina ágil. Mostrar cómo cada sprint entregó valor incremental real hasta llegar al MVP desplegable del Sprint 4.">
-      <div class="slide-header">
-        <span class="pill">3. Evolución Ágil · Sprints 1 a 4</span>
-        <span class="time-pill">⏱️ Min 05 – 07 (2 min)</span>
-      </div>
-      <div>
-        <h2>Recorrido completo del desarrollo: Sprint 1 al Sprint 4</h2>
-        <div class="grid-4" style="margin-top:18px;">
-          <div class="card">
-            <span class="pill" style="margin-bottom:10px;">Sprint 1</span>
-            <h3>Análisis, SRS y BD</h3>
-            <ul class="clean">
-              <li>Levantamiento de requisitos e historias de usuario.</li>
-              <li>Diseño del modelo relacional MySQL/MariaDB.</li>
-              <li>Definición de contratos API y reglas de negocio (<span class="code-tag">PU-01</span>–<span class="code-tag">PU-05</span>).</li>
-            </ul>
-          </div>
-          <div class="card">
-            <span class="pill" style="margin-bottom:10px;">Sprint 2</span>
-            <h3>Core UI y Servicios</h3>
-            <ul class="clean">
-              <li>Frontend React 19 + TypeScript + Vite + Tailwind.</li>
-              <li>Creación de microservicios base de Usuarios, Catálogo y Pedidos.</li>
-              <li>Vistas iniciales de Salón, Toma de Pedido y KDS Cocina.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <span class="pill" style="margin-bottom:10px;">Sprint 3</span>
-            <h3>Integración y Marca</h3>
-            <ul class="clean">
-              <li>Auth <span class="code-tag">bcrypt</span> + cookies <span class="code-tag">HttpOnly</span> y validaciones Zod.</li>
-              <li>Identidad oficial <strong>MesaLink</strong> (emblema sin texto duplicado y paleta cálida).</li>
-              <li>Pruebas de integración Sprint 3 al 100% y corrección de hero móvil.</li>
-            </ul>
-          </div>
-          <div class="card card-highlight">
-            <span class="pill" style="margin-bottom:10px;">Sprint 4</span>
-            <h3>DDD, UX y Despliegue</h3>
-            <ul class="clean">
-              <li>Eliminación total del legado monolítico.</li>
-              <li>4 Microservicios con <strong>DDD + Hexagonal</strong> (<span class="code-tag">ms-snapshots :4004</span>).</li>
-              <li>Dropdowns con Portal (<span class="code-tag">ResponsiveSelect</span>), modales móviles y despliegue AI Studio.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>MesaLink POS · Hoja de Ruta Ágil</span>
-        <span>Diapositiva 4 de 15</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: ARQUITECTURA DDD + HEXAGONAL -->
-    <section class="slide" data-notes="Minuto 7-10: Destacar la madurez técnica. Explicar que se prohibió el monolito y el monolito modular. Cada microservicio protege su dominio puro sin dependencias de Express ni MySQL.">
-      <div class="slide-header">
-        <span class="pill">4. Arquitectura de Software</span>
-        <span class="time-pill">⏱️ Min 07 – 10 (3 min)</span>
-      </div>
-      <div>
-        <h2>Arquitectura <span class="accent-text">DDD + Hexagonal Limpia</span> (Cero Monolito)</h2>
-        <p class="lead" style="margin-bottom:18px;">
-          Cada microservicio es autónomo y separa estrictamente la lógica de negocio de la infraestructura técnica.
+        <h2>Un sistema diseñado para cada protagonista del restaurante</h2>
+        <p class="lead" style="margin-bottom:14px;">
+          MesaLink POS conecta todo el ciclo operativo en una sola app web responsive, segura y 100% en español.
         </p>
         <div class="grid-4">
+          <div class="card card-hero">
+            <h3>💼 Dueño</h3>
+            <ul class="clean">
+              <li>Rotación más rápida de mesas en hora pico.</li>
+              <li>Cero cobros mal sumados: cálculo exacto en centavos.</li>
+              <li>Menor merma por errores de cocina.</li>
+            </ul>
+          </div>
           <div class="card card-highlight">
-            <h3>1. Domain (Núcleo)</h3>
-            <p style="font-size:13px;color:var(--muted);margin-bottom:6px;">Cero imports de Express, Zod o SQL.</p>
+            <h3>🍽️ Mesero</h3>
             <ul class="clean">
-              <li>Agregados (<span class="code-tag">Order</span>)</li>
-              <li>Value Objects (<span class="code-tag">Money</span>, <span class="code-tag">OrderStatus</span>)</li>
-              <li>Entidades (<span class="code-tag">User</span>, <span class="code-tag">Product</span>, <span class="code-tag">Table</span>, <span class="code-tag">Snapshot</span>)</li>
+              <li>Toma pedidos desde el celular en 30 segundos.</li>
+              <li>Ve al instante qué mesas están libres u ocupadas.</li>
+              <li>Recibe aviso inmediato cuando el plato está listo.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>2. Application</h3>
-            <p style="font-size:13px;color:var(--muted);margin-bottom:6px;">Casos de uso puros por servicio.</p>
+            <h3>👨‍🍳 Cocinero</h3>
             <ul class="clean">
-              <li><span class="code-tag">UserUseCases</span></li>
-              <li><span class="code-tag">CatalogUseCases</span></li>
-              <li><span class="code-tag">OrderUseCases</span></li>
-              <li><span class="code-tag">SnapshotUseCases</span></li>
+              <li>Monitor KDS limpio sin papeles ni gritos.</li>
+              <li>Ve cantidades y notas especiales claramente.</li>
+              <li>Controla estados: Pendiente → Preparación → Listo.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>3. Infrastructure</h3>
-            <p style="font-size:13px;color:var(--muted);margin-bottom:6px;">Adaptadores de salida (Puertos).</p>
+            <h3>🛡️ Administrador</h3>
             <ul class="clean">
-              <li>Repositorios MySQL dedicados</li>
-              <li><span class="code-tag">BcryptPasswordHasher</span></li>
-              <li>Gateways HTTP inter-servicios</li>
-              <li><span class="code-tag">GitCliAdapter</span></li>
-            </ul>
-          </div>
-          <div class="card card-dark">
-            <h3>4. Interfaces + Root</h3>
-            <p style="font-size:13px;margin-bottom:6px;">Adaptadores HTTP y cableado DI.</p>
-            <ul class="clean">
-              <li>Routers Express + Zod</li>
-              <li><span class="code-tag">server.mjs</span> como Composition Root puro</li>
-              <li>Inyección de dependencias explícita</li>
+              <li>Edita precios, platos y mesas en tiempo real.</li>
+              <li>Aprueba Tokens temporales de acceso sin compartir claves.</li>
+              <li>Ejecuta Snapshots y Rollback en 1 clic si hay error.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · Patrón Ports & Adapters + Domain-Driven Design</span>
-        <span>Diapositiva 5 de 15</span>
+        <span>MesaLink POS · Valor por Rol Operativo</span>
+        <span>Diapositiva 3 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 6: CÓMO FUNCIONAN LOS MICROSERVICIOS -->
-    <section class="slide" data-notes="Minuto 10-13: Explicar cómo trabajan juntos los 4 microservicios. Cada uno tiene su propio puerto y su propia base de datos (Database-per-Service). Si falla snapshots, el restaurante sigue tomando pedidos sin problema.">
+    <!-- 4. DIFERENCIADORES Y COMPETENCIA -->
+    <section class="slide" data-notes="Min 07:30–09:00 | Comparar contra alternativas reales del mercado: el cuaderno/WhatsApp y los POS tradicionales costosos.">
       <div class="slide-header">
-        <span class="pill">5. Desarrollo por Microservicios</span>
-        <span class="time-pill">⏱️ Min 10 – 13 (3 min)</span>
+        <span class="pill">3. Ventaja Competitiva</span>
+        <span class="time-pill">⏱️ 07:30 – 09:00 (1.5 min)</span>
       </div>
       <div>
-        <h2>¿Cómo funciona el ecosistema de 4 Microservicios?</h2>
-        <p class="lead" style="margin-bottom:16px;">
-          Patrón <strong>Database-per-Service</strong> y enrutamiento por prefijo desde el Frontend (<span class="code-tag">:3000</span> / API Gateway).
+        <h2>¿Qué diferencia a <span class="accent-text">MesaLink POS</span> de la competencia?</h2>
+        <table style="margin-top:14px;">
+          <thead>
+            <tr>
+              <th>Capacidad Clave</th>
+              <th>Papel / WhatsApp</th>
+              <th>POS Tradicional</th>
+              <th style="background:#C2410C;">MesaLink POS (Nuestro Producto)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sincronización Salón ↔ Cocina (KDS)</strong></td>
+              <td>Manual (caminar a cocina)</td>
+              <td>Impresora térmica / costo extra</td>
+              <td><span class="badge-ok">Incluido en tiempo real</span></td>
+            </tr>
+            <tr>
+              <td><strong>Uso desde Celular / Tablet / PC</strong></td>
+              <td>Informal y desordenado</td>
+              <td>Atado a caja PC Windows</td>
+              <td><span class="badge-ok">100% Web Responsive (escritorio y móvil)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Seguridad y Acceso por Token Admin</strong></td>
+              <td>Nula</td>
+              <td>PIN compartido inseguro</td>
+              <td><span class="badge-ok">bcrypt + HttpOnly + Tokens 15 min aprobados</span></td>
+            </tr>
+            <tr>
+              <td><strong>Snapshots y Rollback del Catálogo</strong></td>
+              <td>No existe</td>
+              <td>Requiere soporte técnico</td>
+              <td><span class="badge-ok">Microservicio propio (1 clic)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Arquitectura Escalable</strong></td>
+              <td>N/A</td>
+              <td>Monolito cerrado</td>
+              <td><span class="badge-ok">4 Microservicios DDD + Docker / Cloud Run</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Comparativa de Mercado</span>
+        <span>Diapositiva 4 de 16</span>
+      </div>
+    </section>
+
+    <!-- 5. AGENDA DE 30 MINUTOS -->
+    <section class="slide" data-notes="Min 09:00–10:00 | Transición hacia la demo en vivo: explicar rápidamente qué vamos a recorrer en los próximos 20 minutos.">
+      <div class="slide-header">
+        <span class="pill">4. Hoja de Ruta de la Sesión</span>
+        <span class="time-pill">⏱️ 09:00 – 10:00 (1 min)</span>
+      </div>
+      <div>
+        <h2>Estructura de nuestra presentación (30 minutos)</h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="card card-highlight">
+            <h3>Bloque 1 · Min 00–10</h3>
+            <p style="font-size:13px;color:var(--muted);">Problema real, propuesta de valor por rol, pitch comercial y diferenciadores.</p>
+          </div>
+          <div class="card card-hero">
+            <h3>Bloque 2 · Min 10–18:30</h3>
+            <p style="font-size:13px;"><strong>Demo en Vivo (6 Escenas):</strong> Portada, Token Admin, Salón, Pedido Mesero, Cocina KDS, Móvil y Rollback.</p>
+          </div>
+          <div class="card">
+            <h3>Bloque 3 · Min 18:30–25:30</h3>
+            <p style="font-size:13px;color:var(--muted);">Stack tecnológico traducido a negocio, 4 microservicios DDD, pruebas al 100% y despliegue.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <h3>Bloque 4 · Min 25:30–30:00 — Monetización, Objeciones y Cierre</h3>
+          <p style="font-size:13px;color:var(--muted);">Planes SaaS, retorno de inversión para el restaurante, respuestas a objeciones y llamado a la acción (piloto de 14 días).</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Agenda de Presentación</span>
+        <span>Diapositiva 5 de 16</span>
+      </div>
+    </section>
+
+    <!-- 6. DEMO ESCENA 1 & 2 -->
+    <section class="slide" data-notes="Min 10:00–13:00 | Escena 1 (1 min): Mostrar portada y guía deslizable. Frase: 'Así recibe MesaLink al equipo: visual, rápido y sin accesos sin clave.' Escena 2 (2 min): Solicitar Token como carlos_m, aprobar como admin y mostrar el visor de contraseña (ojito).">
+      <div class="slide-header">
+        <span class="pill">5. Demo en Vivo · Escenas 1 &amp; 2</span>
+        <span class="time-pill">⏱️ 10:00 – 13:00 (3 min)</span>
+      </div>
+      <div>
+        <h2>Portada Interactiva, Acceso Seguro y Token Aprobado</h2>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="shot-frame">
+            <img src="assets/screenshots/02-guia-deslizable.png" alt="Guía interactiva deslizable" />
+            <div class="shot-caption">Escena 1: Panel deslizable de 4 fichas con instrucciones de acceso</div>
+          </div>
+          <div class="shot-frame">
+            <img src="assets/screenshots/03-modal-login.png" alt="Modal de inicio de sesión" />
+            <div class="shot-caption">Escena 2: Login con visor de contraseña, Token Admin y Recuperación</div>
+          </div>
+        </div>
+        <div class="card card-highlight" style="margin-top:10px;">
+          <p style="font-size:12.5px;"><strong>Frase clave de venta:</strong> <em>"Ningún empleado entra sin permiso: puede usar su contraseña cifrada o solicitar un Token temporal de 15 minutos que el Administrador aprueba desde su panel en un clic."</em></p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Demo: Seguridad desde la Portada</span>
+        <span>Diapositiva 6 de 16</span>
+      </div>
+    </section>
+
+    <!-- 7. DEMO ESCENA 3 & 4 -->
+    <section class="slide" data-notes="Min 13:00–16:00 | Escena 3 (1.5 min): Abrir Nuevo Pedido, elegir mesa en el dropdown ResponsiveSelect, agregar 2 platos con nota y enviar. Mostrar que la mesa pasa a Ocupada. Escena 4 (1.5 min): Abrir KDS Cocina, avanzar a En preparación -> Listo, y entregar como Mesero para liberar la mesa.">
+      <div class="slide-header">
+        <span class="pill">6. Demo en Vivo · Escenas 3 &amp; 4</span>
+        <span class="time-pill">⏱️ 13:00 – 16:00 (3 min)</span>
+      </div>
+      <div>
+        <h2>Flujo Operativo Completo: Mesero → Cocina KDS → Mesa Libre</h2>
+        <div class="grid-3" style="margin-top:10px;">
+          <div class="shot-frame">
+            <img src="assets/screenshots/04-salon-mesas.png" alt="Salón de mesas" />
+            <div class="shot-caption">1. Salón en vivo (Disponible / Ocupada)</div>
+          </div>
+          <div class="shot-frame">
+            <img src="assets/screenshots/05-nuevo-pedido.png" alt="Nuevo pedido" />
+            <div class="shot-caption">2. Toma de comanda con notas a cocina</div>
+          </div>
+          <div class="shot-frame">
+            <img src="assets/screenshots/06-cocina-kds.png" alt="Monitor KDS" />
+            <div class="shot-caption">3. Monitor KDS en tiempo real</div>
+          </div>
+        </div>
+        <div class="card card-highlight" style="margin-top:10px;">
+          <p style="font-size:12.5px;"><strong>Frase clave de venta:</strong> <em>"En 15 segundos la comanda pasa del celular del mesero a la pantalla de cocina; al entregarla, la mesa queda disponible automáticamente para el siguiente cliente."</em></p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Demo: Operación Salón + Cocina</span>
+        <span>Diapositiva 7 de 16</span>
+      </div>
+    </section>
+
+    <!-- 8. DEMO ESCENA 5 & 6 -->
+    <section class="slide" data-notes="Min 16:00–18:30 | Escena 5 (1.5 min): Panel de Administrador -> Personal (aprobación de tokens), Menú y Versionamiento/Rollback en 1 clic. Escena 6 (1 min): Abrir vista móvil (390px) y mostrar el desplegable ResponsiveSelect completo sin recortes.">
+      <div class="slide-header">
+        <span class="pill">7. Demo en Vivo · Escenas 5 &amp; 6</span>
+        <span class="time-pill">⏱️ 16:00 – 18:30 (2.5 min)</span>
+      </div>
+      <div>
+        <h2>Control Administrativo, Tokens, Rollback y Experiencia Móvil</h2>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="shot-frame">
+            <img src="assets/screenshots/07-admin-personal-tokens.png" alt="Panel administrativo y tokens" />
+            <div class="shot-caption">Escena 5: Personal, RBAC y aprobación de Tokens / Recuperación</div>
+          </div>
+          <div class="shot-frame" style="align-items:center;">
+            <img src="assets/screenshots/08-vista-movil.png" alt="Vista móvil responsive" style="max-width:210px;max-height:310px;object-fit:contain;" />
+            <div class="shot-caption">Escena 6: Desplegable Portal en móvil (390px) sin recortes</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Demo: Administración &amp; Mobile First</span>
+        <span>Diapositiva 8 de 16</span>
+      </div>
+    </section>
+
+    <!-- 9. STACK TECNOLÓGICO TRADUCIDO A NEGOCIO -->
+    <section class="slide" data-notes="Min 18:30–21:00 | No aburrir con jerga: explicar cada tecnología por el beneficio directo que recibe el restaurante (velocidad, cero costos de licencia, seguridad y portabilidad).">
+      <div class="slide-header">
+        <span class="pill">8. Tecnología → Beneficio de Negocio</span>
+        <span class="time-pill">⏱️ 18:30 – 21:00 (2.5 min)</span>
+      </div>
+      <div>
+        <h2>Stack moderno elegido para <span class="accent-text">velocidad, ahorro y seguridad</span></h2>
+        <div class="grid-stack" style="margin-top:12px;">
+          <div class="tech-pill">
+            <img src="assets/logos/react.svg" alt="React" />
+            <div><div class="t-name">React 19</div><div class="t-role">Interfaz instantánea sin recargas</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/typescript.svg" alt="TypeScript" />
+            <div><div class="t-name">TypeScript</div><div class="t-role">Cero errores en cobros y cálculos</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/vitejs.svg" alt="Vite" />
+            <div><div class="t-name">Vite 8</div><div class="t-role">Carga ultrarrápida (&lt;1s)</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/tailwindcss.svg" alt="Tailwind CSS" />
+            <div><div class="t-name">Tailwind v4</div><div class="t-role">Adaptado a móvil, tablet y PC</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/nodejs.svg" alt="Node.js" />
+            <div><div class="t-name">Node.js 22</div><div class="t-role">Alta concurrencia en hora pico</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/express.svg" alt="Express" />
+            <div><div class="t-name">Express + Zod</div><div class="t-role">APIs ligeras y validación estricta</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/mariadb.svg" alt="MariaDB" />
+            <div><div class="t-name">MariaDB / MySQL</div><div class="t-role">Transacciones ACID, costo \$0 licencia</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/docker.svg" alt="Docker" />
+            <div><div class="t-name">Docker Compose</div><div class="t-role">Instalación en 1 comando</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/nginx.svg" alt="Nginx" />
+            <div><div class="t-name">Nginx</div><div class="t-role">Reverse proxy veloz y seguro</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/googlecloud.svg" alt="Google Cloud Run" />
+            <div><div class="t-name">AI Studio / Cloud Run</div><div class="t-role">Auto-escalado en la nube</div></div>
+          </div>
+          <div class="tech-pill">
+            <img src="assets/logos/github.svg" alt="GitHub" />
+            <div><div class="t-name">GitHub (main/QA/Dev)</div><div class="t-role">Trazabilidad y CI/CD profesional</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Stack Open Source de Alto Rendimiento</span>
+        <span>Diapositiva 9 de 16</span>
+      </div>
+    </section>
+
+    <!-- 10. ARQUITECTURA DE 4 MICROSERVICIOS -->
+    <section class="slide" data-notes="Min 21:00–23:00 | Explicar en lenguaje claro por qué los 4 microservicios DDD + Hexagonal protegen el negocio: si falla snapshots, los meseros siguen vendiendo y cocina sigue cocinando.">
+      <div class="slide-header">
+        <span class="pill">9. Arquitectura Escalable (Cero Monolito)</span>
+        <span class="time-pill">⏱️ 21:00 – 23:00 (2 min)</span>
+      </div>
+      <div>
+        <h2>4 Microservicios Independientes (DDD + Arquitectura Hexagonal)</h2>
+        <p class="lead" style="margin-bottom:12px;">
+          Cada área del restaurante opera en su propio servicio y base de datos: si un módulo se actualiza, <strong>el restaurante nunca se detiene</strong>.
         </p>
         <table>
           <thead>
             <tr>
               <th>Microservicio</th>
               <th>Puerto</th>
-              <th>Base de Datos Propia</th>
-              <th>Bounded Context y Responsabilidad</th>
+              <th>Base de Datos</th>
+              <th>Beneficio Directo para el Negocio</th>
             </tr>
           </thead>
           <tbody>
@@ -648,222 +822,44 @@
               <td><strong>ms-usuarios</strong></td>
               <td><span class="code-tag">:4001</span></td>
               <td><span class="code-tag">restaurante_usuarios</span></td>
-              <td>Autenticación bcrypt, sesiones en cookie <span class="code-tag">HttpOnly</span>, CRUD empleados, RBAC y endpoint interno <span class="code-tag">/internal/auth/verify</span>.</td>
+              <td>Protege accesos (<span class="code-tag">bcrypt</span>, cookies <span class="code-tag">HttpOnly</span>), aprueba Tokens y evita intrusiones.</td>
             </tr>
             <tr>
               <td><strong>ms-catalogo</strong></td>
               <td><span class="code-tag">:4002</span></td>
               <td><span class="code-tag">restaurante_catalogo</span></td>
-              <td>Gestión de productos del menú, disponibilidad, categorías y mesas del salón. Consulta pedidos activos vía <span class="code-tag">HttpOrdersGateway</span>.</td>
+              <td>Actualiza menú y disponibilidad de platos sin afectar pedidos en curso.</td>
             </tr>
             <tr>
               <td><strong>ms-pedidos</strong></td>
               <td><span class="code-tag">:4003</span></td>
               <td><span class="code-tag">restaurante_pedidos</span></td>
-              <td>Creación atómica de comandas (transacción SQL), snapshot de precios, máquina de estados KDS y validación contra <span class="code-tag">HttpCatalogGateway</span>.</td>
+              <td>Garantiza comandas atómicas en centavos (<span class="code-tag">Money</span>) y máquina de estados KDS.</td>
             </tr>
             <tr>
               <td><strong>ms-snapshots</strong></td>
               <td><span class="code-tag">:4004</span></td>
               <td><span class="code-tag">restaurante_snapshots</span></td>
-              <td>Versionamiento del sistema, creación de puntos de restauración y Rollback distribuido coordinado por HTTP (<span class="code-tag">HttpClusterStateGateway</span>).</td>
+              <td>Respalda y restaura precios/catálogo en 1 clic sin frenar la operación.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · Aislamiento por Bounded Context</span>
-        <span>Diapositiva 6 de 15</span>
+        <span>MesaLink POS · Alta Disponibilidad por Bounded Contexts</span>
+        <span>Diapositiva 10 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 7: SEGURIDAD Y RBAC -->
-    <section class="slide" data-notes="Minuto 13-15: Explicar cómo protegemos el negocio: contraseñas encriptadas, sesiones seguras contra XSS y permisos verificados tanto en la UI como en el servidor.">
+    <!-- 11. CALIDAD, PRUEBAS Y SEGURIDAD -->
+    <section class="slide" data-notes="Min 23:00–24:30 | Mostrar evidencia dura de calidad: no prometemos que funciona, lo probamos con 4 suites automatizadas al 100% y blindaje OWASP.">
       <div class="slide-header">
-        <span class="pill">6. Funcionalidades · Seguridad</span>
-        <span class="time-pill">⏱️ Min 13 – 15 (2 min)</span>
+        <span class="pill">10. Calidad Verificada &amp; Seguridad</span>
+        <span class="time-pill">⏱️ 23:00 – 24:30 (1.5 min)</span>
       </div>
       <div>
-        <h2>Seguridad, Autenticación y Control de Roles (RBAC)</h2>
-        <div class="grid-3" style="margin-top:18px;">
-          <div class="card card-highlight">
-            <h3>👑 Administrador</h3>
-            <ul class="clean">
-              <li>Acceso total a Salón, Pedidos y KDS.</li>
-              <li>CRUD completo de Menú, Mesas y Personal.</li>
-              <li>Gestión de Snapshots, Git y Rollback del sistema.</li>
-              <li>Aprobación de solicitudes de <strong>Token de Acceso</strong> (<span class="code-tag">MLK-XXXX-XXXX</span>) y códigos de recuperación.</li>
-              <li>Protección de dominio: impide desactivar al último administrador activo.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>🍽️ Mesero</h3>
-            <ul class="clean">
-              <li>Vista de Salón en vivo (mesas Libres / Ocupadas).</li>
-              <li>Creación de comandas con observaciones para cocina.</li>
-              <li>Confirmación de entrega (<span class="code-tag">Listo → Entregado</span>) que libera la mesa.</li>
-              <li>Bloqueado con HTTP <span class="code-tag">403</span> para funciones administrativas.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>👨‍🍳 Cocinero (KDS)</h3>
-            <ul class="clean">
-              <li>Pantalla KDS dedicada sin distracciones.</li>
-              <li>Avance controlado: <span class="code-tag">Pendiente → En preparación → Listo</span>.</li>
-              <li>Visualización clara de cantidades y notas de cocción por plato.</li>
-              <li>Sesión segura con <span class="code-tag">bcrypt</span> y cookie <span class="code-tag">HttpOnly</span>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>MesaLink POS · Seguridad por Capas</span>
-        <span>Diapositiva 7 de 15</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: CICLO OPERACIONAL -->
-    <section class="slide" data-notes="Minuto 15-17: Mostrar el corazón operativo que el dueño del restaurante entiende en 10 segundos: el flujo de 4 pasos desde que llega el cliente hasta que se libera la mesa.">
-      <div class="slide-header">
-        <span class="pill">7. Funcionalidades · Operación en Vivo</span>
-        <span class="time-pill">⏱️ Min 15 – 17 (2 min)</span>
-      </div>
-      <div>
-        <h2>Ciclo Operacional de Punta a Punta</h2>
-        <p class="lead" style="margin-bottom:22px;">
-          Cada transición es validada en servidor y sincronizada automáticamente entre Salón y Cocina.
-        </p>
-        <div class="flow-row">
-          <div class="flow-step">
-            <span class="pill" style="margin-bottom:8px;">Paso 1</span>
-            <h3>Registro de Comanda</h3>
-            <p style="font-size:13px;color:var(--muted);">El mesero selecciona mesa libre, agrega platos y notas. Transacción atómica en <span class="code-tag">ms-pedidos</span>.</p>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <span class="pill" style="margin-bottom:8px;">Paso 2</span>
-            <h3>Mesa Ocupada</h3>
-            <p style="font-size:13px;color:var(--muted);">El estado de la mesa cambia automáticamente a <strong>Ocupada</strong>, impidiendo comandas duplicadas.</p>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <span class="pill" style="margin-bottom:8px;">Paso 3</span>
-            <h3>Cocina KDS</h3>
-            <p style="font-size:13px;color:var(--muted);">El cocinero pasa el ticket de <strong>Pendiente</strong> a <strong>En preparación</strong> y luego a <strong>Listo</strong>.</p>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <span class="pill" style="margin-bottom:8px;">Paso 4</span>
-            <h3>Entrega y Liberación</h3>
-            <p style="font-size:13px;color:var(--muted);">El mesero marca <strong>Entregado</strong> y la mesa vuelve automáticamente a <strong>Disponible</strong>.</p>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>MesaLink POS · Flujo Transaccional Atómico</span>
-        <span>Diapositiva 8 de 15</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 9: ADMINISTRACIÓN Y SNAPSHOTS -->
-    <section class="slide" data-notes="Minuto 17-19: Resaltar el diferenciador tecnológico: el módulo de Versionamiento y Snapshots en su propio microservicio ms-snapshots (:4004) permite hacer backup antes de cambiar precios y revertir en un clic.">
-      <div class="slide-header">
-        <span class="pill">8. Funcionalidades · Administración</span>
-        <span class="time-pill">⏱️ Min 17 – 19 (2 min)</span>
-      </div>
-      <div>
-        <h2>Panel Administrativo, Menú Visual y Snapshots</h2>
-        <div class="grid-2" style="margin-top:16px;">
-          <div class="card">
-            <h3>📋 Gestión Integral del Negocio</h3>
-            <ul class="clean">
-              <li><strong>Menú Gastronómico:</strong> Alta, edición, precios en COP, estaciones (Cocina, Parrilla, Pastelería, Bar) y activación/agotado en tiempo real.</li>
-              <li><strong>Salón y Mesas:</strong> Sectores (Salón Principal, Terraza, VIP), control de duplicados y protección contra borrado de mesas ocupadas.</li>
-              <li><strong>Vitrina de Platos:</strong> Modal interactivo y galería móvil optimizada sin solapamiento de textos.</li>
-            </ul>
-          </div>
-          <div class="card card-highlight">
-            <h3>🔄 Versionamiento y Rollback (<span class="code-tag">ms-snapshots</span>)</h3>
-            <ul class="clean">
-              <li>Permite guardar <strong>Snapshots completos</strong> del catálogo, mesas y usuarios en cualquier momento.</li>
-              <li>Si un cambio de precios o carta sale mal, el administrador ejecuta <strong>Rollback</strong> y restaura los 3 microservicios en segundos.</li>
-              <li>Integrado con auditoría del estado del repositorio Git local.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <span>MesaLink POS · Control Administrativo Avanzado</span>
-        <span>Diapositiva 9 de 15</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: PROMPTS UTILIZADOS -->
-    <section class="slide" data-notes="Minuto 19-22: Explicar cómo usamos IA como acelerador de ingeniería con criterio técnico: cada prompt tuvo un objetivo concreto, restricciones claras y verificación con pruebas automatizadas.">
-      <div class="slide-header">
-        <span class="pill">9. Ingeniería Asistida por IA · Prompts</span>
-        <span class="time-pill">⏱️ Min 19 – 22 (3 min)</span>
-      </div>
-      <div>
-        <h2>Prompts utilizados y para qué se usó cada uno (Sprints 1–4)</h2>
-        <table style="margin-top:14px;">
-          <thead>
-            <tr>
-              <th style="width:11%;">Sprint</th>
-              <th style="width:24%;">Propósito</th>
-              <th style="width:39%;">Prompt Estructurado Utilizado</th>
-              <th style="width:26%;">Entregable Generado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Sprint 1</strong></td>
-              <td>Requisitos, SRS y Esquema BD</td>
-              <td><em>"Diseña el SRS, historias de usuario, reglas de negocio PU-01 a PU-05 y el esquema SQL relacional para un POS de restaurante con KDS."</em></td>
-              <td>Kit SRS, contratos API y migraciones MySQL.</td>
-            </tr>
-            <tr>
-              <td><strong>Sprint 2</strong></td>
-              <td>Microservicios y Frontend base</td>
-              <td><em>"Implementa los microservicios de usuarios, catálogo y pedidos con Express + MySQL y un frontend React 19 + TypeScript + Vite con proxy."</em></td>
-              <td>Servicios <span class="code-tag">:4001–:4003</span> y vistas operativas.</td>
-            </tr>
-            <tr>
-              <td><strong>Sprint 3</strong></td>
-              <td>Validaciones, Marca y Móvil</td>
-              <td><em>"Integra validaciones Zod, identidad MesaLink sin duplicar textos en el logo, corrige solapamientos en móvil y ejecuta pruebas de integración."</em></td>
-              <td>Logo <span class="code-tag">mesalink-emblem.png</span>, carrusel móvil y suite Sprint 3.</td>
-            </tr>
-            <tr>
-              <td><strong>Sprint 4</strong></td>
-              <td>DDD + Hexagonal (Cero Monolito)</td>
-              <td><em>"Refactoriza a DDD + Microservicios + Hexagonal limpia (prohibido monolito), extrae snapshots a :4004 y valida npm run test:all al 100%."</em></td>
-              <td>4 microservicios DDD limpios y eliminación del monolito.</td>
-            </tr>
-            <tr>
-              <td><strong>Sprint 4</strong></td>
-              <td>Auditoría UX, Dropdowns y Despliegue</td>
-              <td><em>"Actúa como frontend senior para corregir desplegables y modales en escritorio/móvil, supervisa el sistema para Google AI Studio y crea la sustentación."</em></td>
-              <td><span class="code-tag">ResponsiveSelect</span>, guía Cloud/AI Studio y esta presentación.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="slide-footer">
-        <span>MesaLink POS · Metodología de Prompt Engineering</span>
-        <span>Diapositiva 10 de 15</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 11: PRUEBAS FUNCIONALES -->
-    <section class="slide" data-notes="Minuto 22-24: Mostrar evidencia dura. No son pruebas manuales aisladas: tenemos 4 baterías automatizadas que prueban frontend, dominio DDD backend, integración HTTP y base de datos MariaDB real.">
-      <div class="slide-header">
-        <span class="pill">10. Entregable · Pruebas Funcionales</span>
-        <span class="time-pill">⏱️ Min 22 – 24 (2 min)</span>
-      </div>
-      <div>
-        <h2>Verificación Automatizada al <span class="accent-text">100%</span></h2>
-        <div class="grid-4" style="margin:18px 0;">
+        <h2>Respaldado por pruebas automatizadas al <span class="accent-text">100%</span></h2>
+        <div class="grid-4" style="margin:12px 0;">
           <div class="card card-highlight">
             <div class="stat-num">8 / 8</div>
             <div class="stat-label">Reglas Frontend (<span class="code-tag">npm test</span>)</div>
@@ -878,154 +874,210 @@
           </div>
           <div class="card card-highlight">
             <div class="stat-num">4 / 4</div>
-            <div class="stat-label">Suites Integración (<span class="code-tag">test:sprint3</span>)</div>
+            <div class="stat-label">Integración (<span class="code-tag">test:sprint3</span>)</div>
           </div>
         </div>
-        <div class="card">
-          <h3>Validaciones técnicas complementarias</h3>
-          <ul class="clean">
-            <li><span class="badge-ok">PASS</span> <strong>TypeScript (<span class="code-tag">npm run lint</span>):</strong> 0 errores de tipado en toda la aplicación.</li>
-            <li><span class="badge-ok">PASS</span> <strong>Sintaxis Microservicios (<span class="code-tag">check:services</span>):</strong> Los 4 servidores ESM validados sin errores.</li>
-            <li><span class="badge-ok">PASS</span> <strong>Build de Producción (<span class="code-tag">npm run build</span>):</strong> Paquete <span class="code-tag">dist/</span> compilado en &lt; 1 segundo con 0 advertencias.</li>
-          </ul>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🛡️ Blindaje de Seguridad en Producción</h3>
+            <ul class="clean">
+              <li>Cero contraseñas ni bypass en el código del navegador.</li>
+              <li>Rate limiting anti fuerza bruta (<span class="code-tag">HTTP 429</span>) en login y tokens.</li>
+              <li>Cabeceras OWASP (<span class="code-tag">nosniff</span>, <span class="code-tag">DENY</span>) y <span class="code-tag">/metrics</span> restringido a Admin.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📱 Usabilidad Móvil Corregida</h3>
+            <ul class="clean">
+              <li><span class="code-tag">ResponsiveSelect</span> con React Portal sin recortes en celular.</li>
+              <li>Modales con scroll <span class="code-tag">90dvh</span> y botones táctiles de mínimo 44px.</li>
+              <li><span class="code-tag">0</span> errores TypeScript (<span class="code-tag">lint</span>) y build productivo en &lt; 1s.</li>
+            </ul>
+          </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · Evidencia de Calidad Funcional</span>
-        <span>Diapositiva 11 de 15</span>
+        <span>MesaLink POS · Evidencia de Ingeniería y Usabilidad</span>
+        <span>Diapositiva 11 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 12: PRUEBAS DE USABILIDAD Y CORRECCIÓN DE ERRORES -->
-    <section class="slide" data-notes="Minuto 24-26: Demostrar nivel senior en frontend. Explicar el problema real que detectamos en los desplegables y modales en móvil y cómo lo resolvimos definitivamente con React Portal y posicionamiento dinámico.">
+    <!-- 12. DESPLIEGUE Y PROMPTS -->
+    <section class="slide" data-notes="Min 24:30–25:30 | Mostrar que el producto es 100% reproducible tanto en la nube (Google AI Studio / Cloud Run) como en servidor local (docker compose up --build), y resumir el uso estratégico de prompts.">
       <div class="slide-header">
-        <span class="pill">11. Usabilidad y Corrección de Errores</span>
-        <span class="time-pill">⏱️ Min 24 – 26 (2 min)</span>
+        <span class="pill">11. Despliegue &amp; Metodología Ágil</span>
+        <span class="time-pill">⏱️ 24:30 – 25:30 (1 min)</span>
       </div>
       <div>
-        <h2>Auditoría Senior de Desplegables, Layout y Móvil</h2>
-        <div class="grid-2" style="margin-top:16px;">
-          <div class="card">
-            <h3 class="burgundy-text">🔍 Causas Raíz Detectadas</h3>
-            <ul class="clean">
-              <li><strong>Recorte por <span class="code-tag">overflow-hidden</span>:</strong> El panel sticky de comanda (<span class="code-tag">#order-cart-panel</span>) recortaba menús y anillos de foco.</li>
-              <li><strong>Menú de perfil en móvil:</strong> Posicionamiento <span class="code-tag">absolute right-0</span> vulnerable a desbordes en pantallas de 320px–430px.</li>
-              <li><strong>Modales sin scroll vertical:</strong> Formularios de Menú, Mesas y Usuarios con <span class="code-tag">overflow-hidden</span> y grillas <span class="code-tag">grid-cols-2</span> que comprimían selects en celular.</li>
-            </ul>
-          </div>
+        <h2>Listo para Nube (Google AI Studio) y Servidor (<span class="code-tag">docker-compose.yml</span>)</h2>
+        <div class="grid-2" style="margin-top:12px;">
           <div class="card card-highlight">
-            <h3 style="color:var(--success);">✅ Solución Implementada</h3>
+            <h3>☁️ Despliegue en Google AI Studio + Docker</h3>
             <ul class="clean">
-              <li><strong><span class="code-tag">ResponsiveSelect.tsx</span> con React Portal:</strong> Renderiza en <span class="code-tag">document.body</span> (<span class="code-tag">z-index: 9999</span>), invierte automáticamente hacia arriba y se ajusta al ancho móvil.</li>
-              <li><strong>Portada &amp; Login seguro:</strong> Guía deslizable de 4 fichas, visor de contraseña (ojito), recuperación de clave y cero credenciales expuestas en el frontend.</li>
-              <li><strong>Seguridad OWASP:</strong> Rate limiting (<span class="code-tag">429</span>) en login, cabeceras de seguridad y protección RBAC en <span class="code-tag">/metrics</span>.</li>
+              <li>Repositorio limpio (sin <span class="code-tag">node_modules/</span>, <span class="code-tag">.env</span> ni <span class="code-tag">dist/</span>).</li>
+              <li><span class="code-tag">docker compose up --build</span> levanta BD, seed automático, 4 microservicios y frontend en 1 comando.</li>
+              <li><span class="code-tag">Dockerfile</span> Cloud Run (:8080) listo para publicar en Google AI Studio.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🤖 Evolución Sprints 1–4 con Prompts</h3>
+            <ul class="clean">
+              <li><strong>Sprint 1:</strong> SRS, reglas <span class="code-tag">PU-01..05</span> y esquema SQL.</li>
+              <li><strong>Sprint 2:</strong> React 19 + servicios base.</li>
+              <li><strong>Sprint 3:</strong> Zod, identidad MesaLink y suite E2E.</li>
+              <li><strong>Sprint 4:</strong> DDD + Hexagonal, Tokens Admin, Portal UX y Cloud.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · UX Responsive Escritorio & Móvil</span>
-        <span>Diapositiva 12 de 15</span>
+        <span>MesaLink POS · Despliegue Reproducible</span>
+        <span>Diapositiva 12 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 13: DESPLIEGUE EN SERVIDOR Y GOOGLE AI STUDIO -->
-    <section class="slide" data-notes="Minuto 26-27: Explicar que el proyecto está 100% preparado para publicarse en Google AI Studio / Cloud Run conectando de forma limpia a los 4 microservicios mediante VITE_API_BASE_URL y un proxy inverso.">
+    <!-- 13. MODELO DE MONETIZACIÓN -->
+    <section class="slide" data-notes="Min 25:30–27:00 | Presentar precios claros en COP (supuestos comerciales validables) y demostrar el ROI: el plan Pro cuesta menos que 2 platos devueltos al mes.">
       <div class="slide-header">
-        <span class="pill">12. Despliegue en Servidor & Cloud</span>
-        <span class="time-pill">⏱️ Min 26 – 27 (1 min)</span>
+        <span class="pill">12. Modelo de Monetización SaaS</span>
+        <span class="time-pill">⏱️ 25:30 – 27:00 (1.5 min)</span>
       </div>
       <div>
-        <h2>Despliegue en <span class="accent-text">Google AI Studio</span> y Servidor</h2>
-        <div class="grid-2" style="margin-top:16px;">
-          <div class="card card-highlight">
-            <h3>☁️ Frontend en Google AI Studio / Cloud Run</h3>
-            <ul class="clean">
-              <li><span class="code-tag">Dockerfile</span> multi-stage (Nginx en puerto <span class="code-tag">8080</span>) y <span class="code-tag">metadata.json</span> listo para importar.</li>
-              <li>Cliente HTTP con <span class="code-tag">VITE_API_BASE_URL</span> y <span class="code-tag">credentials: 'include'</span> en <span class="code-tag">apiClient.ts</span>.</li>
-              <li>HTTPS automático listo para demostraciones desde cualquier dispositivo.</li>
+        <h2>Planes diseñados para que el sistema <span class="accent-text">se pague solo</span></h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="card">
+            <span class="pill" style="margin-bottom:8px;">Emprendedor</span>
+            <div class="stat-num" style="font-size:26px;">\$89.000 <span style="font-size:13px;color:var(--muted);">COP/mes</span></div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>1 sede · hasta 10 mesas.</li>
+              <li>Hasta 5 usuarios (Meseros + Cocina).</li>
+              <li>Salón en vivo + KDS Cocina.</li>
+            </ul>
+          </div>
+          <div class="card card-hero">
+            <span class="pill" style="background:#fff;color:#C2410C;border:none;margin-bottom:8px;">Restaurante Pro ⭐</span>
+            <div class="stat-num" style="font-size:26px;color:#fff;">\$169.000 <span style="font-size:13px;color:#FED7AA;">COP/mes</span></div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>Mesas y usuarios ilimitados.</li>
+              <li>Tokens de acceso + Snapshots &amp; Rollback.</li>
+              <li>Soporte prioritario y backups diarios.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>🐳 Reproducible con Docker Compose</h3>
-            <ul class="clean">
-              <li>Archivo <span class="code-tag">docker-compose.yml</span> en raíz: levanta MariaDB + <span class="code-tag">db-init</span> + 4 microservicios + Frontend en 1 comando (<span class="code-tag">docker compose up --build</span>).</li>
-              <li>Repositorio limpio sin <span class="code-tag">node_modules/</span>, <span class="code-tag">.env</span> ni <span class="code-tag">dist/</span>; incluye <span class="code-tag">.env.example</span> y <span class="code-tag">README.md</span> actualizado.</li>
-              <li>Guía completa en <span class="code-tag">docs/GUIA_DESPLIEGUE_SERVIDOR_AI_STUDIO.md</span>.</li>
+            <span class="pill" style="margin-bottom:8px;">Multi-Sede / Franquicia</span>
+            <div class="stat-num" style="font-size:26px;">\$299.000 <span style="font-size:13px;color:var(--muted);">COP/mes</span></div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>Múltiples sucursales centralizadas.</li>
+              <li>Despliegue dedicado Cloud Run / VPS.</li>
+              <li>Personalización de marca (White-label).</li>
             </ul>
           </div>
         </div>
+        <div class="card card-highlight" style="margin-top:12px;">
+          <p style="font-size:12.5px;"><strong>Retorno de Inversión (ROI):</strong> Evitar solo <strong>3 platos mal preparados al mes</strong> o liberar <strong>2 mesas extra por fin de semana</strong> cubre el 100% de la suscripción mensual.</p>
+        </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · Arquitectura Lista para Producción</span>
-        <span>Diapositiva 13 de 15</span>
+        <span>MesaLink POS · Estrategia de Precios B2B</span>
+        <span>Diapositiva 13 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 14: DEMO EN VIVO -->
-    <section class="slide" data-notes="Minuto 27-29: Ejecutar o resumir el recorrido en vivo del MVP (puedes dedicar 5 minutos en medio de la charla a mostrar la app abierta en http://localhost:3000 o en la URL de Google AI Studio).">
+    <!-- 14. INVERSIÓN Y ROADMAP -->
+    <section class="slide" data-notes="Min 27:00–28:00 | Si hablas con inversionistas: explicar qué ya está construido con costo mínimo (MVP funcionando) y en qué se invierte la siguiente fase para multiplicar ingresos.">
       <div class="slide-header">
-        <span class="pill">13. Demostración del MVP en Vivo</span>
-        <span class="time-pill">⏱️ Min 27 – 29 (2 min)</span>
+        <span class="pill">13. Escalabilidad &amp; Hoja de Ruta</span>
+        <span class="time-pill">⏱️ 27:00 – 28:00 (1 min)</span>
       </div>
       <div>
-        <h2>Guión de Demostración en Vivo (5 Escenas Clave)</h2>
-        <div class="grid-2" style="margin-top:16px;">
+        <h2>Producto funcionando hoy · Listo para escalar mañana</h2>
+        <div class="grid-2" style="margin-top:14px;">
           <div class="card">
-            <h3>🎬 Flujo Operativo (Mesero + Cocinero)</h3>
+            <h3>🚀 Próximos Módulos (Post-MVP)</h3>
             <ul class="clean">
-              <li><strong>1. Login seguro y Token Admin:</strong> Ingreso con credenciales (con visor de contraseña) o solicitud/aprobación de Token <span class="code-tag">MLK-XXXX-XXXX</span> desde el panel Admin.</li>
-              <li><strong>2. Toma de comanda:</strong> Uso del nuevo desplegable <strong>Asignar a Mesa</strong> (escritorio y móvil) + envío atómico.</li>
-              <li><strong>3. Monitor KDS:</strong> Cambio de estado <em>Pendiente → En preparación → Listo</em>.</li>
-              <li><strong>4. Entrega:</strong> Confirmación del mesero y liberación automática de la mesa.</li>
+              <li><strong>Facturación Electrónica (DIAN):</strong> Emisión directa desde la comanda entregada.</li>
+              <li><strong>Pagos QR en Mesa:</strong> Integración con Nequi, Bancolombia y Wompi.</li>
+              <li><strong>Analítica e Inventario:</strong> Platos estrella, tiempos de cocina y descuento de insumos por receta.</li>
             </ul>
           </div>
           <div class="card card-dark">
-            <h3>🚀 Diferenciador Técnico (Administrador)</h3>
+            <h3>💰 Propuesta de Inversión / Alianza</h3>
             <ul class="clean">
-              <li><strong>5. Gestión y Snapshots:</strong> Editar un precio del menú, crear un Snapshot en <span class="code-tag">ms-snapshots :4004</span> y ejecutar <strong>Rollback</strong> para demostrar recuperación inmediata.</li>
-              <li><strong>6. Prueba móvil:</strong> Abrir DevTools en modo celular (375px) y verificar desplegables, modales y navegación sin cortes.</li>
+              <li>El <strong>100% del riesgo técnico inicial ya está superado</strong> (MVP en producción).</li>
+              <li>Objetivo Q1–Q2: Incorporar <strong>20 restaurantes piloto</strong> en Colombia.</li>
+              <li>Uso de capital: fuerza comercial local, pasarela de pagos y conector contable/DIAN.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · Producto Funcionando en Tiempo Real</span>
-        <span>Diapositiva 14 de 15</span>
+        <span>MesaLink POS · Visión de Crecimiento</span>
+        <span>Diapositiva 14 de 16</span>
       </div>
     </section>
 
-    <!-- SLIDE 15: CIERRE COMERCIAL -->
-    <section class="slide" data-notes="Minuto 29-30: Cierre vendedor. Recordar que MesaLink POS no es un prototipo académico: es un MVP real con arquitectura de microservicios, pruebas al 100% y listo para escalar a facturación electrónica y pagos QR. Abrir espacio a preguntas.">
+    <!-- 15. MANEJO DE OBJECIONES -->
+    <section class="slide" data-notes="Min 28:00–29:00 | Adelantarse a las preguntas difíciles con seguridad: costo, internet/mantenimiento, seguridad y competencia.">
       <div class="slide-header">
-        <span class="pill">14. Cierre y Proyección</span>
-        <span class="time-pill">⏱️ Min 29 – 30 (1 min)</span>
+        <span class="pill">14. Respuesta a Objeciones Clave</span>
+        <span class="time-pill">⏱️ 28:00 – 29:00 (1 min)</span>
       </div>
-      <div class="cover-layout">
-        <div>
-          <h2>Mesa<span class="accent-text">Link</span> POS: Listo para el restaurante de hoy y el de mañana</h2>
-          <p class="lead">
-            Arquitectura limpia sin deuda monolítica, experiencia móvil impecable y 100% verificado con pruebas automatizadas.
-          </p>
+      <div>
+        <h2>Preguntas frecuentes de clientes e inversionistas</h2>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card">
+            <h3>💵 "¿Y si ya tengo un sistema o es caro cambiar?"</h3>
+            <p style="font-size:12.5px;color:var(--muted);">No compras servidores ni licencias de por vida. Importamos tu menú en 15 minutos y usas los celulares o PC que ya tienes.</p>
+          </div>
+          <div class="card">
+            <h3>🔒 "¿Qué tan seguros están mis datos y ventas?"</h3>
+            <p style="font-size:12.5px;color:var(--muted);">Claves cifradas con <span class="code-tag">bcrypt</span>, sesiones <span class="code-tag">HttpOnly</span>, aprobación por Token Admin y bases de datos aisladas por servicio.</p>
+          </div>
+          <div class="card">
+            <h3>📈 "¿Soporta crecer a varias sedes?"</h3>
+            <p style="font-size:12.5px;color:var(--muted);">Sí: al usar 4 microservicios en Docker / Cloud Run, escalamos únicamente el servicio con mayor demanda sin reescribir nada.</p>
+          </div>
+          <div class="card">
+            <h3>🛠️ "¿Qué pasa con el mantenimiento o fallas?"</h3>
+            <p style="font-size:12.5px;color:var(--muted);">El módulo de <strong>Snapshots</strong> permite revertir errores en 1 clic, y el despliegue en contenedores garantiza recuperación en segundos.</p>
+          </div>
         </div>
+      </div>
+      <div class="slide-footer">
+        <span>MesaLink POS · Solidez Comercial y Técnica</span>
+        <span>Diapositiva 15 de 16</span>
+      </div>
+    </section>
+
+    <!-- 16. CIERRE Y CTA -->
+    <section class="slide" data-notes="Min 29:00–30:00 | Cierre firme con llamado a la acción claro: ofrecer piloto de 14 días sin compromiso o sesión de onboarding, y abrir espacio a preguntas.">
+      <div class="slide-header">
+        <span class="pill">15. Cierre &amp; Llamado a la Acción</span>
+        <span class="time-pill">⏱️ 29:00 – 30:00 (1 min)</span>
+      </div>
+      <div class="card card-hero" style="padding:32px 36px;border-radius:22px;margin:auto 0;">
+        <h2 style="color:#fff;font-size:32px;margin-bottom:10px;">Digitaliza tu restaurante hoy con MesaLink POS</h2>
+        <p style="font-size:16px;color:#FFF7ED;max-width:780px;line-height:1.5;margin-bottom:20px;">
+          Un MVP real, probado al 100%, seguro y listo para operar en tu salón y cocina desde el primer día.
+        </p>
         <div class="grid-3">
-          <div class="card">
-            <h3>📈 Próxima Fase</h3>
-            <p style="font-size:13px;color:var(--muted);">Facturación electrónica DIAN, pagos con QR (Nequi/Bancolombia) y analítica de ventas en tiempo real.</p>
+          <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">🎁 Piloto de 14 Días</div>
+            <div style="font-size:12px;color:#FED7AA;">Cargamos tu carta real y capacitamos a tus meseros y cocina sin costo inicial.</div>
           </div>
-          <div class="card card-highlight">
-            <h3>🏆 Entregables Cumplidos</h3>
-            <p style="font-size:13px;color:var(--muted);">Pruebas funcionales, usabilidad, corrección de errores, despliegue y sustentación completos al 100%.</p>
+          <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">🐳 Código Verificable</div>
+            <div style="font-size:12px;color:#FED7AA;">Repositorio limpio en GitHub con <span style="font-family:Consolas,monospace;">docker compose up --build</span> y despliegue Cloud Run.</div>
           </div>
-          <div class="card card-dark">
-            <h3>💬 ¿Preguntas?</h3>
-            <p style="font-size:13px;">¡Gracias por su atención! Estamos listos para responder sus inquietudes técnicas o comerciales.</p>
+          <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:14px;">
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">💬 ¿Preguntas?</div>
+            <div style="font-size:12px;color:#FED7AA;">¡Muchas gracias por su tiempo! Quedo atento a sus preguntas o comentarios.</div>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>MesaLink POS · SENA ADSO · Sustentación Final</span>
-        <span>Diapositiva 15 de 15</span>
+        <span>MesaLink POS · SENA ADSO · Producto Listo para Producción</span>
+        <span>Diapositiva 16 de 16</span>
       </div>
     </section>
 
@@ -1036,7 +1088,7 @@
   </div>
 
   <div class="progress-bar">
-    <div class="progress-fill" id="progressFill" style="width: 6.66%;"></div>
+    <div class="progress-fill" id="progressFill" style="width: 6.25%;"></div>
   </div>
 
   <script>
