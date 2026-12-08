@@ -14,8 +14,8 @@
 | **1. Pruebas funcionales** | Completado (100%) | `npm run test` (8/8), `npm run test:services` (6/6), `npm run test:e2e` (7/7), `npm run test:sprint3` (4/4) |
 | **2. Pruebas de usabilidad** | Completado (100%) | Auditoría responsive escritorio/móvil, menús desplegables con Portal, modales con scroll `90dvh`, interfaz 100% en español |
 | **3. Corrección de errores** | Completado (100%) | Eliminación de recortes en dropdowns (`overflow-hidden`), fix de menú móvil en `Navbar`, scroll en modales, cero warnings en Vite 8 |
-| **4. Despliegue en servidor** | Listo para despliegue | Build de producción `dist/` en <1s, soporte `VITE_API_BASE_URL` y guía paso a paso para Google AI Studio + Cloud Run / VPS |
-| **5. Documentación y sustentación** | Completado (100%) | Presentación interactiva de 15 diapositivas (guión de 30 minutos vendiendo el producto) + catálogo de prompts Sprints 1–4 |
+| **4. Despliegue en servidor** | Listo para despliegue | `docker-compose.yml` (BD + 4 microservicios + Frontend), `Dockerfile` Cloud Run (`:8080`), `.env.example`, repositorio limpio sin `node_modules`/`.env`/`dist` |
+| **5. Documentación y sustentación** | Completado (100%) | Presentación interactiva de 15 diapositivas (30 min) + documento Word SENA `DOCUMENTACION_SPRINT_4_Y_SUSTENTACION.docx` + catálogo de prompts Sprints 1–4 |
 
 ---
 

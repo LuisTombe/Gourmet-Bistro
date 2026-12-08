@@ -1,0 +1,152 @@
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: mesalink-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_mesalink_2026}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  db-init:
+    build:
+      context: ./backend
+    container_name: mesalink-db-init
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: 3306
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_mesalink_2026}
+      MYSQL_USERS_PASSWORD: ${MYSQL_USERS_PASSWORD:-gb_usuarios_dev_2026}
+      MYSQL_CATALOG_PASSWORD: ${MYSQL_CATALOG_PASSWORD:-gb_catalogo_dev_2026}
+      MYSQL_ORDERS_PASSWORD: ${MYSQL_ORDERS_PASSWORD:-gb_pedidos_dev_2026}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-AdminPass2026!}
+    command: ["node", "scripts/docker-bootstrap.mjs"]
+    restart: "no"
+
+  ms-usuarios:
+    build:
+      context: ./backend
+    container_name: mesalink-ms-usuarios
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      HOST: 0.0.0.0
+      USERS_PORT: 4001
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-mesalink-docker-internal-service-key-2026-prod}
+      SESSION_HOURS: ${SESSION_HOURS:-8}
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: 3306
+      MYSQL_USERS_USER: gb_usuarios
+      MYSQL_USERS_PASSWORD: ${MYSQL_USERS_PASSWORD:-gb_usuarios_dev_2026}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-Lax}
+    ports:
+      - "4001:4001"
+    command: ["node", "services/ms-usuarios/server.mjs"]
+
+  ms-catalogo:
+    build:
+      context: ./backend
+    container_name: mesalink-ms-catalogo
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      HOST: 0.0.0.0
+      CATALOG_PORT: 4002
+      USERS_URL: http://ms-usuarios:4001
+      ORDERS_URL: http://ms-pedidos:4003
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-mesalink-docker-internal-service-key-2026-prod}
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: 3306
+      MYSQL_CATALOG_USER: gb_catalogo
+      MYSQL_CATALOG_PASSWORD: ${MYSQL_CATALOG_PASSWORD:-gb_catalogo_dev_2026}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    ports:
+      - "4002:4002"
+    command: ["node", "services/ms-catalogo/server.mjs"]
+
+  ms-pedidos:
+    build:
+      context: ./backend
+    container_name: mesalink-ms-pedidos
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      HOST: 0.0.0.0
+      ORDERS_PORT: 4003
+      USERS_URL: http://ms-usuarios:4001
+      CATALOG_URL: http://ms-catalogo:4002
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-mesalink-docker-internal-service-key-2026-prod}
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: 3306
+      MYSQL_ORDERS_USER: gb_pedidos
+      MYSQL_ORDERS_PASSWORD: ${MYSQL_ORDERS_PASSWORD:-gb_pedidos_dev_2026}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    ports:
+      - "4003:4003"
+    command: ["node", "services/ms-pedidos/server.mjs"]
+
+  ms-snapshots:
+    build:
+      context: ./backend
+    container_name: mesalink-ms-snapshots
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      HOST: 0.0.0.0
+      SNAPSHOTS_PORT: 4004
+      USERS_URL: http://ms-usuarios:4001
+      CATALOG_URL: http://ms-catalogo:4002
+      ORDERS_URL: http://ms-pedidos:4003
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-mesalink-docker-internal-service-key-2026-prod}
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: 3306
+      MYSQL_USERS_USER: gb_usuarios
+      MYSQL_USERS_PASSWORD: ${MYSQL_USERS_PASSWORD:-gb_usuarios_dev_2026}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    ports:
+      - "4004:4004"
+    command: ["node", "services/ms-snapshots/server.mjs"]
+
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: mesalink-frontend
+    restart: unless-stopped
+    depends_on:
+      - ms-usuarios
+      - ms-catalogo
+      - ms-pedidos
+      - ms-snapshots
+    volumes:
+      - ./nginx.compose.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${FRONTEND_PORT:-3000}:8080"
+
+volumes:
+  mariadb_data:

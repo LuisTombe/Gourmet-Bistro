@@ -692,6 +692,7 @@
               <li>Acceso total a Salón, Pedidos y KDS.</li>
               <li>CRUD completo de Menú, Mesas y Personal.</li>
               <li>Gestión de Snapshots, Git y Rollback del sistema.</li>
+              <li>Aprobación de solicitudes de <strong>Token de Acceso</strong> (<span class="code-tag">MLK-XXXX-XXXX</span>) y códigos de recuperación.</li>
               <li>Protección de dominio: impide desactivar al último administrador activo.</li>
             </ul>
           </div>
@@ -915,9 +916,9 @@
           <div class="card card-highlight">
             <h3 style="color:var(--success);">✅ Solución Implementada</h3>
             <ul class="clean">
-              <li><strong><span class="code-tag">ResponsiveSelect.tsx</span> con React Portal:</strong> Renderiza en <span class="code-tag">document.body</span> (<span class="code-tag">z-index: 9999</span>), invierte automáticamente hacia arriba si falta espacio y se ajusta al ancho móvil.</li>
-              <li><strong>Modales adaptables:</strong> <span class="code-tag">max-h-[90dvh]</span> + <span class="code-tag">overflow-y-auto</span> + grillas <span class="code-tag">grid-cols-1 sm:grid-cols-2</span>.</li>
-              <li><strong>Navbar móvil:</strong> Desplegable <span class="code-tag">fixed inset-x-4</span> con backdrop táctil y paleta oficial MesaLink.</li>
+              <li><strong><span class="code-tag">ResponsiveSelect.tsx</span> con React Portal:</strong> Renderiza en <span class="code-tag">document.body</span> (<span class="code-tag">z-index: 9999</span>), invierte automáticamente hacia arriba y se ajusta al ancho móvil.</li>
+              <li><strong>Portada &amp; Login seguro:</strong> Guía deslizable de 4 fichas, visor de contraseña (ojito), recuperación de clave y cero credenciales expuestas en el frontend.</li>
+              <li><strong>Seguridad OWASP:</strong> Rate limiting (<span class="code-tag">429</span>) en login, cabeceras de seguridad y protección RBAC en <span class="code-tag">/metrics</span>.</li>
             </ul>
           </div>
         </div>
@@ -940,17 +941,17 @@
           <div class="card card-highlight">
             <h3>☁️ Frontend en Google AI Studio / Cloud Run</h3>
             <ul class="clean">
-              <li>Build optimizado con code-splitting por vista (<span class="code-tag">npm run build</span> → <span class="code-tag">dist/</span>).</li>
-              <li>Cliente HTTP preparado con variable de entorno <span class="code-tag">VITE_API_BASE_URL</span> en <span class="code-tag">apiClient.ts</span>.</li>
+              <li><span class="code-tag">Dockerfile</span> multi-stage (Nginx en puerto <span class="code-tag">8080</span>) y <span class="code-tag">metadata.json</span> listo para importar.</li>
+              <li>Cliente HTTP con <span class="code-tag">VITE_API_BASE_URL</span> y <span class="code-tag">credentials: 'include'</span> en <span class="code-tag">apiClient.ts</span>.</li>
               <li>HTTPS automático listo para demostraciones desde cualquier dispositivo.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>🖥️ Backend Microservicios + MySQL</h3>
+            <h3>🐳 Reproducible con Docker Compose</h3>
             <ul class="clean">
-              <li>Despliegue de los 4 servicios (<span class="code-tag">:4001–:4004</span>) tras Nginx / API Gateway.</li>
-              <li>Inicialización automatizada de los 4 esquemas SQL con <span class="code-tag">npm run setup:db</span>.</li>
-              <li>Guía documentada paso a paso en <span class="code-tag">docs/GUIA_DESPLIEGUE_SERVIDOR_AI_STUDIO.md</span>.</li>
+              <li>Archivo <span class="code-tag">docker-compose.yml</span> en raíz: levanta MariaDB + <span class="code-tag">db-init</span> + 4 microservicios + Frontend en 1 comando (<span class="code-tag">docker compose up --build</span>).</li>
+              <li>Repositorio limpio sin <span class="code-tag">node_modules/</span>, <span class="code-tag">.env</span> ni <span class="code-tag">dist/</span>; incluye <span class="code-tag">.env.example</span> y <span class="code-tag">README.md</span> actualizado.</li>
+              <li>Guía completa en <span class="code-tag">docs/GUIA_DESPLIEGUE_SERVIDOR_AI_STUDIO.md</span>.</li>
             </ul>
           </div>
         </div>
@@ -973,7 +974,7 @@
           <div class="card">
             <h3>🎬 Flujo Operativo (Mesero + Cocinero)</h3>
             <ul class="clean">
-              <li><strong>1. Login seguro:</strong> Ingreso con credenciales cifradas y verificación de rol.</li>
+              <li><strong>1. Login seguro y Token Admin:</strong> Ingreso con credenciales (con visor de contraseña) o solicitud/aprobación de Token <span class="code-tag">MLK-XXXX-XXXX</span> desde el panel Admin.</li>
               <li><strong>2. Toma de comanda:</strong> Uso del nuevo desplegable <strong>Asignar a Mesa</strong> (escritorio y móvil) + envío atómico.</li>
               <li><strong>3. Monitor KDS:</strong> Cambio de estado <em>Pendiente → En preparación → Listo</em>.</li>
               <li><strong>4. Entrega:</strong> Confirmación del mesero y liberación automática de la mesa.</li>

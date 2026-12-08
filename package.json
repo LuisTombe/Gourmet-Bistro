@@ -23,8 +23,7 @@
     "test:e2e": "node backend/tests/e2e.test.js",
     "test:sprint3": "node backend/tests/sprint3-integration.test.js",
     "test:all": "npm run test && npm run test:services && npm run test:e2e && npm run test:sprint3",
-    "lint": "tsc --noEmit",
-    "db:migrate": "node database/migrate.js"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
