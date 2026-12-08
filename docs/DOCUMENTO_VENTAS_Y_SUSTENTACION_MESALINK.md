@@ -76,15 +76,15 @@
 
 ---
 
-## 4. Preguntas Frecuentes (Técnicas y de Negocio)
+## 4. Garantías Operativas y Técnicas
 
-1. **¿Requiere hardware propietario o servidores dedicados?**
-   - No. Funciona en cualquier navegador moderno (celular, tableta o PC) y el backend se despliega en contenedores Docker estándar o servicios cloud.
-2. **¿Cómo se protegen las credenciales y sesiones?**
+1. **Sin hardware propietario ni servidores dedicados:**
+   - Funciona en cualquier navegador moderno (celular, tableta o PC) y el backend se despliega en contenedores Docker estándar o servicios cloud.
+2. **Seguridad en credenciales y sesiones:**
    - Las contraseñas se almacenan con `bcrypt`, las sesiones utilizan cookies `HttpOnly`, el inicio de sesión aplica limitación contra fuerza bruta (`HTTP 429`) y los tokens temporales caducan a los 15 minutos tras aprobación administrativa.
-3. **¿Cómo escala ante múltiples sedes o mayor demanda?**
+3. **Escalabilidad multi-sede:**
    - Al estar dividido en 4 microservicios independientes (`ms-usuarios`, `ms-catalogo`, `ms-pedidos`, `ms-snapshots`) con bases de datos aisladas, cada componente puede escalar de forma independiente.
-4. **¿Qué ocurre si se edita un precio o producto por error?**
+4. **Respaldo y recuperación en un clic:**
    - El microservicio `ms-snapshots` permite restaurar el estado previo del catálogo y del sistema en un clic, además de proteger el historial de pedidos ya facturados.
 
 ---
