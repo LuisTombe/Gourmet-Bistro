@@ -100,7 +100,7 @@ npm run test:all        # Ejecuta toda la batería de pruebas
 - **Sprint 1 — SRS (Especificación de Requisitos):** [docs/Sprint_1_SRS_Sistema_Pedidos_Restaurante.docx](./docs/Sprint_1_SRS_Sistema_Pedidos_Restaurante.docx)
 - **Sprint 2 — Backend y Base de Datos:** [docs/Sprint_2_Gourmet_Bistro.docx](./docs/Sprint_2_Gourmet_Bistro.docx)
 - **Sprint 3 — Interfaces y Conexión API:** [docs/Sprint_3_MesaLink_Interfaces_y_API.docx](./docs/Sprint_3_MesaLink_Interfaces_y_API.docx)
-- **Sprint 4 — Pruebas Finales, Despliegue y Sustentación:** *Documentación formal pendiente.*
+- **Sprint 4 — Pruebas Finales, Despliegue y Documentación:** [docs/Sprint 4 - MesaLink POS Pruebas Despliegue y Documentacion.docx](./docs/Sprint%204%20-%20MesaLink%20POS%20Pruebas%20Despliegue%20y%20Documentacion.docx)
 - **Presentación del Producto:** [docs/PRESENTACION_SUSTENTACION_MESALINK.html](./docs/PRESENTACION_SUSTENTACION_MESALINK.html)
 - **Resumen Comercial y Técnico:** [docs/DOCUMENTO_VENTAS_Y_SUSTENTACION_MESALINK.md](./docs/DOCUMENTO_VENTAS_Y_SUSTENTACION_MESALINK.md)
 - **Arquitectura y Patrones DDD:** [docs/03_PATRONES_DISENO.md](./docs/03_PATRONES_DISENO.md)
