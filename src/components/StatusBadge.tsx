@@ -22,38 +22,38 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
     switch (status) {
       case 'Pendiente':
         return {
-          bg: 'bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]',
-          dot: 'bg-[#F59E0B]',
+          bg: 'bg-primary-soft text-primary border border-primary-border',
+          dot: 'bg-primary-vibrant',
         };
       case 'En preparación':
         return {
-          bg: 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]',
-          dot: 'bg-[#3B82F6] animate-pulse',
+          bg: 'bg-accent-soft text-accent border border-accent-border',
+          dot: 'bg-accent animate-pulse',
         };
       case 'Listo':
         return {
-          bg: 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]',
-          dot: 'bg-[#10B981]',
+          bg: 'bg-success-soft text-success border border-success-border',
+          dot: 'bg-success',
         };
       case 'Entregado':
         return {
-          bg: 'bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]',
-          dot: 'bg-[#64748B]',
+          bg: 'bg-surface-muted text-ink-muted border border-line',
+          dot: 'bg-ink-subtle',
         };
       case 'Disponible':
         return {
-          bg: 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]',
-          dot: 'bg-[#10B981]',
+          bg: 'bg-success-soft text-success border border-success-border',
+          dot: 'bg-success',
         };
       case 'Ocupada':
         return {
-          bg: 'bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA]',
-          dot: 'bg-[#EF4444]',
+          bg: 'bg-secondary-soft text-secondary border border-secondary-border',
+          dot: 'bg-secondary',
         };
       default:
         return {
-          bg: 'bg-slate-100 text-slate-700',
-          dot: 'bg-slate-400',
+          bg: 'bg-surface-soft text-ink border border-line',
+          dot: 'bg-ink-subtle',
         };
     }
   };

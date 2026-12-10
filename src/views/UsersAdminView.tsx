@@ -197,7 +197,7 @@ export const UsersAdminView: React.FC = () => {
         action={
           <button
             onClick={handleOpenAdd}
-            className="min-h-[44px] px-4 py-2.5 bg-[#f73b20] hover:bg-[#e02f17] active:scale-95 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+            className="min-h-[44px] px-4 py-2.5 bg-primary hover:bg-primary-hover active:bg-primary-active text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Registrar Empleado
@@ -206,14 +206,11 @@ export const UsersAdminView: React.FC = () => {
       />
 
       {/* Users Table */}
-      <div
-        style={{ boxShadow: 'rgba(0, 0, 0, 0.05) 0px -4px 16px 0px' }}
-        className="bg-white rounded-2xl border border-[#e7dcdb] overflow-hidden"
-      >
+      <div className="ml-table-shell">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="bg-surface-soft/75 border-b border-line text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 <th className="py-3.5 px-4 sm:px-6">Usuario / Nombre</th>
                 <th className="py-3.5 px-4">Rol en el Sistema</th>
                 <th className="py-3.5 px-4">Permisos Asignados</th>
@@ -221,30 +218,30 @@ export const UsersAdminView: React.FC = () => {
                 <th className="py-3.5 px-4 sm:px-6 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-line/70 text-xs">
               {users.map((u) => {
                 const isCurrent = u.id === currentUser?.id;
 
                 return (
-                  <tr key={u.id} className="hover:bg-slate-50/60 transition-colors">
+                  <tr key={u.id} className="hover:bg-canvas transition-colors">
                     {/* User profile */}
                     <td className="py-3.5 px-4 sm:px-6">
                       <div className="flex items-center gap-3">
                         <img
                           src={u.avatar}
                           alt={u.name}
-                          className="w-10 h-10 rounded-full object-cover border border-slate-200"
+                          className="w-10 h-10 rounded-full object-cover border border-line"
                         />
                         <div>
-                          <div className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                          <div className="font-bold text-ink text-sm flex items-center gap-1.5">
                             {u.name}
                             {isCurrent && (
-                              <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-semibold">
+                              <span className="text-[10px] bg-surface-soft text-secondary border border-secondary-border px-1.5 py-0.2 rounded font-semibold">
                                 Tú
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-400 font-mono mt-0.5">
+                          <div className="text-[11px] text-ink-subtle font-mono mt-0.5">
                             @{u.username}
                           </div>
                         </div>
@@ -254,12 +251,12 @@ export const UsersAdminView: React.FC = () => {
                     {/* Role badge */}
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
                           u.role === 'administrador'
-                            ? 'bg-amber-100 text-[#904D00] border border-amber-300'
+                            ? 'bg-secondary-soft text-secondary border-secondary-border'
                             : u.role === 'cocinero'
-                            ? 'bg-blue-100 text-blue-800 border border-blue-300'
-                            : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                            ? 'bg-accent-soft text-accent border-accent-border'
+                            : 'bg-primary-soft text-primary border-primary-border'
                         }`}
                       >
                         {u.role === 'administrador' && <Shield className="w-3.5 h-3.5" />}
@@ -270,7 +267,7 @@ export const UsersAdminView: React.FC = () => {
                     </td>
 
                     {/* Permissions summary */}
-                    <td className="py-3.5 px-4 text-slate-600">
+                    <td className="py-3.5 px-4 text-ink-muted">
                       {u.role === 'administrador' && 'Menú, Mesas, Personal, Pedidos y Auditoría'}
                       {u.role === 'mesero' && 'Plano de mesas, registro de pedidos y entrega'}
                       {u.role === 'cocinero' && 'KDS pantalla de cocina y avance de preparación'}
@@ -281,18 +278,18 @@ export const UsersAdminView: React.FC = () => {
                       <button
                         onClick={() => toggleUserActive(u.id)}
                         disabled={isCurrent}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all border ${
                           isCurrent
-                            ? 'opacity-80 cursor-not-allowed bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            ? 'opacity-75 cursor-not-allowed bg-success-soft text-success border-success-border'
                             : u.active
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer'
-                            : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 cursor-pointer'
+                            ? 'bg-success-soft text-success border-success-border hover:opacity-90 cursor-pointer'
+                            : 'bg-danger-soft text-danger border-danger-border hover:opacity-90 cursor-pointer'
                         }`}
                         title={isCurrent ? 'No puede desactivar su propia cuenta activa' : 'Alternar acceso'}
                       >
                         <span
                           className={`w-2 h-2 rounded-full ${
-                            u.active ? 'bg-emerald-500' : 'bg-rose-500'
+                            u.active ? 'bg-success' : 'bg-danger'
                           }`}
                         />
                         {u.active ? 'Activo' : 'Desactivado'}
@@ -303,7 +300,7 @@ export const UsersAdminView: React.FC = () => {
                     <td className="py-3.5 px-4 sm:px-6 text-right">
                       <button
                         onClick={() => handleOpenEdit(u)}
-                        className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                        className="p-2 rounded-lg bg-surface-soft hover:bg-surface-blush/50 text-secondary border border-line transition-colors cursor-pointer"
                         title="Modificar usuario"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -318,14 +315,14 @@ export const UsersAdminView: React.FC = () => {
       </div>
 
       {/* Solicitudes de Acceso por Token y Recuperación de Contraseña */}
-      <div className="bg-white rounded-2xl border border-[#e7dcdb] p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="ml-card p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-[#292524] flex items-center gap-2">
-              <KeyRound className="w-5 h-5 text-[#C2410C]" />
+            <h3 className="text-base sm:text-lg font-semibold text-ink flex items-center gap-2">
+              <KeyRound className="w-5 h-5 text-secondary" />
               Solicitudes de Token de Acceso y Recuperación de Clave
             </h3>
-            <p className="text-xs text-[#57534E] mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Aprueba o rechaza solicitudes entrantes y entrega el código temporal al empleado.
             </p>
           </div>
@@ -333,27 +330,27 @@ export const UsersAdminView: React.FC = () => {
             type="button"
             onClick={loadSecurityRequests}
             disabled={loadingRequests}
-            className="self-start sm:self-auto px-3.5 py-2 rounded-xl border border-[#E7E5E4] hover:bg-[#FAF8F5] text-xs font-semibold text-[#292524] flex items-center gap-1.5 cursor-pointer"
+            className="self-start sm:self-auto px-3.5 py-2 rounded-xl border border-line-strong hover:bg-surface-soft text-xs font-semibold text-ink flex items-center gap-1.5 cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loadingRequests ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-secondary ${loadingRequests ? 'animate-spin' : ''}`} />
             Actualizar Solicitudes
           </button>
         </div>
 
         {generatedAccessToken && (
-          <div className="p-4 rounded-xl bg-[#DCFCE7] border border-[#BBF7D0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-success-soft border border-success-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-bold text-[#166534]">
+              <div className="text-xs font-bold text-success">
                 Token de acceso aprobado para @{generatedAccessToken.username} (válido {generatedAccessToken.minutes} min)
               </div>
-              <div className="text-lg font-mono font-bold text-[#14532D] tracking-wider mt-0.5">
+              <div className="text-lg font-mono font-bold text-success tracking-wider mt-0.5">
                 {generatedAccessToken.token}
               </div>
             </div>
             <button
               type="button"
               onClick={() => copyText(generatedAccessToken.token, 'Token de acceso')}
-              className="px-3.5 py-2 rounded-xl bg-[#166534] hover:bg-[#14532D] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="px-3.5 py-2 rounded-xl bg-success hover:bg-success-hover text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
             >
               <Copy className="w-3.5 h-3.5" />
               Copiar Token
@@ -362,19 +359,19 @@ export const UsersAdminView: React.FC = () => {
         )}
 
         {generatedResetCode && (
-          <div className="p-4 rounded-xl bg-[#FFF7ED] border border-[#FDBA74] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-primary-soft border border-primary-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-bold text-[#9A3412]">
+              <div className="text-xs font-bold text-primary">
                 Código de recuperación para @{generatedResetCode.username} (válido {generatedResetCode.minutes} min)
               </div>
-              <div className="text-lg font-mono font-bold text-[#C2410C] tracking-wider mt-0.5">
+              <div className="text-lg font-mono font-bold text-primary tracking-wider mt-0.5">
                 {generatedResetCode.code}
               </div>
             </div>
             <button
               type="button"
               onClick={() => copyText(generatedResetCode.code, 'Código de recuperación')}
-              className="px-3.5 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
             >
               <Copy className="w-3.5 h-3.5" />
               Copiar Código
@@ -384,14 +381,14 @@ export const UsersAdminView: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Bloque 1: Solicitudes de Token de Acceso */}
-          <div className="border border-slate-200 rounded-xl p-4 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-              <KeyRound className="w-4 h-4 text-[#C2410C]" />
+          <div className="border border-line rounded-xl p-4 space-y-3 bg-canvas/50">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
+              <KeyRound className="w-4 h-4 text-secondary" />
               Solicitudes de Acceso por Token ({accessRequests.filter((r) => r.estado === 'pendiente').length} pendientes)
             </h4>
 
             {accessRequests.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4 text-center">
+              <p className="text-xs text-ink-subtle py-4 text-center">
                 No hay solicitudes de acceso registradas.
               </p>
             ) : (
@@ -399,32 +396,32 @@ export const UsersAdminView: React.FC = () => {
                 {accessRequests.map((req) => (
                   <div
                     key={req.id_solicitud}
-                    className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    className="p-3 rounded-xl bg-surface border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-[#292524]">
+                        <span className="text-xs font-bold text-ink">
                           @{req.nombre_usuario}
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-[#E7E5E4] text-[#57534E] font-medium">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface-soft border border-line text-ink-muted font-semibold">
                           {req.rol}
                         </span>
                         <span
                           className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                             req.estado === 'pendiente'
-                              ? 'bg-amber-100 text-amber-800'
+                              ? 'bg-primary-soft text-primary'
                               : req.estado === 'aprobado'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-success-soft text-success'
                               : req.estado === 'usado'
-                              ? 'bg-slate-200 text-slate-700'
-                              : 'bg-rose-100 text-rose-700'
+                              ? 'bg-surface-muted text-ink-muted'
+                              : 'bg-danger-soft text-danger'
                           }`}
                         >
                           {req.estado}
                         </span>
                       </div>
                       {req.motivo && (
-                        <p className="text-[11px] text-[#57534E] mt-1 truncate">
+                        <p className="text-[11px] text-ink-muted mt-1 truncate">
                           Motivo: {req.motivo}
                         </p>
                       )}
@@ -435,7 +432,7 @@ export const UsersAdminView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleApproveAccess(req)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#166534] hover:bg-[#14532D] text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-success hover:bg-success-hover text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Aprobar
@@ -443,7 +440,7 @@ export const UsersAdminView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleRejectAccess(req)}
-                          className="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-danger-soft hover:bg-secondary hover:text-white text-danger border border-danger-border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <XCircle className="w-3.5 h-3.5" />
                           Rechazar
@@ -457,14 +454,14 @@ export const UsersAdminView: React.FC = () => {
           </div>
 
           {/* Bloque 2: Recuperación de Contraseña */}
-          <div className="border border-slate-200 rounded-xl p-4 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-              <LifeBuoy className="w-4 h-4 text-[#C2410C]" />
+          <div className="border border-line rounded-xl p-4 space-y-3 bg-canvas/50">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
+              <LifeBuoy className="w-4 h-4 text-secondary" />
               Recuperación de Contraseña ({passwordResets.filter((r) => r.estado === 'pendiente').length} pendientes)
             </h4>
 
             {passwordResets.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4 text-center">
+              <p className="text-xs text-ink-subtle py-4 text-center">
                 No hay solicitudes de recuperación registradas.
               </p>
             ) : (
@@ -472,19 +469,19 @@ export const UsersAdminView: React.FC = () => {
                 {passwordResets.map((rst) => (
                   <div
                     key={rst.id_recuperacion}
-                    className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    className="p-3 rounded-xl bg-surface border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                   >
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold text-[#292524]">
+                      <span className="text-xs font-bold text-ink">
                         @{rst.nombre_usuario}
                       </span>
                       <span
                         className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                           rst.estado === 'pendiente'
-                            ? 'bg-amber-100 text-amber-800'
+                            ? 'bg-primary-soft text-primary'
                             : rst.estado === 'aprobado'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-200 text-slate-700'
+                            ? 'bg-success-soft text-success'
+                            : 'bg-surface-muted text-ink-muted'
                         }`}
                       >
                         {rst.estado}
@@ -495,7 +492,7 @@ export const UsersAdminView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleApproveReset(rst)}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#C2410C] hover:bg-[#9A3412] text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+                        className="px-2.5 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-[11px] font-semibold flex items-center gap-1 cursor-pointer self-start sm:self-auto"
                       >
                         <Key className="w-3.5 h-3.5" />
                         Generar Código
@@ -511,27 +508,27 @@ export const UsersAdminView: React.FC = () => {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between shrink-0">
-              <h3 className="text-lg font-bold">
+        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-surface w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-line overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="mesalink-panel-gradient text-white p-5 flex items-center justify-between shrink-0">
+              <h3 className="text-lg font-semibold">
                 {editingUser ? 'Modificar Empleado' : 'Registrar Nuevo Empleado'}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setModalOpen(false)} className="text-white/75 hover:text-white cursor-pointer" aria-label="Cerrar modal">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="p-5 space-y-4 overflow-y-auto overscroll-contain">
               {formError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                <div className="p-3 rounded-xl bg-danger-soft border border-danger-border text-danger text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                   <span>{formError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Nombre de Usuario (Login) *
                 </label>
                 <input
@@ -539,13 +536,13 @@ export const UsersAdminView: React.FC = () => {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="ej. mesero3, chef2"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Nombre Completo *
                 </label>
                 <input
@@ -553,25 +550,25 @@ export const UsersAdminView: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="ej. Andrés Gómez"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                   required
                 />
               </div>
 
               {!editingUser && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                     Contraseña de Acceso (Mín. 8 caracteres) *
                   </label>
                   <div className="relative">
-                    <Key className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Key className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Mínimo 8 caracteres (se encripta con bcrypt)"
                       minLength={8}
-                      className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                      className="ml-input w-full pl-9 pr-3 py-2 text-sm rounded-xl"
                       required
                     />
                   </div>
@@ -579,7 +576,7 @@ export const UsersAdminView: React.FC = () => {
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Rol en el Restaurante
                 </label>
                 <ResponsiveSelect
@@ -607,7 +604,7 @@ export const UsersAdminView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Estado de Cuenta
                 </label>
                 <ResponsiveSelect
@@ -631,17 +628,17 @@ export const UsersAdminView: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-line flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  className="px-4 py-2 border border-line-strong rounded-xl text-xs font-semibold text-ink hover:bg-surface-soft cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 min-h-[44px] bg-[#f73b20] hover:bg-[#e02f17] text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
+                  className="px-5 py-2.5 min-h-[44px] bg-primary hover:bg-primary-hover active:bg-primary-active text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
                 >
                   {editingUser ? 'Guardar Cambios' : 'Registrar Cuenta'}
                 </button>

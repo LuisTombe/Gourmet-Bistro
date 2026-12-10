@@ -14,10 +14,9 @@ interface FoodPlateShowcaseProps {
 
 /**
  * Componente 2D de exhibición visual de platos de alta cocina:
- * - Sustituye el canvas WebGL Three.js con imágenes 2D de alta resolución.
- * - Disposición escalonada/cascada con sombras suaves y animaciones CSS optimizadas.
- * - Hover con ampliación suave (scale-105) sin reprocesamiento de GPU.
- * - Totalmente responsive y ligero para dispositivos de bajos recursos.
+ * - Composición dinámica en arco escalonado con profundidad real y sombras multicapa.
+ * - Plato activo destacado con halo luminoso rosa pastel (#FDBFF2) y elevación táctil.
+ * - Totalmente responsive y ligero sin sobrecarga de GPU.
  */
 export const FoodPlateShowcase: React.FC<FoodPlateShowcaseProps> = ({
   activeDishIndex = 0,
@@ -34,7 +33,6 @@ export const FoodPlateShowcase: React.FC<FoodPlateShowcaseProps> = ({
   };
 
   if (variant === 'interactive') {
-    // Modo visor detallado dentro del modal
     return (
       <div className={`relative w-full h-full flex flex-col items-center justify-center p-6 ${className}`}>
         {/* Glow de fondo temático */}
@@ -44,9 +42,12 @@ export const FoodPlateShowcase: React.FC<FoodPlateShowcaseProps> = ({
         />
 
         {/* Imagen central del plato en gran formato con agrandamiento suave al hover */}
-        <div className="relative group cursor-pointer" onClick={() => handleSelect(activeDishIndex, currentPlate)}>
-          <div className="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-2.5 bg-white/20 backdrop-blur-md border-2 border-white/40 shadow-2xl transition-transform duration-500 ease-out group-hover:scale-105">
-            <div className="w-full h-full rounded-full overflow-hidden shadow-inner bg-slate-900/10">
+        <div
+          className="relative group cursor-pointer"
+          onClick={() => handleSelect(activeDishIndex, currentPlate)}
+        >
+          <div className="w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-2.5 bg-white/20 backdrop-blur-md border-2 border-surface-blush/70 shadow-[0_24px_60px_rgba(69,3,28,0.45)] transition-transform duration-500 ease-out group-hover:scale-105">
+            <div className="w-full h-full rounded-full overflow-hidden shadow-inner bg-ink/10">
               <OptimizedImage
                 src={currentPlate.image}
                 alt={currentPlate.name}
@@ -59,19 +60,19 @@ export const FoodPlateShowcase: React.FC<FoodPlateShowcaseProps> = ({
           </div>
 
           {/* Badge flotante al pasar el cursor */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#C2410C] text-[11px] font-semibold tracking-wide shadow-md flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-surface/95 text-secondary text-[11px] font-bold tracking-wide shadow-lg border border-secondary-border flex items-center gap-1.5 opacity-95 group-hover:opacity-100 transition-opacity">
             <Eye className="w-3.5 h-3.5" />
             <span>Haz clic para explorar menú</span>
           </div>
         </div>
 
-        {/* Metadatos y esculturas culinarias */}
+        {/* Metadatos culinarios */}
         <div className="relative z-10 mt-6 text-center max-w-sm">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-md text-white text-xs font-medium border border-white/30">
-            <Sparkles className="w-3 h-3 text-amber-200" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/40 backdrop-blur-md text-white text-xs font-semibold border border-white/25">
+            <Sparkles className="w-3 h-3 text-surface-blush" />
             {currentPlate.station} · {currentPlate.category}
           </span>
-          <h3 className="mt-2 text-xl font-medium text-white tracking-tight drop-shadow-sm">
+          <h3 className="mt-2.5 text-xl font-bold text-white tracking-tight drop-shadow-sm">
             {currentPlate.shortName}
           </h3>
           <p className="mt-1 text-xs text-white/85 line-clamp-2 leading-relaxed">
@@ -82,52 +83,76 @@ export const FoodPlateShowcase: React.FC<FoodPlateShowcaseProps> = ({
     );
   }
 
-  // Modo Hero principal: Despliegue horizontal centrado exactamente en el tercio medio superior libre, sin tocar el header superior ni los textos inferiores
+  // Desplazamiento vertical en arco sutil para dinamismo sin invadir filas vecinas
+  const arcOffsets = [
+    'translate-y-2',
+    '-translate-y-2',
+    '-translate-y-4',
+    '-translate-y-1',
+    'translate-y-2',
+  ];
+
   return (
-    <div className={`relative w-full h-full overflow-hidden flex items-center justify-center ${className}`}>
-      {/* Resplandor ambiental de fondo */}
-      <div className="absolute inset-0 flex items-center justify-around pointer-events-none opacity-20">
-        <div className="w-72 h-72 rounded-full bg-white/20 blur-3xl" />
-        <div className="w-80 h-80 rounded-full bg-white/15 blur-3xl" />
+    <div className={`relative w-full flex items-center justify-center ${className}`}>
+      {/* Resplandor ambiental focalizado detrás de los platos */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="w-[560px] h-48 rounded-full bg-surface-blush/18 blur-[80px]" />
       </div>
 
-      {/* Riel horizontal que distribuye los platos en el tercio superior despejado */}
-      <div className="relative w-full max-w-4xl -translate-y-20 lg:-translate-y-28 flex items-center justify-between px-4 sm:px-8">
+      {/* Riel dinámico en arco con espacio vertical reservado para etiquetas superior e inferior */}
+      <div className="relative w-full max-w-[1060px] pt-10 pb-7 flex items-center justify-center gap-3 lg:gap-5 px-4">
         {PLATES_CATALOG.map((plate, idx) => {
           const isActive = idx === activeDishIndex;
-          // Distribución horizontal con solapamiento armónico de anillos (-18% de solape visual)
-          const zIndex = isActive ? 30 : 15 + idx;
+          const zIndex = isActive ? 35 : 20 - Math.abs(idx - 2);
+          const offsetClass = isActive ? '-translate-y-2.5' : arcOffsets[idx] || '';
 
           return (
-            <div
+            <button
               key={plate.id}
+              type="button"
               onClick={() => handleSelect(idx, plate)}
               style={{ zIndex }}
-              className="relative -mx-2 sm:-mx-3.5 lg:-mx-5 cursor-pointer transition-all duration-300 ease-out group"
+              className={`relative cursor-pointer transition-all duration-300 ease-out group focus-visible:outline-none ${offsetClass} ${
+                isActive ? 'scale-108' : 'hover:-translate-y-6 hover:scale-105'
+              }`}
             >
-              {/* Aro/Plato exterior translúcido con efecto Jeton glassmorphism */}
+              {/* Micro-etiqueta superior de estación en el plato activo */}
+              {isActive && (
+                <div className="absolute -top-8 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-ink/80 backdrop-blur-md border border-surface-blush/50 text-surface-blush text-[10px] font-bold tracking-wide whitespace-nowrap shadow-md flex items-center gap-1">
+                  <Sparkles className="w-2.5 h-2.5 text-primary-vibrant" />
+                  <span>{plate.station}</span>
+                </div>
+              )}
+
+              {/* Aro exterior con profundidad 3D y halo glassmorphic */}
               <div
-                className={`relative rounded-full p-1.5 sm:p-2 lg:p-2.5 bg-white/20 backdrop-blur-md border-2 border-white/50 shadow-xl transition-all duration-300 ease-out group-hover:scale-110 group-hover:z-40 ${
+                className={`relative rounded-full p-2 sm:p-2.5 transition-all duration-300 ease-out ${
                   isActive
-                    ? 'ring-4 ring-white scale-108 shadow-[0_16px_36px_rgba(54,8,2,0.3)]'
-                    : 'opacity-90 hover:opacity-100 hover:shadow-[0_12px_28px_rgba(54,8,2,0.2)]'
+                    ? 'bg-gradient-to-br from-surface-blush/70 via-white/35 to-primary-vibrant/50 backdrop-blur-md ring-3 ring-surface-blush shadow-[0_24px_48px_-8px_rgba(69,3,28,0.55)]'
+                    : 'bg-white/18 backdrop-blur-md border border-white/40 shadow-[0_18px_36px_-10px_rgba(69,3,28,0.42)] opacity-92 group-hover:opacity-100 group-hover:border-surface-blush/80'
                 }`}
               >
-                {/* Plato cerámico con relieve sutil y tamaño equilibrado para no tocar el header ni el texto */}
-                <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 rounded-full p-1.5 sm:p-2 bg-gradient-to-br from-[#ffffff] via-[#faf5f4] to-[#ece1df] shadow-inner flex items-center justify-center">
-                  <div className="w-full h-full rounded-full overflow-hidden border border-[#e7dcdb] shadow-sm relative bg-[#360802]/5">
+                {/* Plato cerámico con relieve interior */}
+                <div
+                  className={`rounded-full p-1.5 sm:p-2 bg-gradient-to-br from-surface via-canvas to-surface-soft shadow-[inset_0_2px_8px_rgba(69,3,28,0.12)] flex items-center justify-center transition-all duration-300 ${
+                    isActive
+                      ? 'w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44'
+                      : 'w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40'
+                  }`}
+                >
+                  <div className="w-full h-full rounded-full overflow-hidden border border-line shadow-sm relative bg-ink/5">
                     <OptimizedImage
                       src={plate.image}
                       alt={plate.name}
-                      width={180}
-                      height={180}
+                      width={200}
+                      height={200}
                       priority={idx <= 2}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-115"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-112"
                     />
 
                     {/* Overlay interactivo al hover */}
-                    <div className="absolute inset-0 bg-[#292524]/0 group-hover:bg-[#292524]/25 transition-colors flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity px-2 py-0.5 rounded-full bg-white/95 text-[#C2410C] text-[10px] font-bold shadow-md flex items-center gap-1">
+                    <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/30 transition-colors flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-full bg-surface/95 text-secondary text-[10px] font-bold shadow-md flex items-center gap-1">
                         <Utensils className="w-2.5 h-2.5" />
                         Ver
                       </span>
@@ -135,18 +160,18 @@ export const FoodPlateShowcase: React.FC<FoodPlateShowcaseProps> = ({
                   </div>
                 </div>
 
-                {/* Etiqueta flotante con el nombre del plato */}
+                {/* Etiqueta flotante con el nombre de categoría */}
                 <div
-                  className={`absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold whitespace-nowrap shadow-sm border transition-all ${
+                  className={`absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold whitespace-nowrap shadow-[0_6px_16px_rgba(69,3,28,0.28)] border transition-all ${
                     isActive
-                      ? 'bg-[#ffffff] text-[#C2410C] border-[#C2410C]/40'
-                      : 'bg-white/90 text-[#292524] border-white/70 group-hover:bg-white'
+                      ? 'bg-ink text-white border-surface-blush/60'
+                      : 'bg-surface/95 text-ink border-white/80 group-hover:bg-surface group-hover:text-secondary'
                   }`}
                 >
                   {plate.shortName}
                 </div>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Contenedor cuadrado redondeado granate oscuro (#45031C) -->
+  <rect width="120" height="120" rx="28" fill="#45031C"/>
+  <rect x="2" y="2" width="116" height="116" rx="26" stroke="#83043D" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- Tres líneas de movimiento naranjas (#E85D04) -->
+  <path d="M84 22L89 13" stroke="#E85D04" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M94 31L103 24" stroke="#E85D04" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M99 43L108 41" stroke="#E85D04" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Recibo rosa pálido (#FDBFF2) con borde dentado inferior -->
+  <path d="M40 61L76 61L72 103L65 98L58 103L51 98L44 103L38 98L33 103L40 61Z" fill="#FDBFF2"/>
+  <rect x="46" y="70" width="21" height="4.8" rx="2.4" fill="#83043D"/>
+  <rect x="45" y="79.5" width="15" height="4.8" rx="2.4" fill="#83043D"/>
+
+  <!-- Base inferior de la campana (naranja vibrante) -->
+  <ellipse cx="58" cy="60" rx="34" ry="11.5" fill="#E85D04"/>
+
+  <!-- Cúpula de la campana de servicio -->
+  <circle cx="58" cy="24" r="7.5" fill="#E85D04"/>
+  <path d="M27 56C27 38.5 40.8 27 58 27C75.2 27 89 38.5 89 56H27Z" fill="#E85D04"/>
+  <!-- Borde labial de la campana -->
+  <path d="M21 57C21 52.5 37.5 49 58 49C78.5 49 95 52.5 95 57C95 60.8 78.5 63.5 58 63.5C37.5 63.5 21 60.8 21 57Z" fill="#83043D"/>
+  <path d="M25 56C33 52.2 45 50.5 58 50.5C71 50.5 83 52.2 91 56" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.9"/>
+
+  <!-- Destello rosa pastel en la cúpula -->
+  <path d="M36 47C38.5 39.5 44.5 34.5 52 32.5" stroke="#FDBFF2" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Cadena de eslabones naranja + burdeos con halo de contraste -->
+  <g transform="translate(61 73) rotate(-30)">
+    <rect x="-1" y="4" width="23" height="14" rx="7" fill="none" stroke="#45031C" stroke-width="7"/>
+    <rect x="13" y="4" width="23" height="14" rx="7" fill="none" stroke="#45031C" stroke-width="7"/>
+    <rect x="-1" y="4" width="23" height="14" rx="7" fill="none" stroke="#E85D04" stroke-width="4.5"/>
+    <rect x="13" y="4" width="23" height="14" rx="7" fill="none" stroke="#83043D" stroke-width="4.5"/>
+    <!-- Cruce superior del eslabón naranja para efecto entrelazado -->
+    <path d="M12 4H17C20.5 4 22 6.8 22 11" stroke="#E85D04" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

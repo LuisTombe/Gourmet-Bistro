@@ -177,12 +177,12 @@ export const ResponsiveSelect: React.FC<ResponsiveSelectProps> = ({
 
   const getBadgeClasses = (variant?: SelectOption['badgeVariant']) => {
     if (variant === 'success') {
-      return 'bg-[#DCFCE7] text-[#166534] border-[#BBF7D0]';
+      return 'bg-success-soft text-success border-success-border';
     }
     if (variant === 'danger') {
-      return 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]';
+      return 'bg-danger-soft text-danger border-danger-border';
     }
-    return 'bg-[#F5F5F4] text-[#57534E] border-[#E7E5E4]';
+    return 'bg-surface-muted text-ink-muted border-line';
   };
 
   return (
@@ -198,12 +198,12 @@ export const ResponsiveSelect: React.FC<ResponsiveSelectProps> = ({
         aria-haspopup="listbox"
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        className={`w-full min-h-[44px] py-2.5 pl-3.5 pr-10 rounded-xl text-sm font-medium border text-left flex items-center justify-between gap-2 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+        className={`w-full min-h-[44px] py-2.5 pl-3.5 pr-10 rounded-xl text-sm font-medium border text-left flex items-center justify-between gap-2 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50 disabled:cursor-not-allowed ${
           hasError
-            ? 'bg-[#FEF2F2] border-[#DC2626] text-[#991B1B]'
+            ? 'bg-danger-soft border-danger text-danger'
             : isOpen
-              ? 'bg-white border-[#C2410C] ring-2 ring-[#C2410C]/15 text-[#292524]'
-              : 'bg-white border-[#D6D3D1] hover:border-[#A8A29E] text-[#292524]'
+              ? 'bg-surface border-accent ring-2 ring-accent/20 text-ink'
+              : 'bg-surface border-line-strong hover:border-secondary text-ink'
         } ${triggerClassName}`}
       >
         <span className="flex-1 min-w-0 truncate">
@@ -221,13 +221,13 @@ export const ResponsiveSelect: React.FC<ResponsiveSelectProps> = ({
               )}
             </span>
           ) : (
-            <span className="text-[#78716C]">{placeholder}</span>
+            <span className="text-ink-subtle">{placeholder}</span>
           )}
         </span>
 
         <ChevronDown
-          className={`w-4 h-4 shrink-0 text-[#78716C] absolute right-3 top-1/2 -translate-y-1/2 transition-transform duration-150 ${
-            isOpen ? 'rotate-180 text-[#C2410C]' : ''
+          className={`w-4 h-4 shrink-0 text-ink-subtle absolute right-3 top-1/2 -translate-y-1/2 transition-transform duration-150 ${
+            isOpen ? 'rotate-180 text-accent' : ''
           }`}
         />
       </button>
@@ -248,10 +248,10 @@ export const ResponsiveSelect: React.FC<ResponsiveSelectProps> = ({
               transform: menuPos.openUpward ? 'translateY(-100%)' : 'none',
               zIndex: 9999,
             }}
-            className="bg-white border border-[#E7E5E4] rounded-xl shadow-2xl overflow-y-auto overscroll-contain py-1.5"
+            className="bg-surface border border-line rounded-xl shadow-2xl overflow-y-auto overscroll-contain py-1.5"
           >
             {options.length === 0 ? (
-              <div className="px-3.5 py-3 text-xs text-[#78716C] text-center">
+              <div className="px-3.5 py-3 text-xs text-ink-subtle text-center">
                 No hay opciones disponibles
               </div>
             ) : (
@@ -270,10 +270,10 @@ export const ResponsiveSelect: React.FC<ResponsiveSelectProps> = ({
                     onClick={() => handleSelect(opt)}
                     className={`w-full min-h-[42px] px-3.5 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                       isSelected
-                        ? 'bg-[#FFF7ED] text-[#9A3412] font-semibold'
+                        ? 'bg-surface-soft text-secondary font-semibold'
                         : isHighlighted
-                          ? 'bg-[#FAF8F5] text-[#292524]'
-                          : 'text-[#292524] hover:bg-[#FAF8F5]'
+                          ? 'bg-canvas text-ink'
+                          : 'text-ink hover:bg-canvas'
                     }`}
                   >
                     <div className="flex-1 min-w-0">
@@ -290,13 +290,13 @@ export const ResponsiveSelect: React.FC<ResponsiveSelectProps> = ({
                         )}
                       </div>
                       {opt.sublabel && (
-                        <div className="text-[11px] text-[#78716C] mt-0.5 leading-snug">
+                        <div className="text-[11px] text-ink-subtle mt-0.5 leading-snug">
                           {opt.sublabel}
                         </div>
                       )}
                     </div>
 
-                    {isSelected && <Check className="w-4 h-4 text-[#C2410C] shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-accent shrink-0" />}
                   </button>
                 );
               })

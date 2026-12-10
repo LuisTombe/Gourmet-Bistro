@@ -1,55 +1,74 @@
 /* =====================================================================
-   MesaLink — Sistema de Diseño UI/UX
-   Paleta: Primario Naranja (#C2410C / #EA580C), Borgoña Marca (#991B1B),
-   Marfil Canvas (#FAF8F5), Neutros (#292524 / #E7E5E4 / #FFFFFF).
+   MesaLink POS — Sistema de Diseño Cromático & Tokens Reutilizables
+   Paleta oficial (Adobe Color):
+   - Naranja vibrante:    #E85D04 (acento / acción principal / hero)
+   - Granate oscuro:      #45031C (texto principal / títulos / profundidad)
+   - Rosa pastel claro:   #FDBFF2 (superficies suaves / tintes de fondo)
+   - Burdeos profundo:    #83043D (acciones secundarias / cabeceras / énfasis)
+   - Azul eléctrico:      #3819F7 (enlaces / foco de teclado / estado activo)
    ===================================================================== */
 
 @theme {
-  /* Marca Primaria (Naranja) */
-  --color-primary-50: #FFF7ED;
-  --color-primary-100: #FFEDD5;
-  --color-primary-300: #FDBA74;
-  --color-primary-500: #F97316;
-  --color-primary-600: #EA580C;
-  --color-primary-700: #C2410C;
-  --color-primary-800: #9A3412;
-  --color-primary-900: #7C2D12;
+  /* Paleta base (5 colores oficiales) */
+  --color-brand-orange: #E85D04;
+  --color-brand-maroon: #45031C;
+  --color-brand-pink: #FDBFF2;
+  --color-brand-burgundy: #83043D;
+  --color-brand-blue: #3819F7;
 
-  /* Marca Secundaria (Borgoña) */
-  --color-secondary-50: #FEF2F2;
-  --color-secondary-200: #FECACA;
-  --color-secondary-500: #EF4444;
-  --color-secondary-800: #991B1B;
-  --color-secondary-900: #7F1D1D;
+  /* Roles funcionales semánticos (WCAG 2.1 AA verificados) */
+  /* Acción principal (ajustada en la misma familia naranja a #C44D03 para 4.76:1 con blanco) */
+  --color-primary: #C44D03;
+  --color-primary-vibrant: #E85D04;
+  --color-primary-hover: #A63F02;
+  --color-primary-active: #853202;
+  --color-primary-soft: #FFF1E6;
+  --color-primary-border: #F5B890;
 
-  /* Neutros Cálidos */
-  --color-neutral-white: #FFFFFF;
-  --color-neutral-canvas: #FAF8F5;
-  --color-neutral-100: #F5F5F4;
-  --color-neutral-200: #E7E5E4;
-  --color-neutral-300: #D6D3D1;
-  --color-neutral-400: #A8A29E;
-  --color-neutral-500: #78716C;
-  --color-neutral-600: #57534E;
-  --color-neutral-700: #44403C;
-  --color-neutral-800: #292524;
-  --color-neutral-900: #1C1917;
-  --color-neutral-950: #0C0A09;
+  /* Acción secundaria y profundidad (Burdeos oficial #83043D -> 10.24:1 con blanco) */
+  --color-secondary: #83043D;
+  --color-secondary-hover: #690331;
+  --color-secondary-active: #45031C;
+  --color-secondary-soft: #FCEBF9;
+  --color-secondary-border: #E8B8E0;
 
-  /* Mapeos de compatibilidad Tailwind para la paleta MesaLink */
-  --color-signal-orange: #C2410C;
-  --color-brand-orange-tint: #EA580C;
-  --color-ink-roast: #292524;
-  --color-paper-white: #FAF8F5;
-  --color-carbon-black: #1C1917;
-  --color-ash-grey: #78716C;
-  --color-sand-wash: #E7E5E4;
-  --color-linen-blush: #FFF7ED;
-  --color-citrus-wash: #FEF3C7;
-  --color-mint-wash: #DCFCE7;
-  --color-coral-red: #B91C1C;
-  --color-cobalt-blue: #2563EB;
-  --color-emerald-green: #15803D;
+  /* Énfasis, enlaces y foco de teclado (Azul eléctrico oficial #3819F7 -> 7.92:1 con blanco) */
+  --color-accent: #3819F7;
+  --color-accent-hover: #2B10D4;
+  --color-accent-active: #200AA6;
+  --color-accent-soft: #EFECFF;
+  --color-accent-border: #C4BAFD;
+
+  /* Superficies y fondos (derivados del Rosa pastel claro #FDBFF2) */
+  --color-canvas: #FDF8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #FCEBF9;
+  --color-surface-blush: #FDBFF2;
+  --color-surface-muted: #F7EDF5;
+
+  /* Bordes */
+  --color-line: #E8CBE3;
+  --color-line-strong: #CFA3C7;
+
+  /* Texto y jerarquía tipográfica (derivados del Granate oscuro #45031C) */
+  --color-ink: #45031C;
+  --color-ink-muted: #6B344A;
+  --color-ink-subtle: #7A465B;
+
+  /* Estados operativos semánticos */
+  --color-success: #166534;
+  --color-success-hover: #14532D;
+  --color-success-soft: #DCFCE7;
+  --color-success-border: #86EFAC;
+
+  --color-warning: #9A3412;
+  --color-warning-soft: #FFF1E6;
+  --color-warning-border: #F5B890;
+
+  --color-danger: #83043D;
+  --color-danger-hover: #690331;
+  --color-danger-soft: #FCE7F3;
+  --color-danger-border: #F3B3D6;
 
   /* Tipografía */
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -58,102 +77,181 @@
 :root {
   color-scheme: light;
 
-  /* Tokens Oficiales MesaLink */
-  --brand-primary: #EA580C;
-  --brand-secondary: #991B1B;
-  --background: #FAF8F5;
-  --surface: #FFFFFF;
-  --surface-elevated: #F5F5F4;
-  --border: #D6D3D1;
-  --border-interactive: #78716C;
-  --text-primary: #292524;
-  --text-secondary: #57534E;
-  --text-tertiary: #78716C;
-  --text-on-primary: #FFFFFF;
-  --primary: #C2410C;
-  --primary-hover: #9A3412;
-  --primary-active: #7C2D12;
-  --primary-soft: #FFF7ED;
-  --secondary-bg: #FFFFFF;
-  --secondary-text: #C2410C;
-  --secondary-hover: #FFF7ED;
-  --secondary-active: #FFEDD5;
-  --disabled-bg: #E7E5E4;
-  --disabled-text: #78716C;
-  --focus-ring: #C2410C;
-  --success: #166534;
-  --success-bg: #DCFCE7;
-  --warning: #92400E;
-  --warning-bg: #FEF3C7;
-  --error: #991B1B;
-  --error-bg: #FEE2E2;
-  --info: #1E40AF;
-  --info-bg: #DBEAFE;
+  /* Variables CSS reutilizables (estándar del sistema de diseño) */
+  --color-primary: #C44D03;
+  --color-primary-vibrant: #E85D04;
+  --color-primary-hover: #A63F02;
+  --color-primary-active: #853202;
+  --color-primary-soft: #FFF1E6;
 
-  /* Mapeo del Sistema Gourmet Bistro hacia Tokens MesaLink */
-  --gb-brand: #C2410C;
-  --gb-brand-hover: #9A3412;
-  --gb-brand-soft: #FFF7ED;
-  --gb-brand-subtle: #FFEDD5;
-  --gb-bg: #FAF8F5;
-  --gb-surface: #FFFFFF;
-  --gb-surface-muted: #F5F5F4;
-  --gb-ink: #292524;
-  --gb-ink-muted: #57534E;
-  --gb-ink-light: #78716C;
-  --gb-border: #E7E5E4;
-  --gb-border-focus: #C2410C;
+  --color-secondary: #83043D;
+  --color-secondary-hover: #690331;
+  --color-secondary-active: #45031C;
+  --color-secondary-soft: #FCEBF9;
 
-  /* Estados Semánticos Operativos */
-  --gb-success: #15803D;
-  --gb-success-bg: #DCFCE7;
-  --gb-warning: #D97706;
-  --gb-warning-bg: #FEF3C7;
-  --gb-danger: #B91C1C;
-  --gb-danger-bg: #FEE2E2;
-  --gb-info: #2563EB;
-  --gb-info-bg: #DBEAFE;
+  --color-accent: #3819F7;
+  --color-accent-hover: #2B10D4;
+  --color-accent-soft: #EFECFF;
 
-  /* Radios */
-  --gb-radius-sm: 8px;
-  --gb-radius-md: 12px;
-  --gb-radius-lg: 16px;
-  --gb-radius-full: 9999px;
+  --color-canvas: #FDF8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #FCEBF9;
+  --color-surface-blush: #FDBFF2;
+  --color-surface-muted: #F7EDF5;
 
-  /* Sombras cálidas MesaLink */
-  --gb-shadow-card: rgba(0, 0, 0, 0.04) 0px -2px 12px 0px, 0 4px 20px rgba(41, 37, 36, 0.04);
-  --gb-shadow-card-hover: rgba(194, 65, 12, 0.12) 0px 8px 24px 0px, rgba(0, 0, 0, 0.04) 0px -2px 12px 0px;
-  --gb-focus: 0 0 0 3px rgba(194, 65, 12, 0.22);
+  --color-text: #45031C;
+  --color-text-secondary: #6B344A;
+  --color-text-tertiary: #7A465B;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-dark: #FFFFFF;
+
+  --color-border: #E8CBE3;
+  --color-border-strong: #CFA3C7;
+  --color-focus-ring: #3819F7;
+
+  /* Escala tipográfica sistemática */
+  --text-display: clamp(2.25rem, 4.5vw, 5.25rem);
+  --text-h1: clamp(1.75rem, 3vw, 2.5rem);
+  --text-h2: clamp(1.375rem, 2.2vw, 1.875rem);
+  --text-h3: 1.125rem;
+  --text-body: 0.875rem;
+  --text-label: 0.75rem;
+
+  /* Escala de espaciado base (múltiplos de 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radios y sombras armónicas con Granate oscuro (#45031C) y Burdeos (#83043D) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 1px 2px rgba(69, 3, 28, 0.05), 0 8px 24px -4px rgba(131, 4, 61, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card-hover: 0 4px 10px rgba(69, 3, 28, 0.06), 0 18px 36px -8px rgba(131, 4, 61, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-elevated: 0 24px 56px -12px rgba(69, 3, 28, 0.24), 0 8px 20px -4px rgba(131, 4, 61, 0.12);
+  --shadow-button-primary: 0 6px 18px -4px rgba(196, 77, 3, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --focus-ring-shadow: 0 0 0 3px rgba(56, 25, 247, 0.28);
+
+  /* Retrocompatibilidad de tokens existentes */
+  --brand-primary: var(--color-primary);
+  --brand-secondary: var(--color-secondary);
+  --background: var(--color-canvas);
+  --surface: var(--color-surface);
+  --surface-elevated: var(--color-surface-soft);
+  --border: var(--color-border);
+  --text-primary: var(--color-text);
+  --focus-ring: var(--color-focus-ring);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--text-primary);
+  background-color: var(--color-canvas);
+  color: var(--color-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Gradiente Hero Oficial MesaLink (Borgoña gastronómico a Naranja interacción) */
-.mesalink-hero-gradient {
-  background: linear-gradient(132deg, #991B1B 0%, #C2410C 38%, #EA580C 72%, #F97316 100%);
-}
-
+/* Gradiente Hero Oficial MesaLink: horizontal/diagonal de Granate oscuro a Burdeos y Naranja vibrante */
+.mesalink-hero-gradient,
 .jeton-hero-gradient {
-  background: linear-gradient(132deg, #991B1B 0%, #C2410C 38%, #EA580C 72%, #F97316 100%);
+  background: linear-gradient(118deg, #45031C 0%, #6E0433 28%, #9A1134 55%, #C9460A 80%, #E85D04 100%);
 }
 
-.jeton-inverted-shadow {
-  box-shadow: rgba(0, 0, 0, 0.04) 0px -2px 12px 0px, 0 4px 20px rgba(41, 37, 36, 0.03);
+/* Gradiente de tarjetas secundarias de alto impacto */
+.mesalink-panel-gradient {
+  background: linear-gradient(135deg, #45031C 0%, #83043D 54%, #C44D03 100%);
 }
 
+/* Superficie de tarjeta dimensional (deja atrás el diseño plano) */
+.ml-card,
 .jeton-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: rgba(0, 0, 0, 0.04) 0px -2px 12px 0px, 0 4px 20px rgba(41, 37, 36, 0.03);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFCFE 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.ml-card:hover,
 .jeton-card:hover {
-  box-shadow: rgba(194, 65, 12, 0.12) 0px 8px 24px 0px, rgba(0, 0, 0, 0.04) 0px -2px 12px 0px;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ml-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+/* Panel glassmorphism sobre fondos oscuros/degradados */
+.ml-glass-panel {
+  background: linear-gradient(145deg, rgba(69, 3, 28, 0.34) 0%, rgba(131, 4, 61, 0.22) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 32px -8px rgba(69, 3, 28, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Contenedor elevado para tablas administrativas */
+.ml-table-shell {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFE 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Animaciones suaves y respetuosas con prefers-reduced-motion */
+@keyframes mlFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.ml-float-slow {
+  animation: mlFloatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-float-slow {
+    animation: none;
+  }
+}
+
+/* Jerarquía tipográfica reutilizable */
+.ml-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.ml-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-secondary);
+}
+
+/* Input base estandarizado */
+.ml-input {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ml-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.ml-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring-shadow);
 }

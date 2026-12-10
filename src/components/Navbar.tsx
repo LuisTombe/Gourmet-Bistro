@@ -81,24 +81,24 @@ export const Navbar: React.FC = React.memo(() => {
 
   return (
     <>
-      <header className="bg-[#FAF8F5]/90 backdrop-blur-xl text-[#292524] border-b border-[#E7E5E4] sticky top-0 z-40">
+      <header className="bg-surface/90 backdrop-blur-xl text-ink border-b border-line sticky top-0 z-40 shadow-[0_4px_20px_-6px_rgba(69,3,28,0.08)]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex items-center justify-between min-h-[48px] gap-4">
           {/* Left: Clean Editorial Brand + Quiet Live Summary */}
           <div className="flex items-center gap-4">
             <button
               onClick={() => setActiveView(role === 'cocinero' ? 'cocina' : 'mesas')}
-              className="flex items-center gap-3 text-left group focus:outline-none cursor-pointer"
+              className="flex items-center gap-3 text-left group rounded-xl cursor-pointer"
               title="Ir a la portada principal"
             >
               <BrandLogo />
             </button>
 
-            <div className="hidden lg:flex items-center gap-2 pl-4 border-l border-[#E7E5E4] text-xs text-[#57534E]">
-              <span className="w-2 h-2 rounded-full bg-[#15803D]" />
+            <div className="hidden lg:flex items-center gap-2 pl-4 border-l border-line text-xs text-ink-muted">
+              <span className="w-2 h-2 rounded-full bg-success" />
               <span>{availableCount} mesas libres</span>
               {readyCount > 0 && (
-                <span className="ml-2 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] font-medium">
+                <span className="ml-2 px-2.5 py-0.5 rounded-full bg-success-soft text-success font-semibold border border-success-border/60">
                   {readyCount} {readyCount === 1 ? 'listo' : 'listos'}
                 </span>
               )}
@@ -108,16 +108,16 @@ export const Navbar: React.FC = React.memo(() => {
           {/* Center: Balanced Pill Navigation */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center gap-1 bg-[#F5F5F4] p-1.5 rounded-full border border-[#E7E5E4]"
+            className="hidden md:flex items-center gap-1 bg-surface-soft/80 p-1.5 rounded-full border border-line"
           >
             {(role === 'mesero' || role === 'administrador') && (
               <>
                 <button
                   onClick={() => setActiveView('mesas')}
-                  className={`px-4 py-2 rounded-full text-xs font-medium tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
                     activeView === 'mesas'
-                      ? 'bg-[#C2410C] text-white shadow-xs'
-                      : 'text-[#57534E] hover:text-[#292524] hover:bg-[#FFFFFF]'
+                      ? 'bg-primary text-white shadow-xs'
+                      : 'text-ink-muted hover:text-ink hover:bg-surface'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -126,20 +126,20 @@ export const Navbar: React.FC = React.memo(() => {
 
                 <button
                   onClick={() => setActiveView('nuevo-pedido')}
-                  className={`px-4 py-2 rounded-full text-xs font-medium tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
                     activeView === 'nuevo-pedido'
-                      ? 'bg-[#C2410C] text-white shadow-xs'
-                      : 'text-[#57534E] hover:text-[#292524] hover:bg-[#FFFFFF]'
+                      ? 'bg-primary text-white shadow-xs'
+                      : 'text-ink-muted hover:text-ink hover:bg-surface'
                   }`}
                 >
                   <PlusCircle className="w-3.5 h-3.5" />
                   <span>Nuevo Pedido</span>
                   {draftCount > 0 && (
                     <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-medium leading-none ${
+                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
                         activeView === 'nuevo-pedido'
-                          ? 'bg-white text-[#C2410C]'
-                          : 'bg-[#C2410C] text-white'
+                          ? 'bg-surface text-primary'
+                          : 'bg-accent text-white'
                       }`}
                     >
                       {draftCount}
@@ -152,20 +152,20 @@ export const Navbar: React.FC = React.memo(() => {
             {(role === 'cocinero' || role === 'administrador') && (
               <button
                 onClick={() => setActiveView('cocina')}
-                className={`px-4 py-2 rounded-full text-xs font-medium tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
                   activeView === 'cocina'
-                    ? 'bg-[#C2410C] text-white shadow-xs'
-                    : 'text-[#57534E] hover:text-[#292524] hover:bg-[#FFFFFF]'
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'text-ink-muted hover:text-ink hover:bg-surface'
                 }`}
               >
                 <ChefHat className="w-3.5 h-3.5" />
                 <span>KDS Cocina</span>
                 {kitchenActiveCount > 0 && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-medium leading-none ${
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
                       activeView === 'cocina'
-                        ? 'bg-white text-[#C2410C]'
-                        : 'bg-[#E7E5E4] text-[#292524]'
+                        ? 'bg-surface text-primary'
+                        : 'bg-secondary text-white'
                     }`}
                   >
                     {kitchenActiveCount}
@@ -176,10 +176,10 @@ export const Navbar: React.FC = React.memo(() => {
 
             <button
               onClick={() => setActiveView('pedidos')}
-              className={`px-4 py-2 rounded-full text-xs font-medium tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-xs font-semibold tracking-[0.01em] flex items-center gap-2 transition-all cursor-pointer ${
                 activeView === 'pedidos'
-                  ? 'bg-[#C2410C] text-white shadow-xs'
-                  : 'text-[#57534E] hover:text-[#292524] hover:bg-[#FFFFFF]'
+                  ? 'bg-primary text-white shadow-xs'
+                  : 'text-ink-muted hover:text-ink hover:bg-surface'
               }`}
             >
               <ClipboardList className="w-3.5 h-3.5" />
@@ -187,8 +187,8 @@ export const Navbar: React.FC = React.memo(() => {
             </button>
 
             {isSettingsActive && (
-              <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFFFF] text-[#292524] text-xs font-medium border border-[#E7E5E4]">
-                <Sliders className="w-3.5 h-3.5 text-[#C2410C]" />
+              <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface text-secondary text-xs font-semibold border border-secondary-border">
+                <Sliders className="w-3.5 h-3.5 text-secondary" />
                 <span>
                   {activeView === 'menu' && 'Menú'}
                   {activeView === 'gestion-mesas' && 'Mesas'}
@@ -203,7 +203,7 @@ export const Navbar: React.FC = React.memo(() => {
           <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               onClick={() => setIs3DModalOpen(true)}
-              className="p-2 sm:px-4 sm:py-2 rounded-full bg-[#FFF7ED] hover:bg-[#C2410C] text-[#C2410C] hover:text-white border border-[#FDBA74]/40 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+              className="p-2 sm:px-4 sm:py-2 rounded-full bg-surface-soft hover:bg-secondary active:bg-secondary-active text-secondary hover:text-white border border-secondary-border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
               title="Explorar platos gourmet del menú"
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -215,13 +215,13 @@ export const Navbar: React.FC = React.memo(() => {
                 onClick={() => setProfilePanelOpen(!profilePanelOpen)}
                 className={`flex items-center gap-2 py-1.5 pl-2 pr-3 rounded-full transition-all border cursor-pointer ${
                   profilePanelOpen
-                    ? 'bg-[#FFF7ED] border-[#C2410C]'
-                    : 'bg-[#FFFFFF] hover:bg-[#FFF7ED]/70 border-[#E7E5E4]'
+                    ? 'bg-surface-soft border-secondary'
+                    : 'bg-surface hover:bg-surface-soft/70 border-line'
                 }`}
                 title="Abrir perfil y administración"
                 aria-expanded={profilePanelOpen}
               >
-                <div className="w-7 h-7 rounded-full overflow-hidden border border-[#E7E5E4] shrink-0">
+                <div className="w-7 h-7 rounded-full overflow-hidden border border-line shrink-0">
                   <OptimizedImage
                     src={currentUser.avatar || '/assets/dishes/avatar.svg'}
                     alt={currentUser.name}
@@ -230,12 +230,12 @@ export const Navbar: React.FC = React.memo(() => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="hidden sm:inline text-xs font-medium text-[#292524]">
+                <span className="hidden sm:inline text-xs font-semibold text-ink">
                   {currentUser.name}
                 </span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#78716C] transition-transform duration-200 ${
-                    profilePanelOpen ? 'rotate-180 text-[#C2410C]' : ''
+                  className={`w-3.5 h-3.5 text-ink-subtle transition-transform duration-200 ${
+                    profilePanelOpen ? 'rotate-180 text-secondary' : ''
                   }`}
                 />
               </button>
@@ -244,20 +244,19 @@ export const Navbar: React.FC = React.memo(() => {
                 <>
                   {/* Backdrop táctil en móvil para cerrar al tocar fuera */}
                   <div
-                    className="sm:hidden fixed inset-0 top-[64px] bg-[#292524]/25 z-[55]"
+                    className="sm:hidden fixed inset-0 top-[64px] bg-ink/30 z-[55]"
                     onClick={() => setProfilePanelOpen(false)}
                     aria-hidden="true"
                   />
                   <div
                     style={{
-                      boxShadow:
-                        'rgba(194, 65, 12, 0.12) 0px 12px 32px 0px, rgba(41, 37, 36, 0.08) 0px 2px 8px 0px',
+                      boxShadow: 'var(--shadow-elevated)',
                     }}
-                    className="fixed inset-x-4 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-80 max-w-none sm:max-w-sm max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl z-[60] divide-y divide-[#E7E5E4]"
+                    className="fixed inset-x-4 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-80 max-w-none sm:max-w-sm max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain bg-surface border border-line rounded-2xl z-[60] divide-y divide-line"
                   >
-                    <div className="p-4 bg-[#FFF7ED]/70">
+                    <div className="p-4 bg-surface-soft/70">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full overflow-hidden border border-[#C2410C]/30 shrink-0">
+                        <div className="w-10 h-10 rounded-full overflow-hidden border border-secondary/35 shrink-0">
                           <OptimizedImage
                             src={currentUser.avatar || '/assets/dishes/avatar.svg'}
                             alt={currentUser.name}
@@ -267,13 +266,13 @@ export const Navbar: React.FC = React.memo(() => {
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="font-medium text-[#292524] text-sm truncate">
+                          <div className="font-semibold text-ink text-sm truncate">
                             {currentUser.name}
                           </div>
-                          <div className="text-xs text-[#57534E] truncate">
+                          <div className="text-xs text-ink-muted truncate">
                             @{currentUser.username}
                           </div>
-                          <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.04em] px-2 py-0.5 rounded-full bg-[#FFFFFF] text-[#C2410C] border border-[#E7E5E4]">
+                          <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.04em] px-2 py-0.5 rounded-full bg-surface text-secondary border border-secondary-border">
                             <ShieldCheck className="w-3 h-3" />
                             {currentUser.role}
                           </span>
@@ -283,8 +282,8 @@ export const Navbar: React.FC = React.memo(() => {
 
                     {role === 'administrador' && (
                       <div className="p-3">
-                        <div className="px-2 py-1 text-[11px] font-medium text-[#57534E] uppercase tracking-[0.04em] flex items-center gap-1.5">
-                          <Settings className="w-3.5 h-3.5 text-[#C2410C]" />
+                        <div className="px-2 py-1 text-[11px] font-bold text-ink-muted uppercase tracking-[0.04em] flex items-center gap-1.5">
+                          <Settings className="w-3.5 h-3.5 text-secondary" />
                           <span>Administración</span>
                         </div>
 
@@ -296,14 +295,14 @@ export const Navbar: React.FC = React.memo(() => {
                             }}
                             className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                               activeView === 'menu'
-                                ? 'bg-[#C2410C] text-white font-medium'
-                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                                ? 'bg-secondary text-white font-semibold'
+                                : 'text-ink hover:bg-surface-soft'
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
                               <BookOpen
                                 className={`w-4 h-4 ${
-                                  activeView === 'menu' ? 'text-white' : 'text-[#C2410C]'
+                                  activeView === 'menu' ? 'text-white' : 'text-secondary'
                                 }`}
                               />
                               <span>Menú del Restaurante</span>
@@ -318,14 +317,14 @@ export const Navbar: React.FC = React.memo(() => {
                             }}
                             className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                               activeView === 'gestion-mesas'
-                                ? 'bg-[#C2410C] text-white font-medium'
-                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                                ? 'bg-secondary text-white font-semibold'
+                                : 'text-ink hover:bg-surface-soft'
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
                               <UtensilsCrossed
                                 className={`w-4 h-4 ${
-                                  activeView === 'gestion-mesas' ? 'text-white' : 'text-[#C2410C]'
+                                  activeView === 'gestion-mesas' ? 'text-white' : 'text-secondary'
                                 }`}
                               />
                               <span>Gestión de Mesas</span>
@@ -340,14 +339,14 @@ export const Navbar: React.FC = React.memo(() => {
                             }}
                             className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                               activeView === 'usuarios'
-                                ? 'bg-[#C2410C] text-white font-medium'
-                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                                ? 'bg-secondary text-white font-semibold'
+                                : 'text-ink hover:bg-surface-soft'
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
                               <Users
                                 className={`w-4 h-4 ${
-                                  activeView === 'usuarios' ? 'text-white' : 'text-[#C2410C]'
+                                  activeView === 'usuarios' ? 'text-white' : 'text-secondary'
                                 }`}
                               />
                               <span>Personal y Accesos</span>
@@ -362,14 +361,14 @@ export const Navbar: React.FC = React.memo(() => {
                             }}
                             className={`w-full min-h-[40px] flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                               activeView === 'versionamiento'
-                                ? 'bg-[#C2410C] text-white font-medium'
-                                : 'text-[#292524] hover:bg-[#FFF7ED]'
+                                ? 'bg-secondary text-white font-semibold'
+                                : 'text-ink hover:bg-surface-soft'
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
                               <GitBranch
                                 className={`w-4 h-4 ${
-                                  activeView === 'versionamiento' ? 'text-white' : 'text-[#C2410C]'
+                                  activeView === 'versionamiento' ? 'text-white' : 'text-secondary'
                                 }`}
                               />
                               <span>Versionamiento & Git</span>
@@ -380,13 +379,13 @@ export const Navbar: React.FC = React.memo(() => {
                       </div>
                     )}
 
-                    <div className="p-2.5 bg-[#FAF8F5]">
+                    <div className="p-2.5 bg-canvas">
                       <button
                         onClick={() => {
                           logout();
                           setProfilePanelOpen(false);
                         }}
-                        className="w-full min-h-[40px] flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-[#991B1B] hover:bg-[#FEE2E2] transition-colors font-medium cursor-pointer"
+                        className="w-full min-h-[40px] flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-danger hover:bg-danger-soft transition-colors font-semibold cursor-pointer"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                         <span>Cerrar Sesión</span>
@@ -401,21 +400,21 @@ export const Navbar: React.FC = React.memo(() => {
       </div>
 
       {/* Mobile Navigation Sub-bar */}
-      <div className="md:hidden flex items-center justify-start sm:justify-around bg-[#FFFFFF] border-t border-[#E7E5E4] px-3 py-2 text-xs overflow-x-auto no-scrollbar gap-1.5">
+      <div className="md:hidden flex items-center justify-start sm:justify-around bg-surface border-t border-line px-3 py-2 text-xs overflow-x-auto no-scrollbar gap-1.5">
         {(role === 'mesero' || role === 'administrador') && (
           <>
             <button
               onClick={() => setActiveView('mesas')}
-              className={`px-3.5 py-1.5 rounded-full font-medium whitespace-nowrap ${
-                activeView === 'mesas' ? 'bg-[#C2410C] text-white shadow-xs' : 'text-[#292524]'
+              className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap ${
+                activeView === 'mesas' ? 'bg-primary text-white shadow-xs' : 'text-ink hover:bg-surface-soft'
               }`}
             >
               Salón
             </button>
             <button
               onClick={() => setActiveView('nuevo-pedido')}
-              className={`px-3.5 py-1.5 rounded-full font-medium whitespace-nowrap ${
-                activeView === 'nuevo-pedido' ? 'bg-[#C2410C] text-white shadow-xs' : 'text-[#292524]'
+              className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap ${
+                activeView === 'nuevo-pedido' ? 'bg-primary text-white shadow-xs' : 'text-ink hover:bg-surface-soft'
               }`}
             >
               + Pedido {draftCount > 0 ? `(${draftCount})` : ''}
@@ -425,8 +424,8 @@ export const Navbar: React.FC = React.memo(() => {
         {(role === 'cocinero' || role === 'administrador') && (
           <button
             onClick={() => setActiveView('cocina')}
-            className={`px-3.5 py-1.5 rounded-full font-medium whitespace-nowrap ${
-              activeView === 'cocina' ? 'bg-[#C2410C] text-white shadow-xs' : 'text-[#292524]'
+            className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap ${
+              activeView === 'cocina' ? 'bg-primary text-white shadow-xs' : 'text-ink hover:bg-surface-soft'
             }`}
           >
             Cocina {kitchenActiveCount > 0 ? `(${kitchenActiveCount})` : ''}
@@ -434,8 +433,8 @@ export const Navbar: React.FC = React.memo(() => {
         )}
         <button
           onClick={() => setActiveView('pedidos')}
-          className={`px-3.5 py-1.5 rounded-full font-medium whitespace-nowrap ${
-            activeView === 'pedidos' ? 'bg-[#C2410C] text-white shadow-xs' : 'text-[#292524]'
+          className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap ${
+            activeView === 'pedidos' ? 'bg-primary text-white shadow-xs' : 'text-ink hover:bg-surface-soft'
           }`}
         >
           Pedidos

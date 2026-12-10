@@ -155,7 +155,7 @@ export const MenuAdminView: React.FC = () => {
         action={
           <button
             onClick={handleOpenAdd}
-            className="min-h-[44px] px-4 py-2.5 bg-[#f73b20] hover:bg-[#e02f17] active:scale-95 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+            className="min-h-[44px] px-4 py-2.5 bg-primary hover:bg-primary-hover active:bg-primary-active text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Nuevo Producto
@@ -164,7 +164,7 @@ export const MenuAdminView: React.FC = () => {
       />
 
       {/* Filter and Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#E3E7EF] shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface p-4 rounded-2xl border border-line shadow-xs">
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
           {categories.map((cat) => {
@@ -173,10 +173,10 @@ export const MenuAdminView: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                   isActive
-                    ? 'bg-[#f73b20] text-white shadow-xs'
-                    : 'bg-white border border-[#e7dcdb] text-[#74514b] hover:bg-[#fdedea] hover:text-[#360802]'
+                    ? 'bg-primary text-white border-transparent shadow-xs'
+                    : 'bg-surface border-line text-ink-muted hover:bg-surface-soft hover:text-ink'
                 }`}
               >
                 {cat}
@@ -187,26 +187,23 @@ export const MenuAdminView: React.FC = () => {
 
         {/* Search */}
         <div className="relative min-w-[240px]">
-          <Search className="w-4 h-4 text-[#ababab] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar por plato o ingrediente..."
-            className="w-full pl-10 pr-4 py-2 bg-[#fdedea]/20 border border-[#e7dcdb] rounded-xl text-xs text-[#360802] placeholder-[#ababab] focus:outline-none focus:ring-2 focus:ring-[#f73b20]"
+            className="ml-input w-full pl-10 pr-4 py-2 rounded-xl text-xs"
           />
         </div>
       </div>
 
       {/* Products Table */}
-      <div
-        style={{ boxShadow: 'rgba(0, 0, 0, 0.05) 0px -4px 16px 0px' }}
-        className="bg-white rounded-2xl border border-[#e7dcdb] overflow-hidden"
-      >
+      <div className="ml-table-shell">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="bg-surface-soft/75 border-b border-line text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 <th className="py-3.5 px-4 sm:px-6">Plato / Descripción</th>
                 <th className="py-3.5 px-4">Categoría</th>
                 <th className="py-3.5 px-4">Estación</th>
@@ -215,7 +212,7 @@ export const MenuAdminView: React.FC = () => {
                 <th className="py-3.5 px-4 sm:px-6 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-line/70 text-xs">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center">
@@ -228,7 +225,7 @@ export const MenuAdminView: React.FC = () => {
                 </tr>
               ) : (
                 filtered.map((prod) => (
-                <tr key={prod.id} className="hover:bg-slate-50/60 transition-colors">
+                <tr key={prod.id} className="hover:bg-canvas transition-colors">
                   <td className="py-3.5 px-4 sm:px-6">
                     <div className="flex items-center gap-3">
                       <OptimizedImage
@@ -236,28 +233,28 @@ export const MenuAdminView: React.FC = () => {
                         alt={prod.name}
                         width={48}
                         height={48}
-                        className="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200"
+                        className="w-12 h-12 rounded-xl object-cover shrink-0 border border-line"
                       />
                       <div>
-                        <div className="font-extrabold text-slate-900 text-sm">{prod.name}</div>
-                        <div className="text-[11px] text-slate-400 line-clamp-1 max-w-sm mt-0.5">
+                        <div className="font-bold text-ink text-sm">{prod.name}</div>
+                        <div className="text-[11px] text-ink-subtle line-clamp-1 max-w-sm mt-0.5">
                           {prod.description}
                         </div>
                       </div>
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-4 font-semibold text-slate-700">
+                  <td className="py-3.5 px-4 font-semibold text-ink-muted">
                     {prod.category}
                   </td>
 
                   <td className="py-3.5 px-4">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-700">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-surface-soft text-secondary border border-secondary-border">
                       {prod.station}
                     </span>
                   </td>
 
-                  <td className="py-3.5 px-4 font-extrabold text-[#A33900] text-sm tabular-nums">
+                  <td className="py-3.5 px-4 font-bold text-primary text-sm tabular-nums">
                     ${prod.price.toLocaleString('es-CO')}
                   </td>
 
@@ -265,16 +262,16 @@ export const MenuAdminView: React.FC = () => {
                   <td className="py-3.5 px-4">
                     <button
                       onClick={() => toggleProductAvailability(prod.id)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer border ${
                         prod.available
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                          : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
+                          ? 'bg-success-soft text-success border-success-border hover:opacity-90'
+                          : 'bg-danger-soft text-danger border-danger-border hover:opacity-90'
                       }`}
                       title="Alternar disponibilidad para nuevos pedidos"
                     >
                       <span
                         className={`w-2 h-2 rounded-full ${
-                          prod.available ? 'bg-emerald-500' : 'bg-rose-500'
+                          prod.available ? 'bg-success' : 'bg-danger'
                         }`}
                       />
                       {prod.available ? 'Disponible' : 'Agotado'}
@@ -285,7 +282,7 @@ export const MenuAdminView: React.FC = () => {
                     <div className="flex items-center justify-end gap-1.5">
                       <button
                         onClick={() => handleOpenEdit(prod)}
-                        className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                        className="p-2 rounded-lg bg-surface-soft hover:bg-surface-blush/50 text-secondary border border-line transition-colors cursor-pointer"
                         title="Modificar producto"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -293,7 +290,7 @@ export const MenuAdminView: React.FC = () => {
 
                       <button
                         onClick={() => handleDelete(prod.id)}
-                        className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors"
+                        className="p-2 rounded-lg bg-danger-soft hover:bg-secondary hover:text-white text-danger border border-danger-border transition-colors cursor-pointer"
                         title="Eliminar producto (restringido si tiene historial)"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -309,27 +306,27 @@ export const MenuAdminView: React.FC = () => {
 
       {/* Add / Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between shrink-0">
-              <h3 className="text-lg font-bold">
+        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-surface w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-line overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="mesalink-panel-gradient text-white p-5 flex items-center justify-between shrink-0">
+              <h3 className="text-lg font-semibold">
                 {editingProduct ? 'Modificar Producto' : 'Registrar Nuevo Producto'}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setModalOpen(false)} className="text-white/75 hover:text-white cursor-pointer" aria-label="Cerrar modal">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="p-5 space-y-4 overflow-y-auto overscroll-contain">
               {formError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                <div className="p-3 rounded-xl bg-danger-soft border border-danger-border text-danger text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                   <span>{formError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Nombre del Plato / Producto *
                 </label>
                 <input
@@ -337,13 +334,13 @@ export const MenuAdminView: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ej. Bife de Chorizo Madurado"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Descripción Gastronómica
                 </label>
                 <textarea
@@ -351,13 +348,13 @@ export const MenuAdminView: React.FC = () => {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ingredientes, términos o detalles para comensales..."
                   rows={2}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                     Precio ($ COP) *
                   </label>
                   <input
@@ -366,13 +363,13 @@ export const MenuAdminView: React.FC = () => {
                     onChange={(e) => setPrice(e.target.value === '' ? '' : Number(e.target.value))}
                     placeholder="45000"
                     min="100"
-                    className="w-full min-h-[44px] px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#C2410C]"
+                    className="ml-input w-full min-h-[44px] px-3 py-2 text-sm rounded-xl"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                     Categoría
                   </label>
                   <ResponsiveSelect
@@ -392,7 +389,7 @@ export const MenuAdminView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                     Estación de Cocina
                   </label>
                   <ResponsiveSelect
@@ -409,7 +406,7 @@ export const MenuAdminView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                     Disponibilidad Inicial
                   </label>
                   <ResponsiveSelect
@@ -425,7 +422,7 @@ export const MenuAdminView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   URL de Imagen de Presentación
                 </label>
                 <input
@@ -433,21 +430,21 @@ export const MenuAdminView: React.FC = () => {
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-line flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  className="px-4 py-2 border border-line-strong rounded-xl text-xs font-semibold text-ink hover:bg-surface-soft cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 min-h-[44px] bg-[#f73b20] hover:bg-[#e02f17] text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
+                  className="px-5 py-2.5 min-h-[44px] bg-primary hover:bg-primary-hover active:bg-primary-active text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
                 >
                   {editingProduct ? 'Actualizar Producto' : 'Guardar en Menú'}
                 </button>

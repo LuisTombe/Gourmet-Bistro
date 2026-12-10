@@ -1,6 +1,6 @@
 /* Twinkling ligero, sin librerías, solo decorativo. Colocar bajo el contenido del login. */
 .gb-twinkle-layer {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
-.gb-twinkle-layer i{position:absolute;width:4px;height:4px;border-radius:50%;background:#facc15;box-shadow:0 0 12px 2px #f59e0b80;opacity:.2;animation:gbTwinkle 6s ease-in-out infinite;}
+.gb-twinkle-layer i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--color-surface-blush);box-shadow:0 0 12px 2px rgba(232,93,4,0.45);opacity:.25;animation:gbTwinkle 6s ease-in-out infinite;}
 .gb-twinkle-layer i:nth-child(1){left:12%;top:19%;animation-delay:0s}
 .gb-twinkle-layer i:nth-child(2){left:32%;top:73%;animation-delay:-1s}
 .gb-twinkle-layer i:nth-child(3){left:76%;top:24%;animation-delay:-3s}

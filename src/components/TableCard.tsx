@@ -27,26 +27,37 @@ export const TableCard: React.FC<TableCardProps> = React.memo(
 
     return (
       <div
-        className={`jeton-card p-6 flex flex-col justify-between transition-all ${
+        className={`ml-card ml-card-interactive relative overflow-hidden p-6 flex flex-col justify-between transition-all ${
           status === 'Disponible'
-            ? 'border-[#E7E5E4] hover:border-[#EA580C]/60'
+            ? 'border-line hover:border-primary-vibrant/70'
             : isOverdue
-            ? 'border-[#B91C1C]/40 bg-[#FEE2E2]/30'
-            : 'border-[#EA580C]/30 bg-[#FFF7ED]/35'
+            ? 'border-secondary bg-secondary-soft/75'
+            : 'border-primary-border bg-primary-soft/40'
         }`}
       >
+        {/* Franja superior semántica de estado */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-x-0 top-0 h-1.5 ${
+            status === 'Disponible'
+              ? 'bg-gradient-to-r from-success to-emerald-400'
+              : isOverdue
+              ? 'bg-gradient-to-r from-ink via-secondary to-primary-vibrant animate-pulse'
+              : 'bg-gradient-to-r from-secondary to-primary-vibrant'
+          }`}
+        />
         <div>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2.5">
-                <span className="text-2xl font-medium tracking-tight text-[#1C1917]">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="text-2xl font-semibold tracking-tight text-ink">
                   Mesa {table.tableNumber < 10 ? `0${table.tableNumber}` : table.tableNumber}
                 </span>
                 <StatusBadge status={status} size="sm" />
               </div>
-              <div className="flex items-center gap-2 mt-2 text-xs text-[#78716C]">
+              <div className="flex items-center gap-2 mt-2 text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5 text-[#C2410C]" />
+                  <Users className="w-3.5 h-3.5 text-secondary" />
                   {table.capacity || 4} personas
                 </span>
                 <span>·</span>
@@ -56,10 +67,10 @@ export const TableCard: React.FC<TableCardProps> = React.memo(
 
             {status === 'Ocupada' && activeOrder && (
               <div className="text-right">
-                <div className="text-[11px] font-medium text-[#78716C]">
+                <div className="text-[11px] font-medium text-ink-subtle">
                   #{activeOrder.id}
                 </div>
-                <div className="text-base font-medium text-[#C2410C] mt-0.5 tabular-nums">
+                <div className="text-base font-bold text-primary mt-0.5 tabular-nums">
                   ${activeOrder.total.toLocaleString('es-CO')}
                 </div>
               </div>
@@ -67,27 +78,27 @@ export const TableCard: React.FC<TableCardProps> = React.memo(
           </div>
 
           {status === 'Ocupada' && activeOrder ? (
-            <div className="mt-5 pt-4 border-t border-[#E7E5E4]/80 space-y-2">
+            <div className="mt-5 pt-4 border-t border-line space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <div className="flex items-center gap-1.5 text-[#78716C]">
-                  <Clock className="w-3.5 h-3.5 text-[#C2410C]" />
-                  <span className={isOverdue ? 'text-[#B91C1C] font-medium' : 'text-[#1C1917]'}>
+                <div className="flex items-center gap-1.5 text-ink-muted">
+                  <Clock className="w-3.5 h-3.5 text-primary" />
+                  <span className={isOverdue ? 'text-secondary font-semibold' : 'text-ink font-medium'}>
                     {elapsed} min en servicio
                   </span>
                 </div>
                 <StatusBadge status={activeOrder.status} size="sm" />
               </div>
 
-              <div className="text-xs text-[#78716C] truncate">
-                <span className="text-[#1C1917] font-medium">
+              <div className="text-xs text-ink-muted truncate">
+                <span className="text-ink font-medium">
                   {activeOrder.items.map((i) => `${i.quantity}x ${i.productName}`).join(', ')}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="mt-5 pt-4 border-t border-[#E7E5E4]/80 flex items-center justify-between text-xs text-[#78716C]">
-              <span className="inline-flex items-center gap-1.5 text-[#1C1917]">
-                <span className="w-2 h-2 rounded-full bg-[#15803D]" />
+            <div className="mt-5 pt-4 border-t border-line flex items-center justify-between text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5 text-ink font-medium">
+                <span className="w-2 h-2 rounded-full bg-success" />
                 Disponible para asignar
               </span>
             </div>
@@ -98,7 +109,7 @@ export const TableCard: React.FC<TableCardProps> = React.memo(
           {status === 'Disponible' ? (
             <button
               onClick={() => onOpenOrder(table)}
-              className="w-full py-2.5 px-4 rounded-xl text-white bg-[#C2410C] hover:bg-[#9A3412] font-medium text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+              className="w-full py-2.5 px-4 rounded-xl text-white bg-primary hover:bg-primary-hover active:bg-primary-active font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Tomar Pedido</span>
@@ -107,9 +118,9 @@ export const TableCard: React.FC<TableCardProps> = React.memo(
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onViewOrder(activeOrder!.id)}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-[#ffffff] hover:bg-[#FFF7ED] border border-[#E7E5E4] text-[#292524] font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2.5 px-3 rounded-xl bg-surface hover:bg-surface-soft active:bg-surface-blush/40 border border-line-strong text-ink font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Eye className="w-3.5 h-3.5 text-[#C2410C]" />
+                <Eye className="w-3.5 h-3.5 text-secondary" />
                 <span>Ver Comanda</span>
               </button>
 
@@ -118,7 +129,7 @@ export const TableCard: React.FC<TableCardProps> = React.memo(
                 (currentUser?.role === 'mesero' || currentUser?.role === 'administrador') && (
                   <button
                     onClick={() => updateOrderStatus(activeOrder.id, 'Entregado')}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-success hover:bg-success-hover text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                     title="Confirmar entrega de platos a los comensales"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />

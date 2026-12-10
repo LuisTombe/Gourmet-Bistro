@@ -18,25 +18,25 @@ export const ToastContainer: React.FC = () => {
             key={toast.id}
             className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl shadow-lg border backdrop-blur-md transition-all transform animate-in slide-in-from-bottom-3 duration-200 ${
               isSuccess
-                ? 'bg-emerald-950/90 text-emerald-100 border-emerald-700/50'
+                ? 'bg-ink text-white border-success/60'
                 : isError
-                ? 'bg-rose-950/90 text-rose-100 border-rose-700/50'
-                : 'bg-slate-900/90 text-slate-100 border-slate-700/60'
+                ? 'bg-secondary text-white border-surface-blush/40'
+                : 'bg-ink text-white border-accent/60'
             }`}
           >
             <div className="shrink-0 mt-0.5">
-              {isSuccess && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
-              {isError && <AlertCircle className="w-5 h-5 text-rose-400" />}
-              {!isSuccess && !isError && <Info className="w-5 h-5 text-blue-400" />}
+              {isSuccess && <CheckCircle2 className="w-5 h-5 text-emerald-300" />}
+              {isError && <AlertCircle className="w-5 h-5 text-surface-blush" />}
+              {!isSuccess && !isError && <Info className="w-5 h-5 text-surface-blush" />}
             </div>
 
-            <div className="flex-1 text-xs leading-relaxed font-medium">
+            <div className="flex-1 text-xs leading-relaxed font-medium text-white">
               {toast.message}
             </div>
 
             <button
               onClick={() => dismissToast(toast.id)}
-              className="text-slate-400 hover:text-white p-1 rounded-md shrink-0"
+              className="text-white/75 hover:text-white p-1 rounded-md shrink-0 cursor-pointer"
               aria-label="Cerrar notificación"
             >
               <X className="w-4 h-4" />

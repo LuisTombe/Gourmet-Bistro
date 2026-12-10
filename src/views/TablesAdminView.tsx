@@ -96,7 +96,7 @@ export const TablesAdminView: React.FC = () => {
         action={
           <button
             onClick={handleOpenAdd}
-            className="min-h-[44px] px-4 py-2.5 bg-[#f73b20] hover:bg-[#e02f17] active:scale-95 text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+            className="min-h-[44px] px-4 py-2.5 bg-primary hover:bg-primary-hover active:bg-primary-active text-white font-semibold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Registrar Mesa
@@ -105,14 +105,11 @@ export const TablesAdminView: React.FC = () => {
       />
 
       {/* Tables Table */}
-      <div
-        style={{ boxShadow: 'rgba(0, 0, 0, 0.05) 0px -4px 16px 0px' }}
-        className="bg-white rounded-2xl border border-[#e7dcdb] overflow-hidden"
-      >
+      <div className="ml-table-shell">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="bg-surface-soft/75 border-b border-line text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                 <th className="py-3.5 px-4 sm:px-6">Número de Mesa</th>
                 <th className="py-3.5 px-4">Capacidad</th>
                 <th className="py-3.5 px-4">Sector / Área</th>
@@ -121,25 +118,25 @@ export const TablesAdminView: React.FC = () => {
                 <th className="py-3.5 px-4 sm:px-6 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-line/70 text-xs">
               {tables.map((t) => {
                 const status = getTableStatus(t.id);
                 const activeOrder = getActiveOrder(t.id);
 
                 return (
-                  <tr key={t.id} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="py-4 px-4 sm:px-6 font-black text-slate-900 text-base">
+                  <tr key={t.id} className="hover:bg-canvas transition-colors">
+                    <td className="py-4 px-4 sm:px-6 font-bold text-ink text-base">
                       Mesa {t.tableNumber < 10 ? `0${t.tableNumber}` : t.tableNumber}
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 font-semibold text-slate-700">
-                        <Users className="w-3.5 h-3.5 text-slate-500" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-soft font-semibold text-ink border border-line">
+                        <Users className="w-3.5 h-3.5 text-secondary" />
                         {t.capacity} personas
                       </span>
                     </td>
 
-                    <td className="py-4 px-4 font-semibold text-slate-700">
+                    <td className="py-4 px-4 font-semibold text-ink-muted">
                       {t.area}
                     </td>
 
@@ -149,14 +146,14 @@ export const TablesAdminView: React.FC = () => {
 
                     <td className="py-4 px-4">
                       {activeOrder ? (
-                        <div className="text-slate-700">
-                          <span className="font-bold text-slate-900">Ticket #{activeOrder.id}</span>
-                          <span className="text-[11px] text-slate-400 block mt-0.5">
+                        <div className="text-ink-muted">
+                          <span className="font-bold text-ink">Ticket #{activeOrder.id}</span>
+                          <span className="text-[11px] text-ink-subtle block mt-0.5 tabular-nums">
                             {activeOrder.items.length} platos • ${activeOrder.total.toLocaleString('es-CO')}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-slate-400 font-medium">— Ninguna —</span>
+                        <span className="text-ink-subtle font-medium">— Ninguna —</span>
                       )}
                     </td>
 
@@ -164,7 +161,7 @@ export const TablesAdminView: React.FC = () => {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => handleOpenEdit(t)}
-                          className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                          className="p-2 rounded-lg bg-surface-soft hover:bg-surface-blush/50 text-secondary border border-line transition-colors cursor-pointer"
                           title="Modificar mesa"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -172,7 +169,7 @@ export const TablesAdminView: React.FC = () => {
 
                         <button
                           onClick={() => deleteTable(t.id)}
-                          className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors"
+                          className="p-2 rounded-lg bg-danger-soft hover:bg-secondary hover:text-white text-danger border border-danger-border transition-colors cursor-pointer"
                           title="Eliminar mesa (restringido si tiene historial de pedidos)"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -189,27 +186,27 @@ export const TablesAdminView: React.FC = () => {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[#1E293B] text-white p-5 flex items-center justify-between shrink-0">
-              <h3 className="text-lg font-bold">
+        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-surface w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-2xl border border-line overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="mesalink-panel-gradient text-white p-5 flex items-center justify-between shrink-0">
+              <h3 className="text-lg font-semibold">
                 {editingTable ? 'Modificar Mesa' : 'Registrar Nueva Mesa'}
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setModalOpen(false)} className="text-white/75 hover:text-white cursor-pointer" aria-label="Cerrar modal">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSave} className="p-5 space-y-4 overflow-y-auto overscroll-contain">
               {formError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                <div className="p-3 rounded-xl bg-danger-soft border border-danger-border text-danger text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                   <span>{formError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Número Identificador de Mesa *
                 </label>
                 <input
@@ -218,13 +215,13 @@ export const TablesAdminView: React.FC = () => {
                   onChange={(e) => setTableNumber(e.target.value === '' ? '' : Number(e.target.value))}
                   placeholder="Ej. 1, 2, 3..."
                   min="1"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Capacidad de Sillas / Comensales *
                 </label>
                 <input
@@ -234,13 +231,13 @@ export const TablesAdminView: React.FC = () => {
                   placeholder="Ej. 4"
                   min="1"
                   max="24"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#f73b20]"
+                  className="ml-input w-full px-3 py-2 text-sm rounded-xl"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-ink uppercase tracking-wider mb-1">
                   Sector del Restaurante
                 </label>
                 <ResponsiveSelect
@@ -255,17 +252,17 @@ export const TablesAdminView: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-line flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  className="px-4 py-2 border border-line-strong rounded-xl text-xs font-semibold text-ink hover:bg-surface-soft cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 min-h-[44px] bg-[#f73b20] hover:bg-[#e02f17] text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
+                  className="px-5 py-2.5 min-h-[44px] bg-primary hover:bg-primary-hover active:bg-primary-active text-white text-xs font-semibold rounded-xl shadow-sm transition-all cursor-pointer"
                 >
                   {editingTable ? 'Actualizar Mesa' : 'Guardar Mesa'}
                 </button>
